@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>易經六十四卦｜完整互動式線上學習課程</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F4EB',
+            paperDark: '#EDE7D6',
+            paperCard: '#FCFBF7',
+            ink: '#23201E',
+            inkLight: '#5C5650',
+            cinnabar: '#A63A2B',
+            cinnabarLight: '#F4E5E2',
+            goldAccent: '#9A7B3E',
+            goldLight: '#F3ECE0',
+            borderLine: '#DCD4C2',
+            jade: '#2E6B5E',
+            jadeLight: '#E5F0ED'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EB;
+      color: #23201E;
+      font-family: "Noto Sans TC", sans-serif;
+      background-image: radial-gradient(#E5DEC9 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .font-serif-title {
+      font-family: "Noto Serif TC", serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EDE7D6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5BBA5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A63A2B;
+    }
+    .yang-bar {
+      height: 12px;
+      background-color: #23201E;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+    .yin-bar-seg {
+      height: 12px;
+      width: 44%;
+      background-color: #23201E;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+    .yao-selected .yang-bar,
+    .yao-selected .yin-bar-seg {
+      background-color: #A63A2B;
+      box-shadow: 0 0 8px rgba(166, 58, 43, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cinnabar selection:text-white">
+
+  <!-- 頂部書院導覽列 -->
+  <header class="bg-paperCard/95 backdrop-blur-sm border-b border-borderLine sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-cinnabar text-paperCard flex items-center justify-center font-serif-title text-2xl font-black shadow-inner select-none">
+            易
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-serif-title text-lg sm:text-2xl font-bold text-ink tracking-wide">
+                易經六十四卦｜完整線上學習課程
+              </h1>
+              <span class="px-2.5 py-0.5 text-xs font-bold bg-jadeLight text-jade border border-jade/30 rounded-full">
+                全六十四卦典藏版
+              </span>
+            </div>
+            <p class="text-xs text-inkLight mt-0.5">
+              經文傳文分層・三百八十四爻詳解・即時陰陽變卦引擎
+            </p>
+          </div>
+        </div>
+
+        <button onclick="toggleMobileDrawer()" class="lg:hidden px-3 py-2 rounded-xl bg-paperDark hover:bg-borderLine text-ink text-xs font-bold flex items-center gap-1.5 transition">
+          <span>六十四卦目錄</span>
+        </button>
+      </div>
+
+      <!-- 學習進度條與快捷切換 -->
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex-1 sm:flex-none bg-paper px-3.5 py-2 rounded-xl border border-borderLine min-w-[210px]">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="text-inkLight font-medium">學習進度追蹤</span>
+            <span id="progressText" class="font-bold text-cinnabar">已完成 0 / 64 卦</span>
+          </div>
+          <div class="w-full h-2 bg-paperDark rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-cinnabar transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="navigateHexagram(-1)" id="prevHexBtn" title="上一卦" class="px-3 py-2 rounded-xl bg-paperDark hover:bg-borderLine text-ink text-xs font-bold transition disabled:opacity-40">
+            ← 上一卦
+          </button>
+          <button onclick="navigateHexagram(1)" id="nextHexBtn" title="下一卦" class="px-3 py-2 rounded-xl bg-paperDark hover:bg-borderLine text-ink text-xs font-bold transition disabled:opacity-40">
+            下一卦 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主體工作區 -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col lg:flex-row gap-6">
+
+    <!-- 左側：八大階段六十四卦課程導覽（桌機常駐） -->
+    <aside class="hidden lg:block lg:w-80 shrink-0">
+      <div class="bg-paperCard border border-borderLine rounded-2xl p-4 shadow-sm sticky top-24 max-h-[calc(100vh-7rem)] flex flex-col">
+        <div class="pb-3 border-b border-borderLine space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif-title text-base font-bold text-ink flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cinnabar"></span>
+              八大階段課程地圖
+            </h2>
+            <span class="text-[11px] text-inkLight">點擊切換任一卦</span>
+          </div>
+          <!-- 搜尋框 -->
+          <div class="relative">
+            <input type="text" id="desktopSearchInput" oninput="filterHexagrams(this.value)" placeholder="搜尋卦名、卦序（如：謙、15、火）..." class="w-full pl-3 pr-8 py-2 rounded-xl bg-paper border border-borderLine text-xs text-ink focus:outline-none focus:border-cinnabar">
+            <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-inkLight hover:text-ink">✕</button>
+          </div>
+        </div>
+
+        <div id="desktopStagesContainer" class="mt-3 space-y-2.5 overflow-y-auto pr-1 flex-1">
+          <!-- 由腳本動態渲染 -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右側：主教學區 -->
+    <main class="flex-1 min-w-0">
+      <!-- 當前卦象標題與資訊橫幅 -->
+      <section class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm mb-6 relative overflow-hidden">
+        <div id="bgWatermarkSymbol" class="absolute -right-4 -top-8 text-[145px] leading-none text-paperDark/65 font-serif-title select-none pointer-events-none">
+          ䷀
+        </div>
+
+        <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="headerStageBadge" class="px-3 py-1 rounded-full bg-paperDark text-inkLight text-xs font-medium">
+                第一階段｜乾坤與萬物初生
+              </span>
+              <span id="headerOrderBadge" class="px-3 py-1 rounded-full bg-cinnabarLight text-cinnabar text-xs font-bold">
+                第 1 課／共 64 課
+              </span>
+              <button onclick="toggleCompleteCurrent()" id="markCompleteTopBtn" class="px-3 py-1 rounded-full border text-xs font-bold transition flex items-center gap-1 bg-paperCard border-borderLine text-inkLight hover:border-jade hover:text-jade">
+                <span>○ 標記為已學完</span>
+              </button>
+            </div>
+
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-black text-ink tracking-wide flex items-center gap-3 pt-1">
+              <span id="headerHexTitle">第一卦：乾為天</span>
+              <span id="headerHexSymbol" class="text-3xl sm:text-4xl text-cinnabar font-normal">䷀</span>
+            </h2>
+
+            <p id="headerHexSummary" class="text-sm sm:text-base text-inkLight max-w-2xl leading-relaxed">
+              純陽剛健，自強不息，萬物創生之始。
+            </p>
+          </div>
+
+          <!-- 卦象結構四維小卡 -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-2.5 shrink-0 bg-paper p-3.5 rounded-xl border border-borderLine">
+            <div class="px-3 py-2 bg-paperCard rounded-lg border border-borderLine/70">
+              <div class="text-[11px] text-inkLight">上卦（外卦）</div>
+              <div id="metaUpperTrigram" class="font-serif-title font-bold text-ink text-sm mt-0.5">乾 ☰（天）</div>
+            </div>
+            <div class="px-3 py-2 bg-paperCard rounded-lg border border-borderLine/70">
+              <div class="text-[11px] text-inkLight">下卦（內卦）</div>
+              <div id="metaLowerTrigram" class="font-serif-title font-bold text-ink text-sm mt-0.5">乾 ☰（天）</div>
+            </div>
+            <div class="px-3 py-2 bg-paperCard rounded-lg border border-borderLine/70">
+              <div class="text-[11px] text-inkLight">核心卦德</div>
+              <div id="metaVirtue" class="font-serif-title font-bold text-cinnabar text-sm mt-0.5">剛健・創造</div>
+            </div>
+            <div class="px-3 py-2 bg-paperCard rounded-lg border border-borderLine/70">
+              <div class="text-[11px] text-inkLight">五行屬性</div>
+              <div id="metaElement" class="font-serif-title font-bold text-goldAccent text-sm mt-0.5">金（純陽）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 五大固定學習單元頁籤 -->
+        <nav aria-label="五大教學單元" class="mt-6 pt-4 border-t border-borderLine flex flex-wrap gap-2">
+          <button onclick="switchUnit(1)" id="unit-tab-1" class="px-4 py-2.5 rounded-xl text-sm font-bold transition bg-cinnabar text-white shadow-sm">
+            ① 卦象與經文
+          </button>
+          <button onclick="switchUnit(2)" id="unit-tab-2" class="px-4 py-2.5 rounded-xl text-sm font-medium transition bg-paperDark text-ink hover:bg-borderLine">
+            ② 六爻白話解析
+          </button>
+          <button onclick="switchUnit(3)" id="unit-tab-3" class="px-4 py-2.5 rounded-xl text-sm font-medium transition bg-paperDark text-ink hover:bg-borderLine">
+            ③ 卦理結構透視
+          </button>
+          <button onclick="switchUnit(4)" id="unit-tab-4" class="px-4 py-2.5 rounded-xl text-sm font-medium transition bg-paperDark text-ink hover:bg-borderLine">
+            ④ 占卜變卦模擬
+          </button>
+          <button onclick="switchUnit(5)" id="unit-tab-5" class="px-4 py-2.5 rounded-xl text-sm font-medium transition bg-paperDark text-ink hover:bg-borderLine">
+            ⑤ 課後實戰練習
+          </button>
+        </nav>
+      </section>
+
+      <!-- ================= 單元一：卦象與經文 ================= -->
+      <section id="unit-panel-1" class="unit-panel space-y-6">
+        <div class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-borderLine">
+            <span class="px-3 py-1 rounded-lg bg-cinnabarLight text-cinnabar text-xs font-bold">第一層次・原始占卜經文</span>
+            <span id="jingBookPart" class="text-xs text-inkLight">出自《周易》上經</span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- 視覺化六爻卦象圖 -->
+            <div class="lg:col-span-4 bg-paper p-5 rounded-xl border border-borderLine flex flex-col items-center">
+              <div class="text-xs text-inkLight mb-3">本卦六爻結構（由下往上）</div>
+              <div id="unit1VisualLines" class="w-44 space-y-2.5">
+                <!-- 動態渲染六爻線條 -->
+              </div>
+              <div id="unit1TrigramSplit" class="mt-4 pt-3 border-t border-borderLine w-full text-center text-xs text-inkLight">
+                上乾（天）下乾（天）
+              </div>
+            </div>
+
+            <!-- 卦辭原文與白話詳解 -->
+            <div class="lg:col-span-8 bg-paper p-5 sm:p-6 rounded-xl border border-borderLine">
+              <div class="text-xs text-cinnabar font-bold tracking-widest mb-2">【周易・卦辭原文】</div>
+              <blockquote id="unit1GuaCiOriginal" class="font-serif-title text-xl sm:text-2xl font-black text-ink leading-relaxed">
+                乾，元、亨、利、貞。
+              </blockquote>
+              <div class="mt-4 pt-4 border-t border-borderLine">
+                <div class="text-xs font-bold text-ink mb-1.5">● 白話詳解與核心義理</div>
+                <p id="unit1GuaCiPlain" class="text-sm text-inkLight leading-relaxed">
+                  乾卦具有強大的原始創生力（元），發展過程順暢通達（亨），行動合宜能帶來實質收穫（利），但一切好處的前提是必須堅守正道與恆心（貞）。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二層次：《十翼》傳文詮釋 -->
+        <div class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-borderLine">
+            <span class="px-3 py-1 rounded-lg bg-goldLight text-goldAccent text-xs font-bold">第二層次・後世哲學詮釋（《十翼》傳文）</span>
+            <span class="text-xs text-inkLight">區分占卜經文與儒家修養哲學</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+            <div class="bg-paper p-5 rounded-xl border border-borderLine">
+              <div class="text-xs font-bold text-goldAccent mb-1">《彖傳》・解釋卦名與卦辭深意</div>
+              <blockquote id="unit1TuanOriginal" class="font-serif-title text-base sm:text-lg font-bold text-ink my-2 leading-relaxed">
+                大哉乾元，萬物資始，乃統天。
+              </blockquote>
+              <p id="unit1TuanPlain" class="text-sm text-inkLight leading-relaxed">
+                白話解析：乾卦的創始力量多麼偉大，萬事萬物都仰賴這股能量得以開始生長，它統攝著整個自然天道的運行。
+              </p>
+            </div>
+
+            <div class="bg-paper p-5 rounded-xl border border-borderLine">
+              <div class="text-xs font-bold text-cinnabar mb-1">《大象傳》・從卦象推導的人生修養</div>
+              <blockquote id="unit1XiangOriginal" class="font-serif-title text-base sm:text-lg font-bold text-ink my-2 leading-relaxed">
+                天行健，君子以自強不息。
+              </blockquote>
+              <p id="unit1XiangPlain" class="text-sm text-inkLight leading-relaxed">
+                白話解析：天體的運行剛健有力、日夜從不間斷；君子效法天的精神，應該持續精進自我、永不懈怠。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="switchUnit(2)" class="px-5 py-2.5 rounded-xl bg-cinnabar text-white text-sm font-bold hover:opacity-90 transition shadow-sm">
+            前往單元二：六爻白話解析 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 單元二：六爻白話解析 ================= -->
+      <section id="unit-panel-2" class="unit-panel hidden space-y-6">
+        <div class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-borderLine">
+            <div>
+              <h3 class="font-serif-title text-xl font-bold text-ink">六爻互動階梯圖（由下往上讀）</h3>
+              <p class="text-xs sm:text-sm text-inkLight mt-1">
+                陽爻稱為「九」，陰爻稱為「六」。點擊左側任意一爻，查看該爻的《周易》原文、白話說明與生活占卜指向：
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-goldLight text-goldAccent text-xs font-bold self-start sm:self-center">
+              初爻在最底・上爻在最頂
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+            <!-- 左側六爻階梯按鈕 -->
+            <div class="lg:col-span-5 bg-paper p-4 rounded-xl border border-borderLine space-y-2.5">
+              <div id="specialYaoContainer">
+                <!-- 乾卦用九 / 坤卦用六專屬按鈕 -->
+              </div>
+              <div class="text-[11px] text-center text-inkLight">▲ 頂端（第六爻・事情終局）</div>
+              <div id="yaoLadderContainer" class="space-y-2">
+                <!-- 動態渲染六爻按鈕 -->
+              </div>
+              <div class="text-[11px] text-center text-inkLight">▼ 起點（第一爻・事情萌芽）</div>
+            </div>
+
+            <!-- 右側單爻詳解面板 -->
+            <div id="yaoDetailPanel" class="lg:col-span-7 bg-paper p-5 sm:p-6 rounded-xl border border-borderLine min-h-[360px] flex flex-col justify-between">
+              <!-- 動態渲染選中爻位內容 -->
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button onclick="switchUnit(1)" class="px-4 py-2.5 rounded-xl bg-paperDark text-ink text-sm font-medium hover:bg-borderLine transition">
+            ← 返回單元一
+          </button>
+          <button onclick="switchUnit(3)" class="px-5 py-2.5 rounded-xl bg-cinnabar text-white text-sm font-bold hover:opacity-90 transition shadow-sm">
+            前往單元三：卦理結構透視 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 單元三：卦理結構透視 ================= -->
+      <section id="unit-panel-3" class="unit-panel hidden space-y-6">
+        <div class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-borderLine">
+            <div>
+              <h3 class="font-serif-title text-xl font-bold text-ink">本卦六爻結構力學自動分析</h3>
+              <p class="text-xs sm:text-sm text-inkLight mt-1">
+                系統已根據本卦的陰陽排列，自動為您演算每一爻的<strong>「三才位置」</strong>、<strong>「當位（得正）」</strong>、<strong>「得中」</strong>以及<strong>「正應呼應關係」</strong>。
+              </p>
+            </div>
+          </div>
+
+          <!-- 結構統計摘要卡 -->
+          <div id="structureSummaryCards" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5">
+            <!-- 動態生成得正數、得中爻、正應組數 -->
+          </div>
+
+          <!-- 六爻逐爻結構明細表 -->
+          <div class="mt-6 bg-paper p-4 sm:p-5 rounded-xl border border-borderLine">
+            <h4 class="font-serif-title text-base font-bold text-ink mb-3">六爻位置與陰陽屬性對照表（由上至下）</h4>
+            <div id="structureRowsContainer" class="space-y-2.5">
+              <!-- 動態生成六爻結構列 -->
+            </div>
+          </div>
+
+          <!-- 陰陽正應關係分析 -->
+          <div class="mt-6 bg-paper p-4 sm:p-5 rounded-xl border border-borderLine">
+            <h4 class="font-serif-title text-base font-bold text-ink mb-1">三組「相應」關係檢視（初與四、二與五、三與上）</h4>
+            <p class="text-xs text-inkLight mb-3">
+              下卦與上卦對應位置若為「一陰一陽」，稱為<strong>有應（正應）</strong>，代表內外呼應、容易獲得外援；若同為陽或同為陰，稱為<strong>無應（敵應）</strong>，代表內外立場一致或缺乏互補。
+            </p>
+            <div id="resonanceGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- 動態生成三組呼應卡 -->
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button onclick="switchUnit(2)" class="px-4 py-2.5 rounded-xl bg-paperDark text-ink text-sm font-medium hover:bg-borderLine transition">
+            ← 返回單元二
+          </button>
+          <button onclick="switchUnit(4)" class="px-5 py-2.5 rounded-xl bg-cinnabar text-white text-sm font-bold hover:opacity-90 transition shadow-sm">
+            前往單元四：占卜變卦模擬 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 單元四：占卜變卦模擬 ================= -->
+      <section id="unit-panel-4" class="unit-panel hidden space-y-6">
+        <div class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-borderLine">
+            <div>
+              <h3 class="font-serif-title text-xl font-bold text-cinnabar">即時陰陽變卦占卜引擎</h3>
+              <p class="text-xs sm:text-sm text-inkLight mt-1">
+                在《周易》占法中，<strong>本卦代表現況</strong>，<strong>動爻（陽變陰、陰變陽）代表轉折關鍵</strong>，<strong>之卦代表未來結果</strong>。請點擊左側任意一爻或多爻切換動靜狀態：
+              </p>
+            </div>
+            <button onclick="resetSimulatorToSingleMoving(0)" class="px-3 py-1.5 rounded-lg bg-paperDark hover:bg-borderLine text-xs font-bold text-ink self-start sm:self-center transition">
+              重設動爻
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+            <!-- 左側：本卦（可自由切換多爻動靜） -->
+            <div class="lg:col-span-4 bg-paper p-4 rounded-xl border border-borderLine">
+              <div class="text-center pb-3 border-b border-borderLine">
+                <span class="text-xs text-inkLight">現況（點擊切換動爻／可複選）</span>
+                <h4 id="simBenTitle" class="font-serif-title text-lg font-bold text-ink mt-0.5">本卦：乾為天 ䷀</h4>
+              </div>
+              <div id="simBenLinesContainer" class="mt-4 space-y-2.5">
+                <!-- 動態渲染六爻按鈕 -->
+              </div>
+            </div>
+
+            <!-- 中間：變化演算提示 -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center text-center p-4 bg-cinnabarLight/40 rounded-xl border border-cinnabar/25">
+              <span class="text-xs font-bold text-cinnabar px-2.5 py-0.5 rounded-full bg-paperCard border border-cinnabar/30">
+                陽極變陰・陰極變陽
+              </span>
+              <div id="simStatusTitle" class="font-serif-title text-lg font-black text-ink mt-3">
+                初九爻動（單一動爻）
+              </div>
+              <p id="simStatusRule" class="text-xs text-cinnabar font-medium mt-1.5 leading-relaxed">
+                依傳統朱熹《易學啟蒙》占法：一爻動時，以本卦該動爻爻辭為主要斷卦依據。
+              </p>
+              <div class="my-3 text-2xl text-cinnabar font-bold">
+                ⬇ 演變為 ⬇
+              </div>
+              <button onclick="jumpToZhiGua()" id="jumpZhiGuaBtn" class="px-3.5 py-1.5 rounded-lg bg-goldAccent text-white text-xs font-bold hover:opacity-90 transition shadow-xs">
+                前往學習此「之卦」課程 →
+              </button>
+            </div>
+
+            <!-- 右側：之卦（變卦結果） -->
+            <div class="lg:col-span-4 bg-paper p-4 rounded-xl border border-borderLine">
+              <div class="text-center pb-3 border-b border-borderLine">
+                <span class="text-xs text-goldAccent font-bold">未來趨勢（之卦）</span>
+                <h4 id="simZhiTitle" class="font-serif-title text-lg font-bold text-ink mt-0.5">之卦：天風姤 ䷫</h4>
+              </div>
+              <div id="simZhiLinesContainer" class="mt-4 space-y-2.5">
+                <!-- 動態渲染變卦六爻 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 綜合解卦結果面板 -->
+          <div id="simReadingBox" class="mt-6 bg-paper p-5 sm:p-6 rounded-xl border border-borderLine space-y-3">
+            <!-- 動態渲染完整解卦建議 -->
+          </div>
+        </div>
+
+        <div class="flex justify-between">
+          <button onclick="switchUnit(3)" class="px-4 py-2.5 rounded-xl bg-paperDark text-ink text-sm font-medium hover:bg-borderLine transition">
+            ← 返回單元三
+          </button>
+          <button onclick="switchUnit(5)" class="px-5 py-2.5 rounded-xl bg-cinnabar text-white text-sm font-bold hover:opacity-90 transition shadow-sm">
+            前往單元五：課後實戰練習 →
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 單元五：課後實戰練習 ================= -->
+      <section id="unit-panel-5" class="unit-panel hidden space-y-6">
+        <div class="bg-paperCard border border-borderLine rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-borderLine">
+            <div>
+              <h3 id="quizTitle" class="font-serif-title text-xl font-bold text-ink">第一課隨堂測驗：《乾為天》</h3>
+              <p class="text-xs sm:text-sm text-inkLight mt-1">
+                完成本課的卦義與占卜理解測驗，並記錄您的學習筆記。
+              </p>
+            </div>
+            <div id="quizStatusBadge" class="px-3.5 py-1.5 rounded-xl bg-paperDark text-ink text-xs font-bold self-start sm:self-center">
+              尚未作答
+            </div>
+          </div>
+
+          <div id="quizQuestionsContainer" class="mt-6 space-y-6">
+            <!-- 動態生成針對當前卦象的測驗題 -->
+          </div>
+
+          <!-- 個人學習筆記區（自動儲存至 localStorage） -->
+          <div class="mt-6 bg-paper p-5 rounded-xl border border-borderLine">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-goldAccent">● 個人研易筆記（自動儲存於本機瀏覽器）</span>
+              <span id="noteSavedHint" class="text-[11px] text-jade hidden">✔ 已自動保存</span>
+            </div>
+            <textarea id="hexagramNoteInput" oninput="saveCurrentNote(this.value)" rows="3" placeholder="寫下您對本卦卦辭、某個爻位或實際占卜應用的心得..." class="w-full p-3 rounded-xl bg-paperCard border border-borderLine text-sm text-ink focus:outline-none focus:border-cinnabar"></textarea>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-borderLine flex flex-wrap items-center justify-between gap-3">
+            <button onclick="switchUnit(4)" class="px-4 py-2.5 rounded-xl bg-paperDark text-ink text-sm font-medium hover:bg-borderLine transition">
+              ← 返回單元四
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="checkCurrentQuiz()" class="px-5 py-2.5 rounded-xl bg-cinnabar text-white text-sm font-bold hover:opacity-90 transition shadow-sm">
+                提交並查看詳解
+              </button>
+              <button onclick="toggleCompleteCurrent()" id="markCompleteBottomBtn" class="px-5 py-2.5 rounded-xl bg-jade text-white text-sm font-bold hover:opacity-90 transition shadow-sm">
+                ✔ 標記本課已完成
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 行動裝置六十四卦目錄抽屜 -->
+  <div id="mobileDrawer" class="fixed inset-0 bg-ink/50 z-50 hidden lg:hidden">
+    <div class="bg-paperCard w-80 max-w-[85vw] h-full p-4 flex flex-col shadow-xl">
+      <div class="flex items-center justify-between pb-3 border-b border-borderLine">
+        <h2 class="font-serif-title text-base font-bold text-ink">六十四卦課程目錄</h2>
+        <button onclick="toggleMobileDrawer()" class="px-2.5 py-1 rounded-lg bg-paperDark text-ink text-xs font-bold">
+          關閉 ✕
+        </button>
+      </div>
+      <div class="mt-2.5">
+        <input type="text" id="mobileSearchInput" oninput="filterHexagrams(this.value)" placeholder="搜尋卦名或卦序..." class="w-full px-3 py-2 rounded-xl bg-paper border border-borderLine text-xs text-ink focus:outline-none focus:border-cinnabar">
+      </div>
+      <div id="mobileStagesContainer" class="mt-3 space-y-2.5 overflow-y-auto flex-1 pr-1">
+        <!-- 動態同步渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-paperCard border-t border-borderLine mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-inkLight">
+      <div>《易經六十四卦》互動式線上學習課程・完整典藏版</div>
+      <div>收錄全六十四卦經傳原文、三百八十四爻白話詳解與陰陽變卦引擎</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 八卦基礎資料（經卦）
+    // =========================================================================
+    const TRIGRAMS = {
+      "111": { name: "乾", symbol: "☰", nature: "天", virtue: "剛健", element: "金" },
+      "000": { name: "坤", symbol: "☷", nature: "地", virtue: "柔順", element: "土" },
+      "100": { name: "震", symbol: "☳", nature: "雷", virtue: "動奮", element: "木" },
+      "011": { name: "巽", symbol: "☴", nature: "風", virtue: "入順", element: "木" },
+      "010": { name: "坎", symbol: "☵", nature: "水", virtue: "險陷", element: "水" },
+      "101": { name: "離", symbol: "☲", nature: "火", virtue: "麗明", element: "火" },
+      "001": { name: "艮", symbol: "☶", nature: "山", virtue: "篤止", element: "土" },
+      "110": { name: "兌", symbol: "☱", nature: "澤", virtue: "喜悅", element: "金" }
+    };
+
+    const STAGES = [
+      { id: 1, title: "第一階段｜乾坤與萬物初生", range: [1, 8] },
+      { id: 2, title: "第二階段｜人事與社會關係", range: [9, 16] },
+      { id: 3, title: "第三階段｜進退與變化", range: [17, 24] },
+      { id: 4, title: "第四階段｜人生與處世", range: [25, 32] },
+      { id: 5, title: "第五階段｜進退、家人與變革", range: [33, 40] },
+      { id: 6, title: "第六階段｜得失與事業發展", range: [41, 48] },
+      { id: 7, title: "第七階段｜革新與成熟", range: [49, 56] },
+      { id: 8, title: "第八階段｜最後的轉化", range: [57, 64] }
+    ];
+
+    // =========================================================================
+    // 2. 完整六十四卦資料庫（1~64卦，每卦含完整六爻原文與白話）
+    // lines: 由初爻(index 0)至上爻(index 5)，1為陽爻，0為陰爻
+    // =========================================================================
+    const HEXAGRAMS = [
+      {
+        num: 1, name: "乾為天", short: "乾", symbol: "䷀", lines: [1,1,1,1,1,1], book: "上經",
+        summary: "純陽剛健，自強不息，萬物創生之始。",
+        guaCi: "乾，元、亨、利、貞。",
+        guaCiPlain: "乾卦象徵純粹的剛健創造力。事情擁有極佳的開端（元），過程順暢通達（亨），行動合宜能獲實利（利），但一切好處的前提是必須堅守正道與恆心（貞）。",
+        tuan: "大哉乾元，萬物資始，乃統天。",
+        tuanPlain: "乾卦的創始力量多麼偉大，世間萬物都仰賴這股能量得以萌生，它統攝並主導著整個自然天道的運行。",
+        xiang: "天行健，君子以自強不息。",
+        xiangPlain: "天體運行剛健有力、日夜從不間斷；君子效法天的精神，應該持續精進自我、永不懈怠。",
+        specialYao: {
+          title: "用九：見群龍无首，吉。",
+          plain: "（六爻皆動時啟用）一群龍都極具能力，卻沒有誰強出頭當老大，大家各司其職、彼此配合，反而大吉。點破至剛之中必須懂得柔和收斂。",
+          advice: "局勢即將由純陽轉為純陰，宜放下個人強勢主導，轉向團隊共治與柔順包容。"
+        },
+        yaos: [
+          { orig: "初九：潛龍勿用。", plain: "龍還潛伏在深水底下，時機尚未成熟，現在不宜輕舉妄動。", advice: "問事業或投資，代表根基未穩、條件未備，宜低調蓄勢、打好基本功，切忌躁進。" },
+          { orig: "九二：見龍在田，利見大人。", plain: "龍出現在田野上，開始被大家看見，適合拜見有德行與地位的貴人。", advice: "能力開始展現，貴人運啟動，適合主動爭取曝光、尋求前輩指導或建立合作。" },
+          { orig: "九三：君子終日乾乾，夕惕若，厲，无咎。", plain: "君子整天勤奮努力，到了晚上依然保持警惕；處境雖有風險，但因謹慎而無災禍。", advice: "業務與責任加重，處於高壓過渡期，唯有戰戰兢兢做好風控，方能平安過關。" },
+          { orig: "九四：或躍在淵，无咎。", plain: "龍在深淵邊試探著跳躍，進退皆有空間，謹慎評估就不會有過失。", advice: "正面臨轉職、創業或擴張的十字路口，建議先小規模試水溫，保留進退彈性。" },
+          { orig: "九五：飛龍在天，利見大人。", plain: "龍已飛上高空，大展鴻圖的時刻到來，適合與賢能夥伴互相成就。", advice: "氣勢正旺、天時地利人和齊聚，掌握主導權，大膽推動核心計畫容易成功。" },
+          { orig: "上九：亢龍有悔。", plain: "龍飛得太高、太過頭了，已經沒有退路，將會招致懊悔。", advice: "強烈警訊！代表過度樂觀、貪心冒進或太過強勢，必須立刻踩煞車見好就收。" }
+        ]
+      },
+      {
+        num: 2, name: "坤為地", short: "坤", symbol: "䷁", lines: [0,0,0,0,0,0], book: "上經",
+        summary: "純陰柔順，厚德載物，包容承載萬物。",
+        guaCi: "坤，元亨，利牝馬之貞。君子有攸往，先迷後得主，利。西南得朋，東北喪朋。安貞吉。",
+        guaCiPlain: "坤卦象徵大地的柔順與包容。大為亨通，利於像母馬一樣柔順而堅韌地守正。若主動領頭容易迷失方向，跟隨正道則能找到歸宿；與志同道合者同行有利，安於正道則大吉。",
+        tuan: "至哉坤元，萬物資生，乃順承天。",
+        tuanPlain: "大地滋養萬物的力量至為偉大，萬物仰賴它得以生長成形，它順應著天道的規律默默承載一切。",
+        xiang: "地勢坤，君子以厚德載物。",
+        xiangPlain: "大地的地勢寬廣厚實、順應自然；君子效法大地的精神，應該培養深厚的德行來包容與承載萬事萬物。",
+        specialYao: {
+          title: "用六：利永貞。",
+          plain: "（六爻皆動時啟用）利於長久堅守正道。純陰轉為純陽，柔順之中建立起剛健的原則，永保吉祥。",
+          advice: "局勢將從被動轉為主動，只要始終守住正道與初心，長遠來看必能獲得豐碩回報。"
+        },
+        yaos: [
+          { orig: "初六：履霜，堅冰至。", plain: "腳下踩到薄霜，就知道嚴寒結冰的冬天即將來臨。", advice: "見微知著的警訊！小問題或小徵兆已經出現，必須及早防範未然，切勿掉以輕心。" },
+          { orig: "六二：直，方，大，不習无不利。", plain: "心地正直、處事方正、心胸寬大，即使不刻意造作，也無往不利。", advice: "全卦最美之爻（既中且正）。只要秉持誠信正直的態度做事，自然順暢無阻。" },
+          { orig: "六三：含章可貞。或從王事，无成有終。", plain: "內心蘊含才華但不張揚，堅守正道；輔佐上司辦事，不居功卻能圓滿完成任務。", advice: "適合扮演幕僚與執行者角色，低調務實、把功勞歸給團隊，反而能獲得長遠信任。" },
+          { orig: "六四：括囊，无咎无譽。", plain: "把口袋緊緊紮起來，謹言慎行，既不會招來災禍，也不會有讚譽。", advice: "環境敏感多變，此時少說多看、明哲保身最安全，不宜強出頭發表意見。" },
+          { orig: "六五：黃裳，元吉。", plain: "穿著黃色的下衣（象徵中庸與謙遜的尊貴），大為吉祥。", advice: "身居高位卻能保持謙和低調、尊重專業，以柔克剛，將帶來極為吉祥的結果。" },
+          { orig: "上六：龍戰于野，其血玄黃。", plain: "陰氣極盛與陽氣在郊野激烈交戰，兩敗俱傷，流下青黃色的血。", advice: "過度固執或強出頭導致正面衝突，雙方皆受損傷，提醒柔順之道不可走到極端。" }
+        ]
+      },
+      {
+        num: 3, name: "水雷屯", short: "屯", symbol: "䷂", lines: [1,0,0,0,1,0], book: "上經",
+        summary: "萬物始生，草創維艱，宜建侯而不寧。",
+        guaCi: "屯，元亨利貞。勿用有攸往，利建侯。",
+        guaCiPlain: "屯象徵草木破土而出的艱難開端。大方向亨通且利於守正，但目前不宜貿然遠行擴張，最適合建立組織根基、廣納幫手來穩定局面。",
+        tuan: "屯，剛柔始交而難生，動乎險中，大亨貞。",
+        tuanPlain: "屯卦是陰陽剛柔初次交會而產生艱難，在險阻之中仍能奮發行動，因此只要守正就能大為亨通。",
+        xiang: "雲雷，屯；君子以經綸。",
+        xiangPlain: "雲氣聚集、雷聲震動卻尚未下雨，這就是屯卦；君子效法此象，應該著手梳理頭緒、規劃制度、整頓秩序。",
+        yaos: [
+          { orig: "初九：磐桓，利居貞，利建侯。", plain: "徘徊不前、審慎觀察，利於安居守正，利於建立根基與尋找幫手。", advice: "創業或新計畫剛起步，切忌急躁盲動，先穩住陣腳、組建核心團隊才是上策。" },
+          { orig: "六二：屯如邅如，乘馬班如。匪寇婚媾，女子貞不字，十年乃字。", plain: "前進艱難、盤旋不前；來的不是強盜而是求婚者，女子堅守原則不輕易許嫁，十年後才出嫁。", advice: "眼前合作或感情看似波折重重，對方其實並無惡意，但條件未熟，需要時間考驗與等待。" },
+          { orig: "六三：即鹿无虞，惟入于林中，君子幾不如舍，往吝。", plain: "追逐野鹿卻沒有嚮導，盲目衝進深林之中；君子見機行事不如放棄，硬往前走會陷入困窘。", advice: "在缺乏專業引導與資源的情況下盲目追逐目標，容易迷失受困，應懂得及時止損。" },
+          { orig: "六四：乘馬班如，求婚媾，往吉，无不利。", plain: "騎著馬盤旋等待，主動尋求理想的合作對象，前往則吉祥，無往不利。", advice: "自身條件不足時，主動放下身段尋求強有力的夥伴或貴人合作，事情就能順利突破。" },
+          { orig: "九五：屯其膏，小貞吉，大貞凶。", plain: "恩澤與資源被囤積無法向下流通；小事守正吉祥，大事急求速成則有凶險。", advice: "資源卡關、上下溝通受阻，此時只適合處理日常小事、逐步改善，不宜推動大型改革。" },
+          { orig: "上六：乘馬班如，泣血漣如。", plain: "騎在馬上盤旋無路可走，悲傷得連眼淚都哭出血來。", advice: "在困境中缺乏外援又不知變通，陷入孤立無援的焦慮，必須徹底調整心態與方向。" }
+        ]
+      },
+      {
+        num: 4, name: "山水蒙", short: "蒙", symbol: "䷃", lines: [0,1,0,0,0,1], book: "上經",
+        summary: "啟蒙教育，山下出泉，破除蒙昧之道。",
+        guaCi: "蒙，亨。匪我求童蒙，童蒙求我。初筮告，再三瀆，瀆則不告。利貞。",
+        guaCiPlain: "蒙象徵蒙昧待啟。事情能夠亨通，但不是老師去求學生，而是學生誠心來求教。第一次誠心請教就給予解答，若反覆試探褻瀆則不再回答，利於堅守正道。",
+        tuan: "蒙，山下有險，險而止，蒙。",
+        tuanPlain: "山下有水險，遇到危險而停步不前，這就是蒙昧困惑的狀態；透過適當的啟發教育就能突破迷惘。",
+        xiang: "山下出泉，蒙；君子以果行育德。",
+        xiangPlain: "山腳下流出清澈的泉水，這就是蒙卦；君子效法泉水純淨向前的精神，以果斷的行動培養品德。",
+        yaos: [
+          { orig: "初六：發蒙，利用刑人，用說桎梏，以往吝。", plain: "啟發蒙昧，適合立下規矩來端正行為，之後便解除束縛；若一味放縱不管，發展會陷入困窘。", advice: "新人訓練或建立新制度初期，必須先明確規矩與底線，立好標準後再給予發揮空間。" },
+          { orig: "九二：包蒙，吉；納婦，吉；子克家。", plain: "寬容接納蒙昧者，吉祥；迎娶賢妻，吉祥；兒子能夠承擔起家庭重任。", advice: "具備包容心與耐心去帶領團隊或晚輩，能獲得優秀夥伴支持，事業得以穩健承接。" },
+          { orig: "六三：勿用取女，見金夫，不有躬，无攸利。", plain: "不要娶這樣的女子，她一見到有錢的男子就失去自我原則，沒有任何好處。", advice: "合作或交往切忌見利忘義、隨波逐流，缺乏原則的對象只會帶來損失。" },
+          { orig: "六四：困蒙，吝。", plain: "被困在蒙昧之中卻不肯學習請教，將會陷入困窘。", advice: "閉門造車、固執己見而不願向外界請益，是阻礙進步的最大原因。" },
+          { orig: "六五：童蒙，吉。", plain: "像純真孩童一樣虛心求教，吉祥。", advice: "保持空杯心態，不恥下問、尊重專業指導，反而能獲得最好的成長與幫助。" },
+          { orig: "上九：擊蒙，不利為寇，利禦寇。", plain: "嚴厲敲擊破除頑固的蒙昧；不宜主動侵犯別人，而利於抵禦外來的侵害。", advice: "面對極度頑固的問題需果斷矯正，但手段要適度，以保護正道為主，切忌過度苛刻。" }
+        ]
+      },
+      {
+        num: 5, name: "水天需", short: "需", symbol: "䷄", lines: [1,1,1,0,1,0], book: "上經",
+        summary: "雲上於天，等待時機，飲食宴樂蓄勢。",
+        guaCi: "需，有孚，光亨，貞吉。利涉大川。",
+        guaCiPlain: "需代表有原則的等待。只要心懷誠信，前途便光明亨通，堅守正道則吉祥，時機成熟時利於跨越艱難險阻。",
+        tuan: "需，須也；險在前也。剛健而不陷，其義不困窮矣。",
+        tuanPlain: "需就是等待的意思，因為前方有險阻。內在剛健有實力而不冒進陷落，所以最終不會陷入困窮。",
+        xiang: "雲上於天，需；君子以飲食宴樂。",
+        xiangPlain: "雲氣升上天空，靜待陰陽交匯而降雨，這就是需卦；君子在此時應該從容飲食、休養生息、保持樂觀以待良機。",
+        yaos: [
+          { orig: "初九：需于郊，利用恒，无咎。", plain: "在遠離險境的郊外等待，利於保持恆心與常態，沒有災禍。", advice: "距離風險還遠，切勿提前焦慮或躁動，維持正常步調耐心等待即可。" },
+          { orig: "九二：需于沙，小有言，終吉。", plain: "在靠近水邊的沙地上等待，雖然會有一點流言蜚語，但最終吉祥。", advice: "已接近問題邊緣，難免聽到閒言碎語，保持寬容冷靜不計較，最終結果是好的。" },
+          { orig: "九三：需于泥，致寇至。", plain: "在泥濘的水邊等待，陷入被動，反而招致盜賊前來侵犯。", advice: "太過逼近危險區域而進退失據，容易引發衝突與損失，必須提高警覺、謹慎應對。" },
+          { orig: "六四：需于血，出自穴。", plain: "在血光險境中等待，順應情勢從洞穴中退出來。", advice: "已身處衝突或危機核心，此時不可硬拼，順勢退讓、脫離險境才是保身之道。" },
+          { orig: "九五：需于酒食，貞吉。", plain: "在美酒佳餚中從容等待時機，堅守正道則吉祥。", advice: "掌握核心資源與優勢，不必急躁，以從容愉悅的心態款待夥伴、靜候水到渠成。" },
+          { orig: "上六：入于穴，有不速之客三人來，敬之終吉。", plain: "退入洞穴靜守，有三位不請自來的客人到訪，以禮敬重他們，最終吉祥。", advice: "等待已到盡頭，意想不到的轉機或外援突然出現，以謙遜誠懇的態度接待便能化險為夷。" }
+        ]
+      },
+      {
+        num: 6, name: "天水訟", short: "訟", symbol: "䷅", lines: [0,1,0,1,1,1], book: "上經",
+        summary: "天水違行，爭訟之象，作事謀始戒爭。",
+        guaCi: "訟，有孚窒惕，中吉，終凶。利見大人，不利涉大川。",
+        guaCiPlain: "訟代表爭執與訴訟。即使有誠信但受阻不通，必須保持警惕；適可而止則吉祥，若爭到底則必有凶險。利於尋求公正大人調解，不利於冒險強行。",
+        tuan: "訟，上剛下險，險而健，訟。",
+        tuanPlain: "上方剛強、下方險陷，內心險詐而外在剛強，這就是引發爭訟的根源。",
+        xiang: "天與水違行，訟；君子以作事謀始。",
+        xiangPlain: "天向上升、水向下流，兩者背道而馳，這就是訟卦；君子因此明白，做事在開始前就必須周密規劃、訂明契約，以杜絕日後的爭端。",
+        yaos: [
+          { orig: "初六：不永所事，小有言，終吉。", plain: "不把爭執的事情無限擴大，雖然有一點口舌是非，但最終吉祥。", advice: "衝突剛發生時就及早收手、不糾纏到底，雖然有些小委屈，但能換來圓滿結局。" },
+          { orig: "九二：不克訟，歸而逋，其邑人三百戶，无眚。", plain: "爭訟無法取勝，退回家鄉躲避，使封邑三百戶百姓免受連累，沒有災禍。", advice: "實力不如對方且理虧或處於劣勢，主動退讓避戰是最明智的止損策略。" },
+          { orig: "六三：食舊德，貞厲，終吉。或從王事，无成。", plain: "安享原有的福分，堅守正道雖感危懼但最終吉祥；若跟隨上司辦事，不居功名。", advice: "安分守己、守住既有成果，不要參與無謂的權力或利益爭奪，自然平安無事。" },
+          { orig: "九四：不克訟，復即命，渝，安貞吉。", plain: "爭訟不能取勝，回頭順應正理，改變爭執的念頭，安於正道則吉祥。", advice: "意識到爭執無益後，及時調整態度、遵守規則與約定，內心安定便能轉凶為吉。" },
+          { orig: "九五：訟，元吉。", plain: "由中正公正的領導者來裁決訴訟，大為吉祥。", advice: "若問糾紛或官司，遇到公正無私的仲裁者或貴人主持公道，事情將獲得合理圓滿解決。" },
+          { orig: "上九：或錫之鞶帶，終朝三褫之。", plain: "即使因為爭訟贏得了象徵榮譽的官帶，一天之內也會被剝奪三次。", advice: "警告！就算靠強硬手段贏了官司或爭贏了面子，得來的利益也無法長久，反而招來怨恨。" }
+        ]
+      },
+      {
+        num: 7, name: "地水師", short: "師", symbol: "䷆", lines: [0,1,0,0,0,0], book: "上經",
+        summary: "地中有水，統帥出師，容民畜眾之道。",
+        guaCi: "師，貞，丈人吉，无咎。",
+        guaCiPlain: "師代表統率軍隊或大型團隊行動。必須師出有名、堅守正道，並由德高望重、經驗豐富的老成之人擔任統帥，才能吉祥且沒有災禍。",
+        tuan: "師，眾也，貞正也，能以眾正，可以王矣。",
+        tuanPlain: "師就是眾人的意思，貞就是正道；能夠帶領眾人走在正道上，就能成就大業。",
+        xiang: "地中有水，師；君子以容民畜眾。",
+        xiangPlain: "大地之中蘊藏著豐沛的水源，這就是師卦；君子效法此象，平時就應該寬容愛護民眾、積蓄人才與力量。",
+        yaos: [
+          { orig: "初六：師出以律，否臧凶。", plain: "軍隊出征必須嚴守紀律；如果紀律廢弛，即使暫時打勝仗也會有凶險。", advice: "專案或團隊行動之初，制度與紀律是最重要的根基，沒有規矩必敗無疑。" },
+          { orig: "九二：在師中，吉，无咎，王三錫命。", plain: "統帥身處團隊核心，既中且正，吉祥無咎，君王多次頒發嘉獎命令。", advice: "負責人具備專業與擔當，深受高層信任與授權，是帶領團隊克敵制勝的關鍵。" },
+          { orig: "六三：師或輿尸，凶。", plain: "軍隊指揮不統一，可能會載著戰死者的屍體回來，凶險。", advice: "多頭馬車、外行領導內行或內部意見分裂，將導致行動慘敗，必須統一指揮權。" },
+          { orig: "六四：師左次，无咎。", plain: "軍隊暫時向左後方撤退駐紮，審時度勢，沒有災禍。", advice: "察覺形勢不利時，有策略地暫時撤退、保存實力，不是怯懦而是高明的戰術。" },
+          { orig: "六五：田有禽，利執言，无咎。長子帥師，弟子輿尸，貞凶。", plain: "田野裡有野獸糟蹋莊稼，師出有名進行圍捕，無咎；但必須讓有經驗的長子統帥，若讓沒經驗的弟子瞎指揮，就算動機純正也凶險。", advice: "用人唯才！必須把重任交給真正有實戰經驗的領導者，切忌任人唯親。" },
+          { orig: "上六：大君有命，開國承家，小人勿用。", plain: "大功告成，君王頒布封賞命令，分封諸侯與大夫；但品行不正的小人絕對不可重用。", advice: "專案成功後的論功行賞階段，小人只可給予物質獎勵，絕不可賦予管理實權。" }
+        ]
+      },
+      {
+        num: 8, name: "水地比", short: "比", symbol: "䷇", lines: [0,0,0,0,1,0], book: "上經",
+        summary: "地上有水，親比輔佐，團隊凝聚之道。",
+        guaCi: "比，吉。原筮，元永貞，无咎。不寧方來，後夫凶。",
+        guaCiPlain: "比象徵親近、團結與結盟，吉祥。必須再三審視確認對方是否具備長遠的正道，才能無咎。原本不安的人紛紛前來歸附，但遲疑觀望、最後才來的人則有凶險。",
+        tuan: "比，吉也，比，輔也，下順從也。",
+        tuanPlain: "比卦吉祥，因為比是互相輔助的意思，下方眾人真心順從中正的領導者。",
+        xiang: "地上有水，比；先王以建萬國，親諸侯。",
+        xiangPlain: "水流在大地上與土地緊密相依，這就是比卦；古代聖王效法此象，建立萬國並親近安撫各地諸侯。",
+        yaos: [
+          { orig: "初六：有孚比之，无咎。有孚盈缶，終來有它，吉。", plain: "懷著誠信去親近合作，沒有過失；只要內心真誠像裝滿瓦罐一樣充實，最終會有意外的好運與吉祥。", advice: "人際交往與合作貴在真誠樸實，不玩弄心機，日久自會吸引貴人與好機會。" },
+          { orig: "六二：比之自內，貞吉。", plain: "從內部主動去親近中正的領導者，堅守正道則吉祥。", advice: "秉持正道與誠意與核心團隊緊密合作，不攀附權貴，結果必然順遂吉祥。" },
+          { orig: "六三：比之匪人。", plain: "親近了不該親近的人（品行不正或立場不合之輩）。", advice: "交友或合作對象選擇錯誤，容易受人連累，應及早看清對象並保持距離。" },
+          { orig: "六四：外比之，貞吉。", plain: "向外親近輔佐賢明的領導者，堅守正道則吉祥。", advice: "放下小圈子的成見，主動與外部優秀團隊或明智上司結盟，前景看好。" },
+          { orig: "九五：顯比，王用三驅，失前禽，邑人不誡，吉。", plain: "光明正大地親近眾人；君王打獵只從三面圍捕，放走往前逃跑的禽獸，部屬也無須刻意防備，吉祥。", advice: "領導者心胸坦蕩、來者不拒、去者不追，用真心而非控制來凝聚人心，自然大吉。" },
+          { orig: "上六：比之无首，凶。", plain: "親近結盟卻沒有核心領導，也錯過了最初建立關係的時機，凶險。", advice: "猶豫不決、錯失加入團隊的最佳時機，最終孤立無援，提醒行動要把握當下。" }
+        ]
+      },
+      {
+        num: 9, name: "風天小畜", short: "小畜", symbol: "䷈", lines: [1,1,1,0,1,1], book: "上經",
+        summary: "風行天上，小有積蓄，能量暫受阻隔。",
+        guaCi: "小畜，亨。密雲不雨，自我西郊。",
+        guaCiPlain: "小畜象徵力量還小、逐步積蓄的階段。大方向亨通，但就像西郊天空聚集了濃密雲層卻還下不了雨，代表能量還在醞釀，暫時無法大施拳腳。",
+        tuan: "小畜，柔得位而上下應之，曰小畜。健而巽，剛中而志行，乃亨。",
+        tuanPlain: "一陰居四位得正，上下五陽都與之呼應，以柔蓄剛；內心剛健而外在謙遜，剛正居中而志向得以推行，所以亨通。",
+        xiang: "風行天上，小畜；君子以懿文德。",
+        xiangPlain: "微風吹行在天空之上，未能立刻降雨，這就是小畜卦；君子在此時應該修養美好的文采與品德，充實內涵。",
+        yaos: [
+          { orig: "初九：復自道，何其咎，吉。", plain: "依循正道返回本位，怎麼會有過失呢？吉祥。", advice: "前進受阻時，主動退回原本的軌道與原則，不硬碰硬，反而平安吉祥。" },
+          { orig: "九二：牽復，吉。", plain: "與志同道合的夥伴互相牽引、一起退回正道，吉祥。", advice: "懂得與團隊彼此提醒、不盲目冒進，共同守住底線，自然吉祥。" },
+          { orig: "九三：輿說輻，夫妻反目。", plain: "車輪的輻條脫落無法前進，夫妻之間發生爭吵反目。", advice: "過度急躁硬衝導致內部失和、工具故障，提醒溝通切忌強勢逼迫。" },
+          { orig: "六四：有孚，血去惕出，无咎。", plain: "心懷誠信，傷害遠去、憂懼解除，沒有災禍。", advice: "以真誠與柔和的態度化解對立，能獲得上位者信任，化險為夷。" },
+          { orig: "九五：有孚攣如，富以其鄰。", plain: "懷著誠信緊密團結，與鄰居夥伴共同分享財富與成果。", advice: "資源已逐步累積完成，與夥伴誠信共享、互助共贏，事業將穩步向上。" },
+          { orig: "上九：既雨既處，尚德載，婦貞厲。月幾望，君子征凶。", plain: "雨已經下了，陰氣積蓄已滿；若再繼續強求擴張，就像月亮接近十五滿月，君子再往前衝必有凶險。", advice: "小有成就後切忌貪心不足！此時該見好就收、停止擴張，否則盛極必反。" }
+        ]
+      },
+      {
+        num: 10, name: "天澤履", short: "履", symbol: "䷉", lines: [1,1,0,1,1,1], book: "上經",
+        summary: "上天下澤，履虎尾不咥人，謹慎守禮。",
+        guaCi: "履虎尾，不咥人，亨。",
+        guaCiPlain: "履代表實踐與禮節。處境就像踩在老虎尾巴上一樣驚險，但因為態度謙遜和悅、遵守禮法，老虎不會咬人，事情終能亨通。",
+        tuan: "履，柔履剛也。說而應乎乾，是以履虎尾，不咥人，亨。",
+        tuanPlain: "履是柔順跟隨剛強；和悅地順應剛健的天道，所以即使踩到老虎尾巴也不會被咬，得以亨通。",
+        xiang: "上天下澤，履；君子以辨上下，定民志。",
+        xiangPlain: "天在上方、澤在下方，尊卑秩序井然，這就是履卦；君子效法此象，明確分辨上下職責與禮節，使人心安定。",
+        yaos: [
+          { orig: "初九：素履，往无咎。", plain: "秉持樸素真誠的初心去實踐，前往沒有過失。", advice: "剛起步時不慕虛榮、踏實做事，保持單純初心就不會出錯。" },
+          { orig: "九二：履道坦坦，幽人貞吉。", plain: "走在平坦寬廣的大道上，淡泊名利的隱士堅守正道則吉祥。", advice: "心境坦蕩、不爭名奪利，穩健走好自己的路，自然吉祥。" },
+          { orig: "六三：眇能視，跛能履，履虎尾，咥人，凶。武人為于大君。", plain: "眼睛視力不好卻硬要看，腳跛了卻硬要走，踩到老虎尾巴被咬傷，凶險；就像魯莽的武夫硬要當國君。", advice: "能力與位置不匹配卻剛愎自用、冒險躁進，必招致嚴重失敗。" },
+          { orig: "九四：履虎尾，愬愬，終吉。", plain: "踩在老虎尾巴上，內心充滿戒慎恐懼，最終吉祥。", advice: "伴君如伴虎或處於高風險環境，只要時刻保持敬畏與謹慎，就能安全過關。" },
+          { orig: "九五：夬履，貞厲。", plain: "行事果斷剛毅，即使堅守正道也帶有危險。", advice: "身居高位握有大權，若決策過於強硬缺乏彈性，容易引發反彈，需注意柔和溝通。" },
+          { orig: "上九：視履考祥，其旋元吉。", plain: "回頭檢視自己走過的路、考察得失征兆，若能圓滿周全則大為吉祥。", advice: "階段性總結與覆盤時刻！只要過去每一步都踏實無愧，回頭檢視必是大吉。" }
+        ]
+      },
+      {
+        num: 11, name: "地天泰", short: "泰", symbol: "䷊", lines: [1,1,1,0,0,0], book: "上經",
+        summary: "天地交泰，陰陽和暢，小往大來吉亨。",
+        guaCi: "泰，小往大來，吉亨。",
+        guaCiPlain: "泰代表通達安泰。天氣下降、地氣上升，陰陽交融和諧；小的付出換來大的收穫，諸事吉祥亨通。",
+        tuan: "泰，小往大來，吉亨。則是天地交而萬物通也，上下交而其志同也。",
+        tuanPlain: "天地之氣交融而萬物通暢，領導者與基層心意相通、志同道合，這就是泰卦的真諦。",
+        xiang: "天地交，泰；后以財成天地之道，輔相天地之宜，以左右民。",
+        xiangPlain: "天地交會通暢，這就是泰卦；君王效法此象，順應自然規律進行規劃調節，輔助萬物生長以造福百姓。",
+        yaos: [
+          { orig: "初九：拔茅茹，以其彙，征吉。", plain: "拔起茅草時連根帶起同類的草，志同道合者一同前進，吉祥。", advice: "好時機到來，適合與優秀團隊或夥伴攜手合作、共同開拓新局。" },
+          { orig: "九二：包荒，用馮河，不遐遺，朋亡，得尚于中行。", plain: "心胸寬廣包容粗獷之人，有徒步過河的勇氣，不遺漏遠方賢才，不結黨營私，合乎中庸之道。", advice: "事業順遂時更要具備大格局，包容不同意見、果斷行動且大公無私，方能長保榮景。" },
+          { orig: "九三：无平不陂，无往不復，艱貞无咎。勿恤其孚，于食有福。", plain: "沒有平地不會變成山坡，沒有只去不回的道理；在艱難中守正就沒有災禍，不必過度憂慮，安享福分。", advice: "居安思危！繁榮到了頂點必然開始出現波動，提前做好風險準備就能守住福氣。" },
+          { orig: "六四：翩翩不富，以其鄰，不戒以孚。", plain: "輕快飛翔不貪圖財富，與鄰居夥伴真誠相待、無須猜忌。", advice: "放下架子與基層真誠溝通，建立互信團隊，不需刻意防備就能順利合作。" },
+          { orig: "六五：帝乙歸妹，以祉元吉。", plain: "商王帝乙將女兒下嫁給賢臣，謙遜下交而帶來福祉，大為吉祥。", advice: "高位者懂得禮賢下士、尊重專業，將帶來極為和諧與吉祥的成果。" },
+          { orig: "上六：城復于隍，勿用師。自邑告命，貞吝。", plain: "城牆倒塌回填進護城河裡，此時不可動用武力；只能治理好自己內部，就算守正也難免困窘。", advice: "安泰局面已走到盡頭，問題積重難返，此時切忌對外擴張，應立刻收縮整頓內部。" }
+        ]
+      },
+      {
+        num: 12, name: "天地否", short: "否", symbol: "䷋", lines: [0,0,0,1,1,1], book: "上經",
+        summary: "天地不交，閉塞不通，君子儉德避難。",
+        guaCi: "否之匪人，不利君子貞，大往小來。",
+        guaCiPlain: "否代表閉塞不通。天氣上升、地氣下降，彼此隔絕；小人當道、環境不利於君子施展抱負，付出多而收穫少。",
+        tuan: "否之匪人，不利君子貞，大往小來。則是天地不交而萬物不通也，上下不交而天下无邦也。",
+        tuanPlain: "天地之氣互不交流，萬物無法通暢；上下階層隔絕不溝通，組織就會失去凝聚力。",
+        xiang: "天地不交，否；君子以儉德辟難，不可榮以祿。",
+        xiangPlain: "天地互不交融，這就是否卦；君子在閉塞時期應該收斂鋒芒、節儉修德以避開災禍，不可貪圖高官厚祿。",
+        yaos: [
+          { orig: "初六：拔茅茹，以其彙，貞吉亨。", plain: "拔起茅草連帶同類一起拔起，在閉塞初期與志同道合者共同守正，吉祥亨通。", advice: "大環境開始轉壞，與正直夥伴互相扶持、守住原則不隨波逐流，便能平安度過。" },
+          { orig: "六二：包承，小人吉；大人否亨。", plain: "懂得包容順從，小人因此獲得吉祥；而有德行的大人則安於閉塞、守正待時而亨通。", advice: "處於逆境中，放下身段忍耐包容，不與環境硬碰硬，默默累積實力等待轉機。" },
+          { orig: "六三：包羞。", plain: "內心懷著羞愧（因不當位而想攀附卻感到不安）。", advice: "提醒檢視自己的行為是否合乎正道，切勿為了利益做出違背良心之事。" },
+          { orig: "九四：有命无咎，疇離祉。", plain: "順應天命與大勢而行，沒有災禍，同類夥伴也都能沾光受福。", advice: "閉塞已過半，轉機開始浮現，順應時勢積極作為，能帶領團隊走出低谷。" },
+          { orig: "九五：休否，大人吉。其亡其亡，繫于苞桑。", plain: "停止了閉塞的局面，大人吉祥；但仍要時刻警惕『會不會滅亡』，像把根基綁在堅固的桑樹上一樣穩固。", advice: "局勢雖然好轉，但根基尚未完全穩固，必須保持高度危機意識才能長治久安。" },
+          { orig: "上九：傾否，先否後喜。", plain: "徹底傾覆了閉塞的局面，先經歷艱難閉塞，之後迎來喜悅。", advice: "否極泰來！漫長的黑暗與阻礙終於結束，積極行動打破僵局，好運即將到來。" }
+        ]
+      },
+      {
+        num: 13, name: "天火同人", short: "同人", symbol: "䷌", lines: [1,0,1,1,1,1], book: "上經",
+        summary: "天與火同，志同道合，通天下之志。",
+        guaCi: "同人于野，亨。利涉大川，利君子貞。",
+        guaCiPlain: "同人象徵與人和同。在廣闊的原野上不分親疏地與人合作，大為亨通，利於共同克服艱難險阻，利於君子堅守正道。",
+        tuan: "同人，柔得位得中而應乎乾，曰同人。文明以健，中正而應，君子正也。",
+        tuanPlain: "六二陰爻得位又得中，與九五乾剛相呼應；內在文明有禮而外在剛健有力，這才是君子真正的和同之道。",
+        xiang: "天與火，同人；君子以類族辨物。",
+        xiangPlain: "天在上方、火光向上燃燒與天相合，這就是同人卦；君子效法此象，審慎分辨事物的類別與差異，求同存異。",
+        yaos: [
+          { orig: "初九：同人于門，无咎。", plain: "剛走出家門就與人和善相交，不偏私，沒有過失。", advice: "開放心胸、主動走出舒適圈與人交流，不搞小圈子，合作順利無咎。" },
+          { orig: "六二：同人于宗，吝。", plain: "只跟自己同宗族的小圈子人合作，眼界狹隘，會陷入困窘。", advice: "警告！切忌排外或只用自己人，格局太小將限制發展，必須擴大合作範圍。" },
+          { orig: "九三：伏戎于莽，升其高陵，三歲不興。", plain: "把軍隊埋伏在草叢裡，登上高坡窺伺對手，三年都不敢發動進攻。", advice: "心懷猜忌、暗中防備夥伴，導致彼此耗損、停滯不前，合作貴在坦誠。" },
+          { orig: "九四：乘其墉，弗克攻，吉。", plain: "爬上對方的城牆準備進攻，但意識到理虧而放棄攻擊，吉祥。", advice: "發生衝突或競爭時，懂得及時懸崖勒馬、化干戈為玉帛，反而吉祥。" },
+          { orig: "九五：同人，先號咷而後笑。大師克相遇。", plain: "尋求志同道合者，起初因阻隔而痛苦哭泣，最終排除萬難歡笑相聚。", advice: "真誠的合作或感情在經歷重重考驗與誤解後，終能突破障礙、圓滿相會。" },
+          { orig: "上九：同人于郊，无悔。", plain: "在遠離塵囂的郊外與人淡然相交，沒有懊悔。", advice: "保持君子之交淡如水的距離，雖無熱烈成就，但也無紛爭懊悔。" }
+        ]
+      },
+      {
+        num: 14, name: "火天大有", short: "大有", symbol: "䷍", lines: [1,1,1,1,0,1], book: "上經",
+        summary: "火在天上，大有收穫，遏惡揚善順天。",
+        guaCi: "大有，元亨。",
+        guaCiPlain: "大有象徵大有收穫、豐盛富有。太陽高掛在天空照耀萬物，事情極為順暢亨通。",
+        tuan: "大有，柔得尊位大中，而上下應之，曰大有。其德剛健而文明，應乎天而時行，是以元亨。",
+        tuanPlain: "六五陰爻居於尊貴君位且得中，上下五陽皆誠心輔佐；內在剛健而外在文明，順應天時而行，因此大為亨通。",
+        xiang: "火在天上，大有；君子以遏惡揚善，順天休命。",
+        xiangPlain: "太陽高懸在天空普照大地，這就是大有卦；君子效法光明普照的精神，遏止惡行、表揚善舉，順應天道美好的使命。",
+        yaos: [
+          { orig: "初九：无交害，匪咎，艱則无咎。", plain: "沒有沾染驕奢的害處，本來就沒有過失；只要時刻保持艱難創業的警惕心，就不會有災禍。", advice: "資源豐富之初，切忌忘本驕傲，保持樸實謹慎即可長保平安。" },
+          { orig: "九二：大車以載，有攸往，无咎。", plain: "用堅固的大車裝載豐厚的物資，前往遠方發展，沒有過失。", advice: "實力雄厚、團隊堅強，足以承擔重任，放手推進大計畫必能順利達成。" },
+          { orig: "九三：公用亨于天子，小人弗克。", plain: "公侯將豐碩的成果奉獻給天子，心胸狹隘的小人無法做到這一點。", advice: "懂得分享成果、回饋社會與團隊，格局越大收穫越多；自私自利者無法長久。" },
+          { orig: "九四：匪其彭，无咎。", plain: "不炫耀自己的盛大富有，謙遜低調，沒有災禍。", advice: "財富或地位達到高峰時，懂得收斂鋒芒、不張揚炫富，才能避免招人嫉妒。" },
+          { orig: "六五：厥孚交如，威如，吉。", plain: "以真誠信用與人交往，同時保有端莊威嚴，吉祥。", advice: "領導者既要真誠待人，也要建立明確規矩與威信，恩威並濟則大吉。" },
+          { orig: "上九：自天祐之，吉无不利。", plain: "連上天都來保佑他，吉祥且無往不利。", advice: "全卦最高境界！因為謙遜守正、順應天道，獲得天助人助，萬事順遂。" }
+        ]
+      },
+      {
+        num: 15, name: "地山謙", short: "謙", symbol: "䷎", lines: [0,0,1,0,0,0], book: "上經",
+        summary: "地中有山，謙卑自牧，六爻皆吉之道。",
+        guaCi: "謙，亨，君子有終。",
+        guaCiPlain: "謙象徵謙虛美德。高山隱藏在平地之下，內在充實而外在低調；諸事亨通，君子能將事業與修養堅持到圓滿的終點。",
+        tuan: "謙，亨，天道下濟而光明，地道卑而上行。天道虧盈而益謙，地道變盈而流謙。",
+        tuanPlain: "天道向下施惠而光明，地道處於卑下而氣息上升；自然規律總是削減自滿者而增益謙虛者。",
+        xiang: "地中有山，謙；君子以裒多益寡，稱物平施。",
+        xiangPlain: "高山蘊藏在平地之中，這就是謙卦；君子效法此象，減損多餘的、補益不足的，衡量事物公平施與。",
+        yaos: [
+          { orig: "初六：謙謙君子，用涉大川，吉。", plain: "謙虛而又謙虛的君子，憑藉這份修養去跨越艱難險阻，吉祥。", advice: "起步階段保持極度謙遜學習的態度，能化解阻力，順利度過難關。" },
+          { orig: "六二：鳴謙，貞吉。", plain: "謙虛的美德自然流露並獲得好名聲，堅守正道則吉祥。", advice: "由內而外的真誠謙和，讓您贏得好口碑與貴人相助，發展順遂。" },
+          { orig: "九三：勞謙君子，有終，吉。", plain: "立下大功勞卻依然保持謙虛的君子，必能有圓滿的結局，吉祥。", advice: "全卦核心之爻！有能力、有功勞卻不居功傲慢，將成為團隊最受敬重的核心。" },
+          { orig: "六四：无不利，撝謙。", plain: "無往不利，在任何行動中都能發揮謙讓的精神。", advice: "處於上司與下屬之間，對上恭敬、對下謙和，協調溝通無往不利。" },
+          { orig: "六五：不富以其鄰，利用侵伐，无不利。", plain: "不靠財富炫耀而能凝聚鄰居夥伴；對於頑固不化者適合採取果斷整頓，無往不利。", advice: "謙虛不是軟弱無能，當原則受到侵犯時，果斷維護正義同樣能獲得眾人支持。" },
+          { orig: "上六：鳴謙，利用行師，征邑國。", plain: "謙虛的名聲遠播，利於整頓內部紀律、克制自己的私欲。", advice: "即使到了最高位置仍不忘自我反省與約束，修身齊家自然無往不利。" }
+        ]
+      },
+      {
+        num: 16, name: "雷地豫", short: "豫", symbol: "䷏", lines: [0,0,0,1,0,0], book: "上經",
+        summary: "雷出地奮，順勢而動，安樂中不忘防患。",
+        guaCi: "豫，利建侯行師。",
+        guaCiPlain: "豫象徵順勢而動、歡樂和悅。春雷從大地驚蟄而出，萬物欣欣向榮；此時順應人心，利於建立組織、推展行動。",
+        tuan: "豫，剛應而志行，順以動，豫。天地以順動，故日月不過而四時不忒。",
+        tuanPlain: "九四一陽獲得上下五陰呼應，順應規律而行動，因此充滿喜悅；順應自然就能事半功倍。",
+        xiang: "雷出地奮，豫；先王以作樂崇德，殷薦之上帝，以配祖考。",
+        xiangPlain: "春雷從大地奮發響起，萬物振奮，這就是豫卦；古代聖王效法此象，創作音樂讚頌美德。",
+        yaos: [
+          { orig: "初六：鳴豫，凶。", plain: "剛有一點得意就到處炫耀歡呼，必有凶險。", advice: "得意忘形是大忌！事情剛有起色就張揚驕傲，容易招致失敗。" },
+          { orig: "六二：介于石，不終日，貞吉。", plain: "心志像磐石一樣堅定清醒，不等到一天結束就預見危機而抽身，守正吉祥。", advice: "在熱鬧歡樂的環境中保持清醒與原則，見好就收，最為明智吉祥。" },
+          { orig: "六三：盱豫，悔。遲有悔。", plain: "仰望權貴而貪圖享樂，將會後悔；若遲疑不決不早點覺悟，一定會後悔。", advice: "切忌攀附權貴或沉迷安逸，發現方向不對必須立刻修正，猶豫必敗。" },
+          { orig: "九四：由豫，大有得。勿疑，朋盍簪。", plain: "成為眾人歡樂與凝聚的源頭，大有收穫；不要懷疑，朋友們像頭髮聚攏在髮簪下一樣團結而來。", advice: "掌握核心資源與號召力，坦誠自信地帶領大家，志同道合者自然紛紛響應。" },
+          { orig: "六五：貞疾，恒不死。", plain: "雖然處於安逸環境中有些慢性隱憂，但因居於中位守正，尚能維持不致滅亡。", advice: "居高思危，避免過度依賴他人而失去主導權，保持警惕即可維持穩定。" },
+          { orig: "上六：冥豫，成有渝，无咎。", plain: "沉迷於享樂之中已至昏暗，但若能在事成之後及時覺悟改變，就沒有災禍。", advice: "浪子回頭金不換！只要及時醒悟、戒除安逸貪婪，依然能夠挽回局面。" }
+        ]
+      },
+      {
+        num: 17, name: "澤雷隨", short: "隨", symbol: "䷐", lines: [1,0,0,1,1,0], book: "上經",
+        summary: "澤中有雷，隨時變通，順應時勢而行。",
+        guaCi: "隨，元亨利貞，无咎。",
+        guaCiPlain: "隨象徵順應時勢、跟隨正道。懂得審時度勢、靈活變通，大為亨通且利於守正，沒有災禍。",
+        tuan: "隨，剛來而下柔，動而說，隨。大亨貞，无咎，而天下隨時，隨時之義大矣哉！",
+        tuanPlain: "剛強者放下身段禮遇柔順者，行動讓人喜悅，眾人自然跟隨；順應時代潮流的意義太偉大了！",
+        xiang: "澤中有雷，隨；君子以嚮晦入宴息。",
+        xiangPlain: "雷聲隱伏在湖澤之中休養，這就是隨卦；君子效法自然作息，傍晚天黑時就回到室內休息，順應天時節律。",
+        yaos: [
+          { orig: "初九：官有渝，貞吉。出門交有功。", plain: "職責或環境有所改變，堅守正道則吉祥；走出門外廣泛結交賢才，必能建立功績。", advice: "面對變動不必抗拒，守住原則並積極拓展外部人脈，將帶來新成就。" },
+          { orig: "六二：係小子，失丈夫。", plain: "拘泥於眼前的小利或淺薄之人，反而失去了真正有德行的大丈夫。", advice: "選擇合作或人生方向時，切忌因小失大、貪圖眼前方便而錯過良師益友。" },
+          { orig: "六三：係丈夫，失小子。隨有求得，利居貞。", plain: "追隨有德行的賢明長者，捨棄淺薄之輩；跟隨正道有所追求必能獲得，利於安居守正。", advice: "做出正確抉擇，跟隨真正專業正直的團隊或領導者，穩紮穩打必有收穫。" },
+          { orig: "九四：隨有獲，貞凶。有孚在道，以明，何咎。", plain: "跟隨過程中獲得過多利益與追隨者，若存私心則有凶險；只要心懷誠信走在正道上，光明磊落，又何來過失？", advice: "功高震主時最需小心！把功勞與人心歸於正道與大局，保持透明誠信即可無咎。" },
+          { orig: "九五：孚于嘉，吉。", plain: "誠心信任並支持美好善良的人事物，吉祥。", advice: "領導者具備識人之明，真誠信任優秀人才，團隊和諧大吉。" },
+          { orig: "上六：拘係之，乃從維之。王用亨于西山。", plain: "用真誠的情義緊緊維繫人心，就像周文王在西山祭祀祈福一樣虔誠感人。", advice: "以至誠之心感召眾人，建立深厚長久的信任羈絆，事業根基穩固。" }
+        ]
+      },
+      {
+        num: 18, name: "山風蠱", short: "蠱", symbol: "䷑", lines: [0,1,1,0,0,1], book: "上經",
+        summary: "山下有風，整飭弊端，撥亂反正振民。",
+        guaCi: "蠱，元亨，利涉大川。先甲三日，後甲三日。",
+        guaCiPlain: "蠱象徵器皿久置生蟲、積弊已深，需要大力整頓革新。只要勇於改革就能大為亨通；行動前三天要周密規劃原因，行動後三天要持續追蹤結果。",
+        tuan: "蠱，剛上而柔下，巽而止，蠱。蠱，元亨，而天下治也。",
+        tuanPlain: "上方剛強、下方柔順，彼此缺乏交流而停滯腐敗；只要勇於振作整頓，就能使天下重新大治。",
+        xiang: "山下有風，蠱；君子以振民育德。",
+        xiangPlain: "山腳下吹起微風拂去沉悶，這就是蠱卦；君子效法此象，振奮人心、培育良好的社會風氣與品德。",
+        yaos: [
+          { orig: "初六：幹父之蠱，有子，考无咎。厲終吉。", plain: "著手整頓前人遺留下來的弊端，有這樣有擔當的後代，先人就沒有過失了；過程雖有風險，但最終吉祥。", advice: "剛接手爛攤子時勇於承擔改革，雖然辛苦且有壓力，但方向正確終將成功。" },
+          { orig: "九二：幹母之蠱，不可貞。", plain: "整頓內部積習（如母親留下的問題），不可過於剛硬急躁，宜用柔和耐心的溝通方式。", advice: "處理內部人際或家人問題時，太過強硬只會撕破臉，須以柔性勸導逐步化解。" },
+          { orig: "九三：幹父之蠱，小有悔，无大咎。", plain: "剛猛地整頓前人弊端，雖然過程中因手段太急而有點小懊悔，但沒有大過失。", advice: "大刀闊斧改革難免得罪人或引起反彈，只要動機純正，無須過度自責。" },
+          { orig: "六四：裕父之蠱，往見吝。", plain: "對前人留下的弊端採取寬縱姑息的態度，繼續拖延下去必將陷入困窘。", advice: "警告！面對問題切忌和稀泥或拖延不理，積弊只會越滾越大。" },
+          { orig: "六五：幹父之蠱，用譽。", plain: "以中正柔和的方式整頓積弊，獲得眾人的讚譽。", advice: "兼具智慧與人望的改革者，既解決了老問題，又贏得團隊一致肯定。" },
+          { orig: "上九：不事王侯，高尚其事。", plain: "不追逐世俗的王侯功名，保持自己高尚純潔的志節。", advice: "改革大業已由他人承擔，自己選擇退居幕後、修身養性，超然物外。" }
+        ]
+      },
+      {
+        num: 19, name: "地澤臨", short: "臨", symbol: "䷒", lines: [1,1,0,0,0,0], book: "上經",
+        summary: "澤上有地，居高臨下，教思無窮容保。",
+        guaCi: "臨，元亨利貞。至于八月有凶。",
+        guaCiPlain: "臨象徵陽氣漸長、領導者親臨視察指導。大為亨通且利於守正；但同時警告盛極必衰，到了陰氣漸長的八月（衰退期）就會出現凶險，必須居安思危。",
+        tuan: "臨，剛浸而長。說而順，剛中而應，大亨以正，天之道也。",
+        tuanPlain: "陽剛力量逐步增長，和悅而順暢，剛正居中且有呼應，這正是順應天道的大亨通。",
+        xiang: "澤上有地，臨；君子以教思无窮，容保民无疆。",
+        xiangPlain: "大地高於湖澤之上俯臨照顧，這就是臨卦；君子效法此象，以無窮的耐心教導眾人，寬容保護百姓沒有邊界。",
+        yaos: [
+          { orig: "初九：咸臨，貞吉。", plain: "以真誠感召眾人、親臨指導，堅守正道則吉祥。", advice: "新官上任或啟動計畫，以誠意與熱情帶動團隊，起步非常順利。" },
+          { orig: "九二：咸臨，吉无不利。", plain: "剛正居中且真誠感召眾人，吉祥且無往不利。", advice: "具備實力與親和力，上下一心共同推進目標，諸事順遂。" },
+          { orig: "六三：甘臨，无攸利。既憂之，无咎。", plain: "用甜言蜜語討好別人來處理事務，沒有任何好處；若能及時警覺憂懼並改正，就沒有災禍。", advice: "切忌只靠表面功夫或畫大餅來應付工作，唯有務實反省才能避免失誤。" },
+          { orig: "六四：至臨，无咎。", plain: "親自深入基層、誠懇虛心地與賢才合作，沒有過失。", advice: "放下高層身段、親自了解第一線實際狀況，決策精準無咎。" },
+          { orig: "六五：知臨，大君之宜，吉。", plain: "運用智慧授權專業人才去治理，這正是偉大領導者最合宜的做法，吉祥。", advice: "高明的管理者不必事必躬親，懂得識人授權、發揮團隊智慧，自然大吉。" },
+          { orig: "上六：敦臨，吉无咎。", plain: "以敦厚仁慈之心關懷指導眾人，吉祥且沒有過失。", advice: "資深前輩以寬厚胸懷提攜後進，晚節圓滿吉祥。" }
+        ]
+      },
+      {
+        num: 20, name: "風地觀", short: "觀", symbol: "䷓", lines: [0,0,0,0,1,1], book: "上經",
+        summary: "風行地上，省方觀民，審時度勢洞察。",
+        guaCi: "觀，盥而不薦，有孚顒若。",
+        guaCiPlain: "觀象徵觀察與示範。就像祭祀時剛洗淨雙手、尚未獻上祭品的那一刻，內心最為虔誠莊重，讓眾人自然仰望信服。",
+        tuan: "大觀在上，順而巽，中正以觀天下。觀，盥而不薦，有孚顒若，下觀而化也。",
+        tuanPlain: "崇高的典範在上方，順應自然而謙遜，以中正之道展示給天下人看；下方眾人仰望並受到感化。",
+        xiang: "風行地上，觀；先王以省方觀民設教。",
+        xiangPlain: "微風吹拂在大地上無所不至，這就是觀卦；古代聖王效法此象，巡視四方觀察民情風俗，從而制定合宜的教化制度。",
+        yaos: [
+          { orig: "初六：童觀，小人无咎，君子吝。", plain: "像孩童一樣膚淺地觀察事物，一般百姓這樣沒有過失，但有責任的君子若眼光短淺就會陷入困窘。", advice: "切忌只看表面現象就下結論，身負重任者必須具備宏觀與深度的洞察力。" },
+          { orig: "六二：窺觀，利女貞。", plain: "從門縫裡狹隘地偷看外面，只利於守在內室的女子守正，不適合擔當大局。", advice: "眼界受限於局部利益，缺乏全局觀，提醒要跳出框架看問題。" },
+          { orig: "六三：觀我生，進退。", plain: "省察自己一生的言行與能力，再決定該前進還是退讓。", advice: "自我評估的關鍵時刻！不盲目跟風，客觀衡量自身實力來決定進退。" },
+          { orig: "六四：觀國之光，利用賓于王。", plain: "觀察國家的文化制度與興盛氣象，利於成為君王的賓客輔佐大業。", advice: "適合向外考察學習、參與大型平台或向優秀機構靠攏，能獲得重用。" },
+          { orig: "九五：觀我生，君子无咎。", plain: "領導者時時反省自己的施政與言行是否符合正道，君子沒有過失。", advice: "身居高位者以身作則、不斷自我檢視，便能贏得團隊由衷信服。" },
+          { orig: "上九：觀其生，君子无咎。", plain: "超然客觀地觀察世間萬物的運行與自我修養，君子沒有過失。", advice: "退居幕後以旁觀者清的智慧審視大局，心境豁達無憂。" }
+        ]
+      },
+      {
+        num: 21, name: "火雷噬嗑", short: "噬嗑", symbol: "䷔", lines: [1,0,0,1,0,1], book: "上經",
+        summary: "雷電合章，咬碎阻礙，明罰敕法除障。",
+        guaCi: "噬嗑，亨。利用獄。",
+        guaCiPlain: "噬嗑象徵上下顎咬合，咬碎口中的硬物。代表事情遇到阻礙，必須果斷採取行動排除障礙才能亨通；利於明察是非、執行法紀。",
+        tuan: "頤中有物，曰噬嗑，噬嗑而亨。剛柔分，動而明，雷電合而章。",
+        tuanPlain: "口中有硬物阻隔，咬碎它就能通暢；剛柔分明，行動果斷而洞察清晰，就像雷電交加一樣威嚴光明。",
+        xiang: "雷電，噬嗑；先王以明罰敕法。",
+        xiangPlain: "雷聲震動、閃電照亮，這就是噬嗑卦；古代聖王效法雷電的威嚴與光明，明確刑罰、整頓法紀。",
+        yaos: [
+          { orig: "初九：屨校滅趾，无咎。", plain: "剛犯小錯就戴上腳鐐懲戒、傷到腳趾，使其不敢再犯，沒有災禍。", advice: "問題剛萌芽時就立刻給予小懲大誡，能及時導正行為、避免釀成大錯。" },
+          { orig: "六二：噬膚滅鼻，无咎。", plain: "咬柔軟的肥肉卻深陷其中掩沒了鼻子，雖然有點過頭，但沒有災禍。", advice: "處理問題時態度堅決果斷，雖然手段稍微強硬了些，但能順利解決阻礙。" },
+          { orig: "六三：噬腊肉，遇毒；小吝，无咎。", plain: "咬乾硬的臘肉卻咬到有毒變質的部分，遇到反彈與小困窘，但沒有大災禍。", advice: "處理陳年老問題難免遇到阻力與怨言，只要問心無愧、堅持原則終能過關。" },
+          { orig: "九四：噬乾胏，得金矢，利艱貞，吉。", plain: "咬帶骨頭的乾肉，從中獲得金屬箭頭（象徵剛直），利於在艱難中守正，吉祥。", advice: "面對最棘手的硬骨頭，只要秉持剛直公正的原則堅持下去，必能攻克難關。" },
+          { orig: "六五：噬乾肉，得黃金，貞厲，无咎。", plain: "咬乾肉獲得黃金（象徵中正美德），在正道中保持警惕，沒有災禍。", advice: "處理複雜糾紛時，既要有原則又懂得折衷平衡，保持警惕便能圓滿解決。" },
+          { orig: "上九：何校滅耳，凶。", plain: "肩上扛著沉重的木枷、遮住了耳朵，凶險。", advice: "警告！長期聽不進勸告、一意孤行累積大錯，最終必將面臨嚴厲懲罰。" }
+        ]
+      },
+      {
+        num: 22, name: "山火賁", short: "賁", symbol: "䷕", lines: [1,0,1,0,0,1], book: "上經",
+        summary: "山下有火，文飾修養，質樸與文采並重。",
+        guaCi: "賁，亨。小利有攸往。",
+        guaCiPlain: "賁象徵文采與修飾。山腳下有火光照亮草木，展現自然之美；事情亨通，但文飾只能輔助本質，因此只利於小規模推進，不宜過度浮誇。",
+        tuan: "賁，亨；柔來而文剛，故亨。分剛上而文柔，故小利有攸往，天文也。",
+        tuanPlain: "陰柔來文飾陽剛，所以亨通；陽剛上升文飾陰柔，所以小有進展；文飾必須建立在真實本質之上。",
+        xiang: "山下有火，賁；君子以明庶政，无敢折獄。",
+        xiangPlain: "山腳下火光照耀草木，這就是賁卦；君子效法火光的明察，處理日常政務清晰有條理，但不敢僅憑表面文飾就輕率判決重案。",
+        yaos: [
+          { orig: "初九：賁其趾，舍車而徒。", plain: "文飾自己的雙腳，寧願捨棄不合義理的馬車而徒步前行。", advice: "重品格輕物質！不貪圖不義之財或虛榮排場，踏實走正道最為可貴。" },
+          { orig: "六二：賁其須。", plain: "修飾自己的鬍鬚（鬍鬚隨下巴而動，沒有獨立自主性）。", advice: "目前處於輔助角色，應配合核心主體共同發揮，不宜單獨搶風頭。" },
+          { orig: "九三：賁如濡如，永貞吉。", plain: "文采光鮮潤澤，只要長久堅守正道就能獲得吉祥。", advice: "外表光鮮亮麗、受人矚目之時，切忌迷失在讚美聲中，守住初心方能長久。" },
+          { orig: "六四：賁如皤如，白馬翰如，匪寇婚媾。", plain: "樸素潔白不加雕飾，騎著白馬飛奔而來；來的不是強盜，而是真誠求婚的伴侶。", advice: "洗盡鉛華、回歸真誠樸實，反而能吸引到最真心的合作夥伴或良緣。" },
+          { orig: "六五：賁于丘園，束帛戋戋，吝，終吉。", plain: "在山丘園林間過著簡樸生活，聘禮只有微薄的一束絲帛，看似寒酸困窘，但最終吉祥。", advice: "務實節儉勝過鋪張浪費！真誠的心意比華麗的包裝更能贏得長遠幸福。" },
+          { orig: "上九：白賁，无咎。", plain: "回歸純潔無瑕的本色之美，沒有過失。", advice: "最高境界的審美與修養是「返璞歸真」，不需任何外在包裝便已圓滿自在。" }
+        ]
+      },
+      {
+        num: 23, name: "山地剝", short: "剝", symbol: "䷖", lines: [0,0,0,0,0,1], book: "上經",
+        summary: "山附於地，陰盛剝陽，順時而止保根基。",
+        guaCi: "剝，不利有攸往。",
+        guaCiPlain: "剝象徵剝落、侵蝕與衰敗。五陰在下方不斷向上侵蝕最後一陽，就像高山逐漸風化崩落於大地；此時大勢不利，切忌貿然前進或主動出擊。",
+        tuan: "剝，剝也，柔變剛也。不利有攸往，小人長也。順而止之，觀象也。",
+        tuanPlain: "剝就是剝落，陰柔侵蝕陽剛；小人勢力增長，君子應該順應時勢暫時停止行動，靜觀其變。",
+        xiang: "山附于地，剝；上以厚下安宅。",
+        xiangPlain: "高山貼附在地面上逐漸崩落，這就是剝卦；上位者效法此象，應該厚待基層民眾、穩固根本，才能安穩家園。",
+        yaos: [
+          { orig: "初六：剝床以足，蔑貞凶。", plain: "床腳開始被剝蝕損壞，若輕視正道不加防範必有凶險。", advice: "危機已從最底層的基礎開始動搖，必須立刻檢修根基，不可視而不見。" },
+          { orig: "六二：剝床以辨，蔑貞凶。", plain: "剝蝕已經蔓延到床腿與床框連接處，若依然忽視正道則有凶險。", advice: "問題正在一步步向上擴大，若還不調整策略、及時止損，損失將會加重。" },
+          { orig: "六三：剝之，无咎。", plain: "在眾陰剝陽的環境中，獨自與上九陽爻相呼應，堅持正義而沒有過失。", advice: "眾人皆醉我獨醒！即使大環境風氣不佳，只要守住良知與原則就問心無愧。" },
+          { orig: "六四：剝床以膚，凶。", plain: "剝蝕已經蔓延到床面、切身傷及皮膚，凶險。", advice: "危機已迫在眉睫、直接威脅核心利益，此時必須果斷撤退保命，不可再戀戰。" },
+          { orig: "六五：貫魚，以宮人寵，无不利。", plain: "像用繩子穿起一串魚一樣有序帶領眾人，讓大家各安其位受到恩寵，無往不利。", advice: "在逆境中懂得安撫並整合團隊人心，以柔順智慧化解對立，就能轉危為安。" },
+          { orig: "上九：碩果不食，君子得輿，小人剝廬。", plain: "樹枝頂端留下一顆碩大的果實未被吃掉（成為來年種子）；君子得到眾人擁戴如乘大車，小人卻拆毀了自己的房屋。", advice: "黑暗盡頭的一線生機！守住最後的核心實力與道德底線，就能成為未來重生的種子。" }
+        ]
+      },
+      {
+        num: 24, name: "地雷復", short: "復", symbol: "䷗", lines: [1,0,0,0,0,0], book: "上經",
+        summary: "雷在地中，一陽來復，生機重現轉折。",
+        guaCi: "復，亨。出入无疾，朋來无咎。反复其道，七日來復，利有攸往。",
+        guaCiPlain: "復象徵陽氣回復、生機重現。一陽在最底下重新萌發，事情開始亨通；進出往來沒有阻礙，志同道合的朋友前來相助，遵循自然循環規律，利於往前發展。",
+        tuan: "復，亨；剛反，動而以順行，是以出入无疾，朋來无咎。復，其見天地之心乎！",
+        tuanPlain: "陽剛之氣重新返回，順應規律而行動；從復卦之中，正可以看見天地生生不息的仁愛之心！",
+        xiang: "雷在地中，復；先王以至日閉關，商旅不行，后不省方。",
+        xiangPlain: "春雷在地下深處微微震動，這就是復卦；古代聖王在冬至這天關閉關口，讓商旅休息、君王也不巡視四方，細心呵護微弱的新生陽氣。",
+        yaos: [
+          { orig: "初九：不遠復，无祇悔，元吉。", plain: "剛偏離正道不遠就立刻覺悟回歸，不至於釀成大悔恨，大為吉祥。", advice: "知錯能改、善莫大焉！發現方向偏差立刻修正，是最具智慧與福氣的表現。" },
+          { orig: "六二：休復，吉。", plain: "向仁德賢明的人看齊並回歸正道，吉祥。", advice: "親近良師益友，在正面環境的帶動下重回正軌，發展順遂吉祥。" },
+          { orig: "六三：頻復，厲，无咎。", plain: "反覆迷失又反覆回歸，處境雖有危險，但只要肯不斷修正就沒有大災禍。", advice: "執行力還不夠穩定、容易三心二意，必須強化自律，別讓機會在猶豫中流失。" },
+          { orig: "六四：中行獨復。", plain: "身處眾陰之中，卻能獨自響應初九陽剛、回歸正道。", advice: "不隨波逐流，在平庸的環境中堅持走自己的正確道路，值得肯定。" },
+          { orig: "六五：敦復，无悔。", plain: "敦厚篤實地自我反省並堅守正道，沒有懊悔。", advice: "具備高度自省能力，踏實穩健地推進復甦計畫，結果圓滿無悔。" },
+          { orig: "上六：迷復，凶，有災眚。用行師，終有大敗。", plain: "迷失太深而不知回頭，凶險且有天災人禍；若此時盲目出兵行動，必遭慘敗。", advice: "嚴重警訊！固執錯誤到底、拒絕任何反省與調整，將導致全面潰敗。" }
+        ]
+      },
+      {
+        num: 25, name: "天雷無妄", short: "無妄", symbol: "䷘", lines: [1,0,0,1,1,1], book: "上經",
+        summary: "天下雷行，真誠無妄，不存非分之想。",
+        guaCi: "無妄，元亨利貞。其匪正有眚，不利有攸往。",
+        guaCiPlain: "無妄象徵真誠無欺、順應天理而不存非分妄念。秉持純真誠信則大為亨通；若心存投機或偏離正道就會招致災禍，不宜盲目行動。",
+        tuan: "無妄，剛自外來而為主於內。動而健，剛中而應，大亨以正，天之命也。",
+        tuanPlain: "陽剛由外來而成為內在主宰，行動剛健有力、剛正居中且有呼應，順應天理而行，這就是無妄。",
+        xiang: "天下雷行，物與無妄；先王以茂對時育萬物。",
+        xiangPlain: "天空下春雷震響，萬物順應自然本性生長而無虛妄；古代聖王效法此象，順應四時節氣養育萬物。",
+        yaos: [
+          { orig: "初九：無妄，往吉。", plain: "懷著純真無私的初心前往行事，吉祥。", advice: "動機純正、不計較得失地踏出第一步，自然獲得好運與支持。" },
+          { orig: "六二：不耕穫，不菑畬，則利有攸往。", plain: "不刻意強求耕種就立刻收穫、開荒就立刻成良田，順其自然努力，利於前往發展。", advice: "只問耕耘、不問收穫！放下急功近利的得失心，專注把眼前的事做好，成果自然水到渠成。" },
+          { orig: "六三：無妄之災，或系之牛，行人之得，邑人之災。", plain: "無端招來的意外之災；就像有人把牛拴在路邊，過路人順手牽走，同村人卻無辜被懷疑。", advice: "遇到突如其來的「無妄之災」，保持冷靜清白、切勿與人硬吵，時間自會還您公道。" },
+          { orig: "九四：可貞，无咎。", plain: "只要堅守正道、安分守己，就沒有過失。", advice: "外在環境變動較大時，守住本分與原則，不貪求額外利益即可平安。" },
+          { orig: "九五：無妄之疾，勿藥有喜。", plain: "沒有妄為卻生了小病，不必亂吃藥折騰，自然會痊癒有喜。", advice: "問健康或工作小插曲，屬於正常調節現象，切忌病急亂投醫，靜養觀察即可恢復。" },
+          { orig: "上九：無妄，行有眚，无攸利。", plain: "即使動機純正，但時機已過極限，若再強行前進就會招致災禍，沒有好處。", advice: "時機已過切勿強求！懂得適可而止，硬衝只會吃力不討好。" }
+        ]
+      },
+      {
+        num: 26, name: "山天大畜", short: "大畜", symbol: "䷙", lines: [1,1,1,0,0,1], book: "上經",
+        summary: "天在山中，厚積薄發，多識前言往行。",
+        guaCi: "大畜，利貞，不家食吉，利涉大川。",
+        guaCiPlain: "大畜象徵龐大的積蓄與涵養。高山之中蘊藏著天的剛健能量，利於堅守正道；不要只在家裡安享清閒，應該走出去施展抱負、貢獻社會，利於克服大困難。",
+        tuan: "大畜，剛健篤實輝光，日新其德。剛上而尚賢，能止健，大正也。",
+        tuanPlain: "內在剛健、外在篤實而散發光輝，品德日新又新；尊崇賢才、節制躁進，這是至大的正道。",
+        xiang: "天在山中，大畜；君子以多識前言往行，以畜其德。",
+        xiangPlain: "廣大的天體蘊藏在高山之中，這就是大畜卦；君子效法此象，廣泛學習前人的嘉言懿行，藉此積蓄深厚的品德與學識。",
+        yaos: [
+          { orig: "初九：有厲，利已。", plain: "強行前進會有危險，利於暫時停止、繼續累積。", advice: "能量還在積蓄初期，上方又有阻力，此時暫停衝刺、先充實自己最明智。" },
+          { orig: "九二：輿說輹。", plain: "車輪底下的車軸脫落，主動停下來休整。", advice: "客觀評估環境後，有意識地踩煞車調整步調，不盲目冒進，安全無咎。" },
+          { orig: "九三：良馬逐，利艱貞。曰閑輿衛，利有攸往。", plain: "騎著良馬並駕齊驅，利於在艱難中守正；每天熟練駕車與防衛技能，利於前往發展。", advice: "實力已大幅提升，但仍需每天勤練基本功與防禦能力，方能穩健邁向成功。" },
+          { orig: "六四：童牛之牿，元吉。", plain: "在小牛剛長角時就套上橫木防止頂人，防患於未然，大為吉祥。", advice: "在團隊或制度管理上，趁早建立良好規範與預防機制，能省去日後無數麻煩。" },
+          { orig: "六五：豶豕之牙，吉。", plain: "閹割了烈性公豬後，牠雖有長牙也不再傷人，從根本化解危機，吉祥。", advice: "解決問題要抓到核心源頭（治本而非治標），化解衝突根源自然大吉。" },
+          { orig: "上九：何天之衢，亨。", plain: "通行在寬廣無阻的天空大道上，大為亨通。", advice: "厚積薄發的巔峰時刻！長期累積的實力與資源終於全面釋放，前途一片光明。" }
+        ]
+      },
+      {
+        num: 27, name: "山雷頤", short: "頤", symbol: "䷚", lines: [1,0,0,0,0,1], book: "上經",
+        summary: "山下有雷，慎言語節飲食，身心頤養。",
+        guaCi: "頤，貞吉。觀頤，自求口實。",
+        guaCiPlain: "頤象徵嘴巴的咀嚼與身心的頤養。堅守正道則吉祥；觀察一個人所頤養的對象（精神與物質），以及他如何自食其力謀求生活。",
+        tuan: "頤，貞吉，養正則吉也。觀頤，觀其所養也；自求口實，觀其自養也。",
+        tuanPlain: "頤養之道走在正道上就吉祥；觀察一個人培養什麼品格、如何靠自己正當謀生。",
+        xiang: "山下有雷，頤；君子以慎言語，節飲食。",
+        xiangPlain: "山腳下春雷震動滋養萬物，這就是頤卦；君子效法此象，說話謹慎不招禍（管好出口），飲食節制保健康（管好入口）。",
+        yaos: [
+          { orig: "初九：舍爾靈龜，觀我朵頤，凶。", plain: "捨棄你原本像靈龜一樣自足的智慧，卻流著口水羨慕別人的美食，凶險。", advice: "警告！切忌眼紅別人的利益而放棄自己的原則與專長，貪婪必招凶險。" },
+          { orig: "六二：顛頤，拂經，于丘頤，征凶。", plain: "反過來向下方求養，違背常理；若又向高處攀附求養，盲目行動必有凶險。", advice: "缺乏獨立自主能力、到處依賴他人供養，容易受制於人，必須建立自力更生的能力。" },
+          { orig: "六三：拂頤，貞凶，十年勿用，无攸利。", plain: "違背正確的頤養之道，即使自以為正也有凶險，十年都無法被重用，沒有任何好處。", advice: "沉迷感官享受或用不正當手段謀利，將長期失去信任與機會。" },
+          { orig: "六四：顛頤，吉。虎視眈眈，其欲逐逐，无咎。", plain: "上位者向下禮賢下士、求才養賢，吉祥；像老虎一樣專注執著地尋求賢才，沒有過失。", advice: "領導者放下身段、專注發掘與培養基層人才，事業將獲得強大助力。" },
+          { orig: "六五：拂經，居貞吉，不可涉大川。", plain: "雖不合常規需仰賴賢臣輔佐，但安居守正則吉祥；此時不宜親自冒險跨越險阻。", advice: "自身實力不足時，謙虛信賴專業團隊並穩守後方，切忌勉強親自衝鋒。" },
+          { orig: "上九：由頤，厲吉，利涉大川。", plain: "眾人都仰賴他來頤養與引領，責任重大雖感危懼但最終吉祥，利於克服大困難。", advice: "成為團隊或家庭的精神支柱與經濟來源，只要謹慎承擔責任，必能帶領大家走向成功。" }
+        ]
+      },
+      {
+        num: 28, name: "澤風大過", short: "大過", symbol: "䷛", lines: [0,1,1,1,1,0], book: "上經",
+        summary: "澤滅木象，非常時期行非常之事。",
+        guaCi: "大過，棟橈，利有攸往，亨。",
+        guaCiPlain: "大過象徵陽剛過度、屋樑因重壓而彎曲的非常時期。此時不能墨守成規，必須果斷採取突破性的行動去化解危機，才能亨通。",
+        tuan: "大過，大者過也。棟橈，本末弱也。剛過而中，巽而說行，利有攸往，乃亨。",
+        tuanPlain: "陽剛力量過盛，上下兩端柔弱支撐不住；但內部剛正居中，行動謙遜和悅，因此能夠突破難關。",
+        xiang: "澤滅木，大過；君子以獨立不懼，遯世无悶。",
+        xiangPlain: "湖水淹沒了樹木，這就是大過卦；君子效法大樹在水中屹立不倒的精神，即使特立獨行也不畏懼，隱居避世也不感苦悶。",
+        yaos: [
+          { orig: "初六：藉用白茅，无咎。", plain: "在地上放置祭品時，用潔白的茅草墊在底下，極度謹慎小心，沒有過失。", advice: "非常時期做任何事都要多一層保護與準備，細心周到就能避免閃失。" },
+          { orig: "九二：枯楊生稊，老夫得其女妻，无不利。", plain: "枯萎的楊樹重新長出嫩芽，年長男子娶得年輕妻子，生機重現，無往不利。", advice: "老事業或成熟團隊注入年輕新血與創意，剛柔並濟，將煥發全新活力。" },
+          { orig: "九三：棟橈，凶。", plain: "屋樑承受過重壓力而彎曲折斷，凶險。", advice: "剛愎自用、不聽勸告硬扛所有壓力，最終將因負荷過重而崩潰。" },
+          { orig: "九四：棟隆，吉；有它吝。", plain: "屋樑高高隆起、穩固支撐大局，吉祥；但若心存私念攀附下方，則會陷入困窘。", advice: "勇於承擔重任且剛柔適中，能撐起大局；切忌私心自用破壞平衡。" },
+          { orig: "九五：枯楊生華，老婦得其士夫，无咎无譽。", plain: "枯萎的楊樹開出花朵，年長女子嫁給年輕男子，雖無大過失但也難有長遠結果。", advice: "表面看似熱鬧風光，實則缺乏深厚根基，難以持久，宜務實規劃。" },
+          { orig: "上六：過涉滅頂，凶，无咎。", plain: "冒險涉過深水，水深淹沒了頭頂，雖然遭遇凶險，但因動機純正、捨身成仁而道義上無咎。", advice: "明知不可為而為之的悲壯承擔，提醒在力所能及的範圍內量力而行。" }
+        ]
+      },
+      {
+        num: 29, name: "坎為水", short: "坎", symbol: "䷜", lines: [0,1,0,0,1,0], book: "上經",
+        summary: "水洊至習坎，重重險阻，至誠信行險。",
+        guaCi: "習坎，有孚，維心亨，行有尚。",
+        guaCiPlain: "習坎象徵重重險阻，就像水流接連不斷地流經深谷。面對困境，唯有內心保持真誠專一，思想才能通達不被困住，果斷行動必受尊崇。",
+        tuan: "習坎，重險也。水流而不盈，行險而不失其信。維心亨，乃以剛中也。",
+        tuanPlain: "重重險阻之中，水流永遠向前而不自滿，經歷險境卻始終不失其誠信規律；內心剛正居中就能突破困局。",
+        xiang: "水洊至，習坎；君子以常德行，習教事。",
+        xiangPlain: "水流接連不斷地湧來，這就是習坎卦；君子效法水流不息的精神，保持恆久的品德修養，反覆練習教化與專業技能。",
+        yaos: [
+          { orig: "初六：習坎，入于坎窞，凶。", plain: "在重重險境中失足掉進深坑底部，凶險。", advice: "危機初期缺乏警覺與實力，盲目行動導致越陷越深，必須冷靜求援。" },
+          { orig: "九二：坎有險，求小得。", plain: "身處險境之中，目前只能先求取小小的進展與收穫。", advice: "困境尚未完全解除，切忌貪大求快，先解決眼前的局部小目標穩住陣腳。" },
+          { orig: "六三：來之坎坎，險且枕，入于坎窞，勿用。", plain: "往前也是險、退後也是險，處境極度危險不安，此時切忌輕舉妄動。", advice: "進退兩難的夾縫期，任何躁動都會掉入更深的陷阱，不如原地靜守保存體力。" },
+          { orig: "六四：樽酒簋貳，用缶，納約自牖，終无咎。", plain: "用一壺酒、兩碗飯和樸素的瓦器款待，從窗戶遞入真誠簡約的心意，最終沒有災禍。", advice: "患難之際不講究虛浮排場，以最真誠樸實的態度與關鍵人物溝通，終能獲得信任。" },
+          { orig: "九五：坎不盈，祗既平，无咎。", plain: "水流在坑中尚未滿溢，只要流平了坑窪就能繼續向前，沒有災禍。", advice: "具備中正實力，耐心把眼前的問題一步步填平，很快就能脫離險境。" },
+          { orig: "上六：係用徽纆，寘于叢棘，三歲不得，凶。", plain: "被粗繩緊緊捆綁，關押在長滿荊棘的牢獄中，三年都無法脫身，凶險。", advice: "警告！在險境中失去正道與誠信、執迷不悟，將陷入長期的困頓與束縛。" }
+        ]
+      },
+      {
+        num: 30, name: "離為火", short: "離", symbol: "䷝", lines: [1,0,1,1,0,1], book: "上經",
+        summary: "明兩作離，光明依附，柔麗乎中正。",
+        guaCi: "離，利貞，亨。畜牝牛，吉。",
+        guaCiPlain: "離象徵光明與依附（火焰必須依附木柴才能燃燒）。利於堅守正道，事情亨通；培養像母牛一樣溫順柔美的品德，吉祥。",
+        tuan: "離，麗也；日月麗乎天，百谷草木麗乎土，重明以麗乎正，乃化成天下。",
+        tuanPlain: "離就是依附的意思；日月依附天空、草木依附大地，雙重光明依附於正道，從而教化天下。",
+        xiang: "明兩作，離；大人以繼明照于四方。",
+        xiangPlain: "太陽與月亮接連升起大放光明，這就是離卦；有德行的大人效法此象，以持續不斷的光明智慧照耀四方。",
+        yaos: [
+          { orig: "初九：履錯然，敬之无咎。", plain: "剛開始行動時腳步有些紛亂急躁，只要保持敬慎態度就沒有過失。", advice: "起步階段頭緒繁多、容易心浮氣躁，冷靜下來按部就班就不會出錯。" },
+          { orig: "六二：黃離，元吉。", plain: "散發著中庸柔和的黃色光芒，大為吉祥。", advice: "全卦最美之爻！內心光明磊落、處事不偏不倚，事業與人際皆大吉。" },
+          { orig: "九三：日昃之離，不鼓缶而歌，則大耋之嗟，凶。", plain: "太陽西斜的光芒（人生或事業步入黃昏），若不能豁達地敲著瓦罐唱歌，就會陷入老人般的悲嘆，凶險。", advice: "面對盛衰交替的自然規律，保持樂觀豁達的心態享受當下，切忌悲觀焦慮。" },
+          { orig: "九四：突如其來如，焚如，死如，棄如。", plain: "像烈火般突然猛烈燃燒，結果燒毀一切、走向滅亡與被遺棄。", advice: "警告！情緒暴躁、急功近利或過度張揚，就像失控的野火，最終必將自焚。" },
+          { orig: "六五：出涕沱若，戚嗟若，吉。", plain: "居高位卻深感憂患、流淚嘆息，因高度警惕而轉危為安，吉祥。", advice: "居安思危的智慧！身處順境仍能保持深刻的危機意識與同理心，終能保住成果。" },
+          { orig: "上九：王用出征，有嘉折首，獲匪其醜，无咎。", plain: "君王出兵征討，只斬除罪魁禍首，不牽連脅從的無辜群眾，沒有過失。", advice: "整頓問題時精準打擊核心弊端、寬容處理一般人員，恩威並濟最為明智。" }
+        ]
+      },
+      {
+        num: 31, name: "澤山咸", short: "咸", symbol: "䷞", lines: [0,0,1,1,1,0], book: "下經",
+        summary: "山上有澤，無心感應，人際與情感相通。",
+        guaCi: "咸，亨，利貞，取女吉。",
+        guaCiPlain: "咸象徵不帶私心的真誠感應（把「感」字的心拿掉，代表無心之感最真誠）。諸事亨通，利於守正；迎娶女子、締結良緣或建立合作皆吉祥。",
+        tuan: "咸，感也。柔上而剛下，二氣感應以相與，止而說，男下女，是以亨利貞，取女吉也。",
+        tuanPlain: "咸就是感應；陰柔在上、陽剛在下，二氣互相感應交融，內心篤實而外在和悅，男子謙遜禮遇女子，因此大吉。",
+        xiang: "山上有澤，咸；君子以虛受人。",
+        xiangPlain: "高山之上積聚著湖澤，滋潤山體，這就是咸卦；君子效法高山虛懷若谷的精神，以謙虛開放的心胸接納他人。",
+        yaos: [
+          { orig: "初六：咸其拇。", plain: "感應才剛傳導到腳大拇指，心意初動、尚未採取實際行動。", advice: "念頭剛萌生、感情或合作還在最初試探階段，不宜太早下定論。" },
+          { orig: "六二：咸其腓，凶，居吉。", plain: "感應到了小腿肚（躁動不安想跟著跑），盲目行動有凶險，安居靜守則吉祥。", advice: "切忌耳根子軟、別人一煽動就衝動行事，保持定力靜觀其變最安全。" },
+          { orig: "九三：咸其股，執其隨，往吝。", plain: "感應到了大腿，只知盲目跟隨別人而動，缺乏主見，往前走會陷入困窘。", advice: "失去獨立思考能力、一味迎合他人，最終必將失去自我、陷入被動。" },
+          { orig: "九四：貞吉悔亡，憧憧往來，朋從爾思。", plain: "堅守正道則吉祥、懊悔消失；若心意不定、思慮紛雜地計算得失，就只有少數小圈子朋友跟從你。", advice: "待人接物貴在真誠坦蕩！心機越重、算計越多，越難獲得廣泛的人心支持。" },
+          { orig: "九五：咸其脢，无悔。", plain: "感應在背脊肉上（背對私欲、沉穩不動），沒有懊悔。", advice: "不為外在誘惑與情緒所動，沉穩堅定、問心無愧，雖無激情但穩健無悔。" },
+          { orig: "上六：咸其輔頰舌。", plain: "感應只停留在臉頰與舌頭上（光說不練、花言巧語）。", advice: "警告！只靠嘴上功夫與空頭支票無法建立真正信任，必須拿出實際行動。" }
+        ]
+      },
+      {
+        num: 32, name: "雷風恆", short: "恆", symbol: "䷟", lines: [0,1,1,1,0,0], book: "下經",
+        summary: "雷風相與，恆久不變，立不易方之道。",
+        guaCi: "恆，亨，无咎，利貞，利有攸往。",
+        guaCiPlain: "恆象徵恆久不變的規律與毅力。打雷與刮風相輔相成，陰陽長久和諧；諸事亨通無咎，利於堅守正道並持續向前發展。",
+        tuan: "恆，久也。剛上而柔下，雷風相與，巽而動，剛柔皆應，恆。",
+        tuanPlain: "恆就是長久；剛強在上、柔順在下，雷風互相配合，順應規律而行動，六爻皆有呼應，這就是恆久之道。",
+        xiang: "雷風，恆；君子以立不易方。",
+        xiangPlain: "雷聲與風勢相伴運行，這就是恆卦；君子效法此象，確立正確的人生方向與原則後，便堅定不移地走下去。",
+        yaos: [
+          { orig: "初六：浚恆，貞凶，无攸利。", plain: "一開始就急著深挖追求永恆，就算動機純正也有凶險，沒有好處。", advice: "凡事循序漸進！剛認識或剛起步就要求一步到位、永恆承諾，只會適得其反。" },
+          { orig: "九二：悔亡。", plain: "剛正居中、不過度躁進，懊悔自然消失。", advice: "保持中庸穩健的節奏長期耕耘，時間會證明您的堅持是正確的。" },
+          { orig: "九三：不恆其德，或承之羞，貞吝。", plain: "不能長久保持自己的品德與原則，朝三暮四，隨時可能招致羞辱，就算守正也困窘。", advice: "三分鐘熱度、見異思遷是事業與感情的大忌，缺乏恆心將失去他人信任。" },
+          { orig: "九四：田无禽。", plain: "在沒有野獸的田野裡長期打獵，方向錯誤卻死守不變，一無所獲。", advice: "恆心要用對地方！若大方向已經錯了還死腦筋堅持，只會白費力氣。" },
+          { orig: "六五：恆其德，貞，婦人吉，夫子凶。", plain: "長久保持柔順的美德，對順從的女子來說吉祥，但對需要開創決斷的男子則有凶險。", advice: "環境需要開創新局與果斷決策時，不能一味被動順從，必須展現擔當。" },
+          { orig: "上六：振恆，凶。", plain: "到了極點還不停折騰變動、無法安靜下來，必有凶險。", advice: "警告！缺乏定力、頻繁推翻重來，最終只會耗盡資源、一事無成。" }
+        ]
+      },
+      {
+        num: 33, name: "天山遯", short: "遯", symbol: "䷠", lines: [0,0,1,1,1,1], book: "下經",
+        summary: "天下有山，見機退避，遠小人不惡而嚴。",
+        guaCi: "遯，亨，小利貞。",
+        guaCiPlain: "遯象徵見機退避、韜光養晦。陰氣在下方逐步逼近，君子審時度勢主動退讓，不與小人正面消耗，因此事情依然亨通，利於在小範圍內堅守正道。",
+        tuan: "遯，亨，遯而亨也。剛當位而應，與時行也。小利貞，浸而長也。遯之時義大矣哉！",
+        tuanPlain: "退避之所以亨通，是因為順應時勢而行，不盲目硬拼；懂得適時退讓的智慧太偉大了！",
+        xiang: "天下有山，遯；君子以遠小人，不惡而嚴。",
+        xiangPlain: "天空之下有高山聳立，天高遠而山止步，這就是遯卦；君子效法此象，遠離小人時不表露厭惡情緒，但內心原則卻極為嚴明。",
+        yaos: [
+          { orig: "初六：遯尾，厲，勿用有攸往。", plain: "退避時落在最後面，處境危險，此時不可再往前亂動。", advice: "撤退慢了半拍！此時切忌招搖行動，低調潛伏原地反而最安全。" },
+          { orig: "六二：執之用黃牛之革，莫之勝說。", plain: "用黃牛皮繩緊緊綁住自己守正的心志，誰也無法解開。", advice: "面對誘惑或壓力時，堅定守住原則與初心，不被動搖。" },
+          { orig: "九三：係遯，有疾厲，畜臣妾吉。", plain: "退避時卻因情感或利益牽絆而猶豫不決，既痛苦又危險；但用來安撫部屬則吉祥。", advice: "該斷不斷、反受其亂！決心離開不良環境時必須果斷，不可拖泥帶水。" },
+          { orig: "九四：好遯，君子吉，小人否。", plain: "灑脫地放下所愛而退避，君子因此吉祥，貪戀利益的小人則做不到。", advice: "拿得起、放得下！見好就收、不貪戀權位，正是高明者的智慧。" },
+          { orig: "九五：嘉遯，貞吉。", plain: "光明正大、從容優雅地退避，堅守正道則吉祥。", advice: "在最體面的時刻功成身退、交棒給後進，贏得眾人敬重，大吉。" },
+          { orig: "上九：肥遯，无不利。", plain: "超然物外、寬裕自在地遠離紛爭，無往不利。", advice: "完全不受世俗名利牽絆，海闊天空、自由自在，諸事順遂。" }
+        ]
+      },
+      {
+        num: 34, name: "雷天大壯", short: "大壯", symbol: "䷡", lines: [1,1,1,1,0,0], book: "下經",
+        summary: "雷在天上，聲勢壯大，非禮勿履戒躁進。",
+        guaCi: "大壯，利貞。",
+        guaCiPlain: "大壯象徵陽剛氣勢極為盛大（四陽已過半）。力量強大時最容易橫衝直撞，因此唯一的關鍵就是「利於堅守正道」，以禮節約束力量。",
+        tuan: "大壯，大者壯也。剛以動，故壯。大壯利貞，大者正也。正大而天地之情可見矣！",
+        tuanPlain: "陽剛力量壯大，內在剛健而外在行動；強大必須建立在純正之上，光明正大才能契合天地規律。",
+        xiang: "雷在天上，大壯；君子以非禮弗履。",
+        xiangPlain: "春雷在天空高處轟隆作響，聲勢浩大，這就是大壯卦；君子效法此象，不符合禮法道義的事絕對不去做。",
+        yaos: [
+          { orig: "初九：壯于趾，征凶，有孚。", plain: "力量剛萌生在腳趾就急著往前衝，出征必有凶險，這是必然的結果。", advice: "根基未穩就憑一股血氣盲目衝鋒，一定會踢到鐵板。" },
+          { orig: "九二：貞吉。", plain: "剛正居中、不恃強凌弱，堅守正道則吉祥。", advice: "實力強大卻懂得自我節制、走中庸之道，發展穩健吉祥。" },
+          { orig: "九三：小人用壯，君子用罔，貞厲。羝羊觸藩，羸其角。", plain: "小人炫耀武力硬拼，君子則懂得收斂不用蠻力；若一味硬衝就像公羊頂撞籬笆，把羊角卡在上面進退不得。", advice: "警告！切忌跟人硬碰硬、意氣用事，蠻幹只會讓自己陷入進退兩難的窘境。" },
+          { orig: "九四：貞吉悔亡，藩決不贏，壯于大輿之輹。", plain: "堅守正道則吉祥、懊悔消失；前方的籬笆已經打開不再受阻，就像大車裝上了堅固的車軸。", advice: "不靠蠻力而靠正道與實力突破障礙，道路全面暢通，前途看好。" },
+          { orig: "六五：喪羊于易，无悔。", plain: "在輕鬆和悅中放下了公羊般的剛猛脾氣，沒有懊悔。", advice: "身居高位卻能以柔克剛、放下強勢身段，反而化解矛盾、圓滿無悔。" },
+          { orig: "上六：羝羊觸藩，不能退，不能遂，无攸利，艱則吉。", plain: "公羊頂撞籬笆，既退不回來、又衝不過去，沒有任何好處；唯有認清艱難、冷靜調整才能轉吉。", advice: "因過度強硬而卡在僵局中，放下執念、冷靜思考退路方能解套。" }
+        ]
+      },
+      {
+        num: 35, name: "火地晉", short: "晉", symbol: "䷢", lines: [0,0,0,1,0,1], book: "下經",
+        summary: "明出地上，旭日東升，順而麗乎大明。",
+        guaCi: "晉，康侯用錫馬蕃庶，晝日三接。",
+        guaCiPlain: "晉象徵太陽升出大地、光明普照、事業晉升。就像功勳卓著的諸侯獲得君王賞賜眾多良馬，一天之內多次受到禮遇接見。",
+        tuan: "晉，進也。明出地上，順而麗乎大明，柔進而上行。",
+        tuanPlain: "晉就是前進與晉升；太陽升出大地，內心柔順而依附於光明正道，因此步步高升。",
+        xiang: "明出地上，晉；君子以自昭明德。",
+        xiangPlain: "太陽從地平線升起照耀萬物，這就是晉卦；君子效法太陽自我發光的精神，不斷彰顯自己的光明品德。",
+        yaos: [
+          { orig: "初六：晉如，摧如，貞吉。罔孚，裕无咎。", plain: "剛開始晉升卻受到挫折阻擋，堅守正道則吉祥；即使暫時不被信任，保持寬容大度就沒有過失。", advice: "起步時遇到冷落或阻礙很正常，切忌急躁抱怨，做好本分自然會被看見。" },
+          { orig: "六二：晉如，愁如，貞吉。受茲介福，于其王母。", plain: "前進過程中感到憂慮，堅守正道則吉祥；最終將從德高望重的女性長輩或貴人處獲得大福。", advice: "秉持中正態度踏實努力，雖然過程有點擔心，但會獲得女性貴人或高層提拔。" },
+          { orig: "六三：眾允，悔亡。", plain: "獲得眾人的信任與支持，懊悔完全消失。", advice: "團隊向心力凝聚，大家一致推舉支持您，大膽向前推進即可。" },
+          { orig: "九四：晉如鼫鼠，貞厲。", plain: "晉升卻像貪婪膽小的五技鼠一樣（能飛不能上屋、能爬不能窮木），就算守正也很危險。", advice: "警告！佔據高位卻能力不精、貪圖私利又缺乏擔當，隨時可能面臨危機。" },
+          { orig: "六五：悔亡，失得勿恤，往吉无不利。", plain: "懊悔消失，不要過度計較眼前的得失，大膽往前推進則吉祥無往不利。", advice: "領導者具備大格局與包容心，放下個人得失計較，事業將迎來全面豐收。" },
+          { orig: "上九：晉其角，維用伐邑，厲吉无咎，貞吝。", plain: "前進已經衝到頂端像獸角一樣，只適合用來整頓自己的內部事務；保持警惕則吉無咎，但若繼續對外擴張則困窘。", advice: "發展已達頂峰，切忌再好大喜功對外衝刺，應轉向內部管理與自我反省。" }
+        ]
+      },
+      {
+        num: 36, name: "地火明夷", short: "明夷", symbol: "䷣", lines: [1,0,1,0,0,0], book: "下經",
+        summary: "明入地中，韜光養晦，內文明而外柔順。",
+        guaCi: "明夷，利艱貞。",
+        guaCiPlain: "明夷象徵光明沉入大地之下、賢才受損的黑暗時期。此時必須收斂光芒、韜光養晦，利於在艱難逆境中默默堅守正道。",
+        tuan: "明入地中，明夷。內文明而外柔順，以蒙大難，文王以之。利艱貞，晦其明也。",
+        tuanPlain: "內心保持文明智慧，外在表現柔順低調，藉此度過重大災難（就像周文王被囚羑里時一樣）；收斂鋒芒才能保全自己。",
+        xiang: "明入地中，明夷；君子以莅眾，用晦而明。",
+        xiangPlain: "太陽沉入大地之下，這就是明夷卦；君子管理眾人時，不刻意炫耀聰明才智，用含蓄包容的方式來洞察一切。",
+        yaos: [
+          { orig: "初九：明夷于飛，垂其翼。君子于行，三日不食，有攸往，主人有言。", plain: "光明受損的鳥兒低垂著翅膀飛行；君子見機行事遠走他鄉，即使三天沒吃飯也不在意，即使主人不理解說閒話也無妨。", advice: "察覺環境已開始惡化，第一時間低調抽身離開，寧可吃點苦也不要留下來受辱。" },
+          { orig: "六二：明夷，夷于左股，用拯馬壯，吉。", plain: "左大腿受了傷，但傷勢不重，立刻騎上健壯的好馬迅速脫離險境，吉祥。", advice: "已經受到一點波及或損失，必須趁還能行動時果斷採取救援措施撤離。" },
+          { orig: "九三：明夷于南狩，得其大首，不可疾貞。", plain: "在南方狩獵時捕獲了罪魁禍首，但改革積弊不可操之過急，須循序漸進守正。", advice: "在黑暗中抓住核心問題並解決了元兇，但後續整頓需要耐心，切忌急躁。" },
+          { orig: "六四：入于左腹，獲明夷之心，于出門庭。", plain: "深入對方腹地看清了昏暗者的真實意圖，隨即果斷走出門庭離開。", advice: "看穿局勢已無可挽回後，當機立斷離開是非之地，保全自己最明智。" },
+          { orig: "六五：箕子之明夷，利貞。", plain: "像商朝賢臣箕子在昏君身邊裝瘋賣傻以保全智慧一樣，利於在艱難中堅守正道。", advice: "身處無法立刻離開的惡劣環境中，學會低調裝傻、不鋒芒畢露，默默守住底線等待黎明。" },
+          { orig: "上六：不明晦，初登于天，后入于地。", plain: "極度昏暗不明；起初高高在上照耀天空，最終卻墜入地底滅亡。", advice: "狂妄自大、昏庸剛愎者最終必然自食惡果，黑暗終將過去。" }
+        ]
+      },
+      {
+        num: 37, name: "風火家人", short: "家人", symbol: "䷤", lines: [1,0,1,0,1,1], book: "下經",
+        summary: "風自火出，齊家之道，言有物而行有恆。",
+        guaCi: "家人，利女貞。",
+        guaCiPlain: "家人象徵家庭倫理與內部團隊的治理。治家與治理內部團隊，最關鍵在於內部成員（以女主內為喻）堅守正道、各安其位。",
+        tuan: "家人，女正位乎內，男正位乎外，男女正，天地之大義也。家人有嚴君焉，父母之謂也。",
+        tuanPlain: "內部管理井然有序，外部開拓各有職責，各守本分就是大義；家庭與團隊中必須有威嚴的規矩。",
+        xiang: "風自火出，家人；君子以言有物而行有恆。",
+        xiangPlain: "風從火中生出（火熱空氣上升形成風），由內而外影響，這就是家人卦；君子效法此象，說話言之有物、不說空話，行動持之以恆。",
+        yaos: [
+          { orig: "初九：閑有家，悔亡。", plain: "在家庭或團隊建立之初就立下規矩防範，日後的懊悔自然消失。", advice: "一開始就把家規或團隊制度講清楚，先小人後君子，日後才不會起爭執。" },
+          { orig: "六二：无攸遂，在中饋，貞吉。", plain: "不擅自專權，專心打理好內部的飲食與後勤事務，堅守正道則吉祥。", advice: "把分內的基礎工作與後勤支援做到極致，低調務實自然吉祥。" },
+          { orig: "九三：家人嗃嗃，悔厲吉；婦子嘻嘻，終吝。", plain: "治家過於嚴厲雖會有些後悔與緊張，但最終吉祥；若一味放縱嬉笑無度，最終必生困窘。", advice: "管理團隊寧可稍微嚴格一點立好規矩，也不可當老好人放任紀律渙散。" },
+          { orig: "六四：富家，大吉。", plain: "善於理財與協調，使家庭或團隊富足和諧，大為吉祥。", advice: "內部運作順暢、資源管理得當，事業與家運蒸蒸日上。" },
+          { orig: "九五：王假有家，勿恤，吉。", plain: "君王以真誠的愛心感化整個家庭，無須憂慮，大為吉祥。", advice: "領導者以真誠關愛與以身作則凝聚團隊，上下一心、無須擔憂。" },
+          { orig: "上九：有孚威如，終吉。", plain: "既懷有誠信又保有威嚴，最終吉祥。", advice: "治家與管理最高境界：恩威並濟、真誠而有原則，必能長治久安。" }
+        ]
+      },
+      {
+        num: 38, name: "火澤睽", short: "睽", symbol: "䷥", lines: [1,1,0,1,0,1], book: "下經",
+        summary: "上火下澤，意見相左，求同存異化解分歧。",
+        guaCi: "睽，小事吉。",
+        guaCiPlain: "睽象徵意見相左、背道而馳（火向上燒、水向下流）。在分歧對立的時期，不宜強推重大改革，只適合處理日常小事，求同存異則吉祥。",
+        tuan: "睽，火動而上，澤動而下；二女同居，其志不同行。說而麗乎明，柔進而上行，得中而應乎剛，是以小事吉。",
+        tuanPlain: "雖然志向不同，但若能保持和悅與明理，以柔和態度溝通，仍能在小事上獲得吉祥。",
+        xiang: "上火下澤，睽；君子以同而異。",
+        xiangPlain: "火在上方、澤在下方，性質截然不同，這就是睽卦；君子效法此象，在大原則上與人合作，在細節上尊重彼此的差異。",
+        yaos: [
+          { orig: "初九：悔亡，喪馬勿逐，自復；見惡人，无咎。", plain: "懊悔消失；走失的馬不必急著追趕，牠自己會回來；即使遇到意見不合或討厭的人，禮貌相見也沒有災禍。", advice: "遇到誤解或人員流失時不必急躁強留，保持寬容大度，該留的自然會回來。" },
+          { orig: "九二：遇主于巷，无咎。", plain: "在委婉曲折的小巷裡遇到上司或合作夥伴，真誠溝通，沒有過失。", advice: "正面溝通受阻時，不妨透過非正式場合或委婉方式私下交流，反而能化解隔閡。" },
+          { orig: "六三：見輿曳，其牛掣，其人天且劓，无初有終。", plain: "看見車子被向後拖住、牛被牽制不前，處境受阻；雖然開始艱難，但最終能與正應和好。", advice: "合作過程中誤會重重、阻力極大，只要堅持誠意不放棄，最終仍能冰釋前嫌。" },
+          { orig: "九四：睽孤，遇元夫，交孚，厲无咎。", plain: "在分歧中感到孤立，此時遇到志同道合的大丈夫，彼此真誠交心，雖有風險但無災禍。", advice: "孤立無援時主動尋找正直可靠的夥伴結盟，互信合作便能突破困境。" },
+          { orig: "六五：悔亡，厥宗噬膚，往何咎。", plain: "懊悔消失，同宗親人像咬軟肉一樣輕鬆化解隔閡，前往合作又有何過失呢？", advice: "放下成見、主動示好，原本的對立很快就能煙消雲散。" },
+          { orig: "上九：睽孤，見豕負塗，載鬼一車，先張之弧，后說之弧，匪寇婚媾，往遇雨則吉。", plain: "因多疑而孤立，把夥伴看成滿身泥巴的豬或一車鬼怪，先拉弓想射箭，看清真相後放下弓箭；原來不是敵人而是良緣，陰陽和合降雨則大吉。", advice: "疑心生暗鬼！放下主觀偏見與過度猜忌，看清對方真心後，誤會化解大吉。" }
+        ]
+      },
+      {
+        num: 39, name: "水山蹇", short: "蹇", symbol: "䷦", lines: [0,0,1,0,1,0], book: "下經",
+        summary: "山上有水，寸步難行，反身修德待良機。",
+        guaCi: "蹇，利西南，不利東北；利見大人，貞吉。",
+        guaCiPlain: "蹇象徵跛足難行、前方有高山又有深水，寸步難行。此時應避開險峻阻礙（不利東北），轉往平易寬廣的方向尋求協助（利西南），拜見賢明貴人並堅守正道則吉祥。",
+        tuan: "蹇，難也，險在前也。見險而能止，知矣哉！",
+        tuanPlain: "蹇就是艱難，危險就在前方；看見危險能夠及時停步不盲動，這才是真正的智慧！",
+        xiang: "山上有水，蹇；君子以反身修德。",
+        xiangPlain: "高山之上積水成險，這就是蹇卦；君子遇到困境時不怨天尤人，而是反求諸己、修養品德以提升實力。",
+        yaos: [
+          { orig: "初六：往蹇，來譽。", plain: "強行往前走會陷入艱難，停下來等待時機反而獲得讚譽。", advice: "時機未到切忌硬闖，暫時按兵不動、蓄勢待發最為明智。" },
+          { orig: "六二：王臣蹇蹇，匪躬之故。", plain: "忠誠的臣子為了大局在艱難中奮戰，絕不是為了個人私利。", advice: "雖然處境極為艱辛，但因出於公心與責任感，問心無愧，值得敬重。" },
+          { orig: "九三：往蹇，來反。", plain: "往前走是重重險阻，退回來與下方團隊團結一致。", advice: "外部環境不利擴張，回頭鞏固內部根基、與夥伴站在一起最安全。" },
+          { orig: "六四：往蹇，來連。", plain: "獨自往前走依然艱難，停下來聯合志同道合的力量共同應對。", advice: "單打獨鬥無法突破難關，必須整合外部資源、結盟合作。" },
+          { orig: "九五：大蹇，朋來。", plain: "在極大的艱難之中，因為中正有德，各方朋友紛紛前來相助。", advice: "得道多助！只要守住核心正道，最困難的時候自然會有貴人與夥伴雪中送炭。" },
+          { orig: "上六：往蹇，來碩，吉；利見大人。", plain: "繼續盲目往外衝依然艱難，回頭協助內部核心反而獲得碩大成果，吉祥；利於拜見大人。", advice: "放下向外折騰的念頭，回頭輔佐核心人物或團隊，終能圓滿解套。" }
+        ]
+      },
+      {
+        num: 40, name: "雷水解", short: "解", symbol: "䷧", lines: [0,1,0,1,0,0], book: "下經",
+        summary: "雷雨作解，危機解除，寬赦過失速行動。",
+        guaCi: "解，利西南，无所往，其來復吉。有攸往，夙吉。",
+        guaCiPlain: "解象徵春雷響起、大雨降下，積壓已久的危機與冰霜全面解除。利於採取寬容平易的做法；若沒有特別要做的事就回歸正常休養，若有明確目標則越早行動越吉祥。",
+        tuan: "解，險以動，動而免乎險，解。天地解而雷雨作，雷雨作而百果草木皆甲拆。",
+        tuanPlain: "行動脫離了險境，危機解除；天地陰陽舒展而降下雷雨，草木百果紛紛破殼發芽，生機勃勃。",
+        xiang: "雷雨作，解；君子以赦過宥罪。",
+        xiangPlain: "春雷震動、大雨傾盆，這就是解卦；君子效法天地寬宥萬物的精神，赦免無心的過失，寬恕罪責，給予大家重新開始的機會。",
+        yaos: [
+          { orig: "初六：无咎。", plain: "危機剛解除之際，安靜休養、不生事端，沒有過失。", advice: "大病初癒或剛度過難關，先好好休息恢復元氣，無須急著折騰。" },
+          { orig: "九二：田獲三狐，得黃矢，貞吉。", plain: "打獵捕獲了三隻狡猾的狐狸，獲得象徵中直的黃色箭矢，堅守正道則吉祥。", advice: "清理了團隊中的暗中阻礙與小人，秉持正直原則行事，事業大吉。" },
+          { orig: "六三：負且乘，致寇至，貞吝。", plain: "背著重物的苦力卻坐著豪華馬車，德不配位必然招致盜賊搶奪，就算守正也困窘。", advice: "警告！能力與德行配不上現有地位或財富，切忌炫耀張揚，否則必招禍端。" },
+          { orig: "九四：解而拇，朋至斯孚。", plain: "解開纏繞在腳大拇指上的羈絆（斷絕損友或不當牽連），真正志同道合的朋友就會真誠前來。", advice: "果斷斬斷消耗您的人際關係或無效專案，真正的貴人與好機會才會出現。" },
+          { orig: "六五：君子維有解，吉；有孚于小人。", plain: "君子真正從內心化解了對立與危機，吉祥；連原本反對的小人也被誠意感化而信服。", advice: "領導者展現寬宏大量與真誠，徹底化解團隊矛盾，贏得全員信任。" },
+          { orig: "上六：公用射隼于高墉之上，獲之，无不利。", plain: "王公在高高的城牆上射中了盤踞的鷙鳥（隱藏最深的禍根），一舉捕獲，無往不利。", advice: "準備充分後一舉清除最後的頑固障礙，問題徹底根除，大功告成。" }
+        ]
+      },
+      {
+        num: 41, name: "山澤損", short: "損", symbol: "䷨", lines: [1,1,0,0,0,1], book: "下經",
+        summary: "山下有澤，損下益上，懲忿窒欲之修養。",
+        guaCi: "損，有孚，元吉，无咎，可貞，利有攸往。曷之用？二簋可用享。",
+        guaCiPlain: "損象徵減損與捨得。只要懷著誠信，減損浮華與私欲反而大吉無咎；即使只用兩碗簡樸的祭品誠心祭祀，也同樣能感通神明。",
+        tuan: "損，損下益上，其道上行。損而有孚，元吉，无咎，可貞，利有攸往。",
+        tuanPlain: "減損多餘的來補益高處，只要出於真誠且合乎正道，減損反而帶來大吉與前進的動力。",
+        xiang: "山下有澤，損；君子以懲忿窒欲。",
+        xiangPlain: "山腳下開鑿湖澤使山體受損，這就是損卦；君子效法此象，克制自己的憤怒情緒（懲忿），堵塞過度的貪欲（窒欲）。",
+        yaos: [
+          { orig: "初九：已事遄往，无咎，酌損之。", plain: "放下手邊私事迅速前往協助，沒有過失；但幫助別人也要斟酌分寸，量力而行。", advice: "熱心助人值得肯定，但須拿捏好界線與分寸，不可過度透支自己。" },
+          { orig: "九二：利貞，征凶。弗損益之。", plain: "利於堅守中正原則，盲目衝刺有凶險；不減損自己的原則反而能真正幫助別人。", advice: "守住專業底線與獨立人格，不盲目迎合他人，才是真正的價值所在。" },
+          { orig: "六三：三人行，則損一人；一人行，則得其友。", plain: "三個人一起走，容易產生猜忌而減損一人；一個人專心前行，反而能遇到志同道合的良友。", advice: "人際與合作貴在專一真誠！三角關係或多頭馬車必生內耗，單純互信才能長久。" },
+          { orig: "六四：損其疾，使遄有喜，无咎。", plain: "減除自身的毛病與缺點，讓好消息迅速到來，沒有過失。", advice: "勇於改掉壞習慣或精簡不必要的開支，立刻就能看到正面成效。" },
+          { orig: "六五：或益之十朋之龜，弗克違，元吉。", plain: "有人送來價值十朋的寶龜（大福報），想推辭都推辭不掉，大為吉祥。", advice: "謙遜虛心且真誠付出，連老天與貴人都忍不住要給您豐厚回報。" },
+          { orig: "上九：弗損益之，无咎，貞吉，利有攸往，得臣无家。", plain: "到了最高處不再減損下屬，反而普惠眾人，無咎守正大吉，贏得天下人心歸附。", advice: "懂得把利益回饋給團隊與社會，格局宏大，事業無往不利。" }
+        ]
+      },
+      {
+        num: 42, name: "風雷益", short: "益", symbol: "䷩", lines: [1,0,0,0,1,1], book: "下經",
+        summary: "風雷相助，損上益下，見善則遷有過則改。",
+        guaCi: "益，利有攸往，利涉大川。",
+        guaCiPlain: "益象徵增益與助長。風助雷勢、雷激風威，上位者主動讓利給基層，上下一心，因此極利於積極開展事業、克服艱難險阻。",
+        tuan: "益，損上益下，民說无疆，自上下下，其道大光。利有攸往，中正有慶。",
+        tuanPlain: "減損上位利益來補益基層，民眾喜悅無比；領導者主動放下身段關懷基層，事業道路光明大吉。",
+        xiang: "風雷，益；君子以見善則遷，有過則改。",
+        xiangPlain: "狂風與春雷互相助長聲勢，這就是益卦；君子效法此象，看到別人的優點就立刻學習，發現自己的過錯就馬上改正。",
+        yaos: [
+          { orig: "初九：利用為大作，元吉，无咎。", plain: "得到高層全力支持，利於大刀闊斧開創新事業，大為吉祥且沒有過失。", advice: "資源與授權充足的黃金起步期，大膽放手去做大事，必能開創佳績。" },
+          { orig: "六二：或益之十朋之龜，弗克違，永貞吉。王用享于帝，吉。", plain: "獲得十朋寶龜般的大福報，推辭不掉，長久守正吉祥；就像君王虔誠祭天一樣大吉。", advice: "保持謙遜與誠信，好運與貴人源源不絕，守住初心必能長久繁榮。" },
+          { orig: "六三：益之用凶事，无咎。有孚中行，告公用圭。", plain: "在危難艱苦的磨練中獲得成長，沒有災禍；只要懷抱誠信、行為中正，就能獲得高層信任。", advice: "逆境是最好的老師！把眼前的挑戰當成磨練能力的養分，終能證明實力。" },
+          { orig: "六四：中行，告公從。利用為依遷國。", plain: "行為合乎中庸正道，向領導者提出建議立刻獲得採納；利於進行重大的組織遷移或轉型。", advice: "溝通順暢、提案容易通過，適合推動策略調整或業務轉型。" },
+          { orig: "九五：有孚惠心，勿問元吉。有孚惠我德。", plain: "懷著真誠的愛心施惠於眾人，不用占卜也知道大吉；眾人也會以真誠感恩回報您的美德。", advice: "真心對待團隊與客戶，不求回報的付出反而帶來最深厚的忠誠與福報。" },
+          { orig: "上九：莫益之，或擊之，立心勿恆，凶。", plain: "沒有人再幫助他，反而有人攻擊他；因為心志不專一、貪得無厭，必有凶險。", advice: "警告！在受益的環境中若變得自私貪婪、朝三暮四，必將眾叛親離。" }
+        ]
+      },
+      {
+        num: 43, name: "澤天夬", short: "夬", symbol: "䷪", lines: [1,1,1,1,1,0], book: "下經",
+        summary: "澤上於天，果斷決裂，揚于王庭去小人。",
+        guaCi: "夬，揚于王庭，孚號有厲，告自邑，不利即戎，利有攸往。",
+        guaCiPlain: "夬象徵果斷決裂與清除弊端（五陽決一陰）。必須在公開場合光明正大地揭露問題，心懷誠信呼喚眾人警惕；先整頓好內部，不宜單靠武力硬拼，果斷往前推進則有利。",
+        tuan: "夬，決也，剛決柔也。健而說，決而和。",
+        tuanPlain: "夬就是決斷，剛強清除陰柔；內心剛健而外在和悅，果斷決策卻不失和諧。",
+        xiang: "澤上于天，夬；君子以施祿及下，居德則忌。",
+        xiangPlain: "湖澤的水氣蒸騰到天上化為雨露降下，這就是夬卦；君子效法此象，把俸祿恩惠分享給基層，切忌居功自傲、囤積恩德。",
+        yaos: [
+          { orig: "初九：壯于前趾，往不勝為咎。", plain: "力量剛在腳趾就急著衝在最前面，盲目出擊無法取勝反而招致過失。", advice: "準備尚未周全就急著挑起戰端，只會吃敗仗，切忌魯莽。" },
+          { orig: "九二：惕號，莫夜有戎，勿恤。", plain: "時刻保持警惕並大聲提醒大家，即使半夜有敵人來襲也無須擔憂。", advice: "居安思危、做好萬全防備，即使突發狀況出現也能從容應對。" },
+          { orig: "九三：壯于頄，有凶。君子夬夬，獨行遇雨，若濡有慍，无咎。", plain: "把怒氣全寫在臉上（顴骨），必有凶險；君子內心堅決清除弊端，即使表面與小人周旋淋了雨、被人誤解生氣，最終也沒有過失。", advice: "處理複雜人際或清除弊端時，切忌情緒外露打草驚蛇，沉住氣謀定而後動。" },
+          { orig: "九四：臀无膚，其行次且。牽羊悔亡，聞言不信。", plain: "臀部沒有皮膚坐立難安，走路踉蹌不前；若能像牽羊一樣跟隨在後（讓強者先走）就能消除懊悔，可惜聽不進勸告。", advice: "處境尷尬進退兩難時，放下身段跟隨團隊步調、虛心聽取建議才能解套。" },
+          { orig: "九五：莧陸夬夬，中行无咎。", plain: "像拔除生命力頑強的莧菜一樣堅決果斷，行事保持中庸正道，沒有過失。", advice: "清除積弊要徹底不留後患，但手段須保持理性中正。" },
+          { orig: "上六：无號，終有凶。", plain: "即使大聲呼號求救也無人理會，最終必有凶險。", advice: "大勢已去、孤立無援，提醒做人做事切勿走到眾叛親離的絕境。" }
+        ]
+      },
+      {
+        num: 44, name: "天風姤", short: "姤", symbol: "䷫", lines: [0,1,1,1,1,1], book: "下經",
+        summary: "天下有風，不期而遇，防微杜漸慎初交。",
+        guaCi: "姤，女壯，勿用取女。",
+        guaCiPlain: "姤象徵不期而遇（一陰在五陽之下突然出現）。這股新生的陰柔勢力雖然看似微弱，實則潛力極強、不可小覷，因此提醒不可輕率迎娶或盲目締結關係。",
+        tuan: "姤，遇也，柔遇剛也。勿用取女，不可與長也。天地相遇，品物咸章也。",
+        tuanPlain: "姤就是相遇，陰柔與陽剛不期而遇；不可輕率結交，因為彼此本質尚未磨合；若能走正道相遇，萬物就能繁榮。",
+        xiang: "天下有風，姤；后以施命誥四方。",
+        xiangPlain: "天空下吹起微風拂過大地每個角落，這就是姤卦；君王效法風無孔不入的精神，頒布政令通告四方。",
+        yaos: [
+          { orig: "初六：繫于金柅，貞吉，有攸往，見凶，羸瘦豕孚蹢躅。", plain: "用金屬制動器緊緊煞住車輪，守正則吉祥；若放任它往前衝就會見到凶險，就像瘦弱的小豬不安地躁動跳躍。", advice: "防微杜漸！不當的念頭或不良合作剛出現時，必須立刻踩煞車制止，切忌放任。" },
+          { orig: "九二：包有魚，无咎，不利賓。", plain: "廚房裡包著新鮮的魚（已掌握住初六陰柔），沒有過失，但不適合拿出來招待外賓。", advice: "內部問題或資源自己妥善消化管束即可，切忌外揚或讓外人插手。" },
+          { orig: "九三：臀无膚，其行次且，厲，无大咎。", plain: "處境不安、行動猶豫不前，雖然有些危險，但因守住原則而沒有大過失。", advice: "面對誘惑時內心掙扎、進退失據，只要不跨越底線就能平安。" },
+          { orig: "九四：包无魚，起凶。", plain: "廚房裡原本該有的魚卻不見了（因疏遠基層而失去人心），必將引發凶險。", advice: "警告！領導者若高高在上、忽略基層需求，人才與機會就會流失。" },
+          { orig: "九五：以杞包瓜，含章，有隕自天。", plain: "用高大的杞樹枝葉包裹著甜美的瓜（以寬厚美德涵養人才），內蘊才華而不張揚，好運就像從天而降一樣。", advice: "具備大格局與包容力，善待人才、不居功傲慢，福報自然從天而降。" },
+          { orig: "上九：姤其角，吝，无咎。", plain: "在最頂端像獸角一樣孤高地與人相遇，難免感到孤單困窘，但沒有災禍。", advice: "性格過於孤傲不合群，雖然不易親近別人，但也因此遠離是非。" }
+        ]
+      },
+      {
+        num: 45, name: "澤地萃", short: "萃", symbol: "䷬", lines: [0,0,0,1,1,0], book: "下經",
+        summary: "澤上於地，人才聚集，除戎器戒不虞。",
+        guaCi: "萃，亨。王假有廟，利見大人，亨，利貞。用大牲吉，利有攸往。",
+        guaCiPlain: "萃象徵人才、資源與人心的聚集。諸事亨通；就像君王誠敬地來到宗廟凝聚族人向心力，利於拜見賢明領導者並堅守正道，以豐厚誠意投入事業必獲大吉。",
+        tuan: "萃，聚也；順以說，剛中而應，故聚也。觀其所聚，而天地萬物之情可見矣！",
+        tuanPlain: "萃就是聚集；內心順應而外在和悅，剛正居中且有呼應，因此眾人願意聚集；從聚集的原因就能看出事物的本質。",
+        xiang: "澤上于地，萃；君子以除戎器，戒不虞。",
+        xiangPlain: "湖澤匯聚在大地之上，這就是萃卦；君子知道人多物聚之處最容易發生意外，因此平時就整修兵器、防備突發危機。",
+        yaos: [
+          { orig: "初六：有孚不終，乃亂乃萃，若號，一握為笑，勿恤，往无咎。", plain: "起初有誠信但未能堅持到底，心情混亂盲目跟風聚集；若能大聲呼喚正應，握手言歡破涕為笑，無須憂慮，前往無咎。", advice: "人群聚集時容易心浮氣躁、隨波逐流，冷靜下來找回真正的合作夥伴即可安心。" },
+          { orig: "六二：引吉，无咎，孚乃利用禴。", plain: "受到中正領導者的牽引而加入團隊，吉祥無咎；只要內心真誠，即使簡樸的誠意也能打動人心。", advice: "被貴人引薦進入優秀團隊，保持真誠樸實的態度，發展順遂。" },
+          { orig: "六三：萃如，嗟如，无攸利，往无咎，小吝。", plain: "想融入群體卻感到嘆息無助，沒有好處；主動往前尋求正應合作則無咎，只是過程有點小委屈。", advice: "在原本圈子裡格格不入時，主動調整方向尋求新的合作夥伴就能解套。" },
+          { orig: "九四：大吉，无咎。", plain: "輔佐君王凝聚天下人心，大為吉祥且沒有過失。", advice: "身居關鍵協調位置，無私奉獻、整合資源，贏得上下一致肯定。" },
+          { orig: "九五：萃有位，无咎。匪孚，元永貞，悔亡。", plain: "居於尊貴君位凝聚眾人，沒有過失；若還有人未完全信服，只要長久秉持真誠與正道，懊悔自然消失。", advice: "領導者用時間與一致的言行來證明誠信，疑慮終將消散。" },
+          { orig: "上六：齎咨涕洟，无咎。", plain: "在聚集的尾聲感傷嘆息、流下眼淚，因保持警惕與同理心而沒有災禍。", advice: "盛會將散或居安思危之際，保持謙卑與危機意識，反而能避開風險。" }
+        ]
+      },
+      {
+        num: 46, name: "地風升", short: "升", symbol: "䷭", lines: [0,1,1,0,0,0], book: "下經",
+        summary: "地中生木，積小以高大，循序漸進上升。",
+        guaCi: "升，元亨，用見大人，勿恤，南征吉。",
+        guaCiPlain: "升象徵樹木從大地之中逐步向上生長、事業晉升。大為亨通，利於拜見賢明貴人，無須過度憂慮，朝著光明溫暖的南方前進大為吉祥。",
+        tuan: "柔以時升，巽而順，剛中而應，是以大亨。用見大人，勿恤，有慶也。",
+        tuanPlain: "順應時機逐步上升，謙遜而和順，剛正居中且有呼應，因此大為亨通，前途充滿喜慶。",
+        xiang: "地中生木，升；君子以順德，積小以高大。",
+        xiangPlain: "大地之中萌生樹木並不斷長高，這就是升卦；君子效法樹木生長的規律，順應自然培養品德，從微小的累積開始逐步成就高大。",
+        yaos: [
+          { orig: "初六：允升，大吉。", plain: "得到上方剛強者的真誠信任而一起上升，大為吉祥。", advice: "起步就獲得團隊與上司的充分信任與支持，升遷與發展極為順利。" },
+          { orig: "九二：孚乃利用禴，无咎。", plain: "憑藉深厚的誠信，即使形式簡樸也能獲得高層重用，沒有過失。", advice: "實力與誠信比華麗包裝更重要，踏實做事自然受到賞識。" },
+          { orig: "九三：升虛邑。", plain: "如同走進無人阻擋的空城一樣順暢上升。", advice: "阻礙全面排除，能力與機會完美結合，前進勢如破竹。" },
+          { orig: "六四：王用亨于岐山，吉无咎。", plain: "就像周文王在岐山虔誠祭祀修德一樣，順應天命逐步發展，吉祥無咎。", advice: "在關鍵位置上保持謙遜敬慎、廣結善緣，事業根基穩如泰山。" },
+          { orig: "六五：貞吉，升階。", plain: "堅守正道則吉祥，就像沿著台階一步一步穩健地登上高峰。", advice: "循序漸進、腳踏實地，每一步都走得穩當，最終必能登頂。" },
+          { orig: "上六：冥升，利于不息之貞。", plain: "上升到了極點還不知停止、陷入盲目貪求；此時唯有把這股不息的精神用在自我修養的正道上才有利。", advice: "切忌在名利巔峰時貪得無厭！把精力轉向精神修養與回饋社會方能長久。" }
+        ]
+      },
+      {
+        num: 47, name: "澤水困", short: "困", symbol: "䷮", lines: [0,1,0,1,1,0], book: "下經",
+        summary: "澤无水困，窮困受阻，致命遂志守本心。",
+        guaCi: "困，亨，貞，大人吉，无咎。有言不信。",
+        guaCiPlain: "困象徵湖澤裡的水漏光了，陷入窮困受阻的逆境。人在困境中更能磨練心智而通達；堅守正道，有修養的大人終能轉吉無咎。此時說再多辯解別人也不會相信，不如默默用行動證明。",
+        tuan: "困，剛揜也。險以說，困而不失其所亨，其唯君子乎！貞大人吉，以剛中也。有言不信，尚口乃窮也。",
+        tuanPlain: "陽剛被陰柔掩蓋受困；身處險境仍能保持樂觀豁達，不失去內心的通達，只有君子做得到；困境中光靠嘴說只會更窮困。",
+        xiang: "澤无水，困；君子以致命遂志。",
+        xiangPlain: "湖澤之中沒有了水，草木枯竭，這就是困卦；君子在極度困厄之時，寧可付出生命也要堅守心中的正道與志向。",
+        yaos: [
+          { orig: "初六：臀困于株木，入于幽谷，三歲不覿。", plain: "臀部被困在枯樹樁上坐立難安，走進幽暗的山谷，三年都見不到光明。", advice: "陷入低谷初期容易自怨自艾、越陷越深，必須打起精神尋找出口。" },
+          { orig: "九二：困于酒食，朱紱方來，利用享祀，征凶，无咎。", plain: "物質生活尚可卻因精神抱負無法施展而苦悶；象徵尊貴的紅色官服即將到來，宜虔誠等待，盲目出擊有凶險，靜守無咎。", advice: "懷才不遇之時切忌急躁亂動，保持真誠與專業，貴人與新機會正在路上。" },
+          { orig: "六三：困于石，據于蒺藜，入于其宮，不見其妻，凶。", plain: "前進被巨石擋住，退後又坐在帶刺的蒺藜上，回到家裡連妻子也不見了，凶險。", advice: "進退失據、內外交困的嚴峻時刻，必須冷靜止損，切忌做出不理智的決定。" },
+          { orig: "九四：來徐徐，困于金車，吝，有終。", plain: "前來救援的速度緩慢，因受到權勢或物質阻隔而感到困窘，但只要真誠堅持，最終仍有圓滿結局。", advice: "外援雖然來得慢了些，但並非沒有希望，耐心等待終能脫困。" },
+          { orig: "九五：劓刖，困于赤紱，乃徐有說，利用祭祀。", plain: "上下皆受阻礙、處境痛苦，但只要秉持中正誠信，慢慢就會迎來喜悅與解脫。", advice: "領導者在孤立無援中堅持原則，時間終將化解誤解、迎來轉機。" },
+          { orig: "上六：困于葛藟，于臲卼，曰動悔。有悔，征吉。", plain: "被藤蔓纏繞、處於搖搖欲墜的不安之中；若能深刻反省自己的過失並果斷行動突破，反而轉為吉祥。", advice: "困局已走到盡頭！只要不再猶豫恐懼、勇敢打破自我設限，立刻就能走出困境。" }
+        ]
+      },
+      {
+        num: 48, name: "水風井", short: "井", symbol: "䷯", lines: [0,1,1,0,1,0], book: "下經",
+        summary: "木上有水，井養不窮，修德惠民恆久功。",
+        guaCi: "井，改邑不改井，无喪无得，往來井井。汔至，亦未繘井，羸其瓶，凶。",
+        guaCiPlain: "井象徵滋養眾人的水井。村莊可以遷移，但水井的位置不會改變；井水不增不減，無私地供往來的人取用。但若打水快要拉到井口時，繩子不夠長或打破了水瓶，就會功虧一簣而有凶險。",
+        tuan: "巽乎水而上水，井；井養而不窮也。改邑不改井，乃以剛中也。",
+        tuanPlain: "木桶深入水中將井水提上來，水井滋養萬物永不枯竭；穩定不變是因為內在剛正居中。",
+        xiang: "木上有水，井；君子以勞民勸相。",
+        xiangPlain: "木桶將井水汲取到地面上，這就是井卦；君子效法水井無私奉獻的精神，慰勞民眾並鼓勵大家互相幫助。",
+        yaos: [
+          { orig: "初六：井泥不食，舊井无禽。", plain: "井底全是淤泥、井水混濁無法飲用，連飛鳥都不願靠近這口廢棄的舊井。", advice: "長期不學習、不更新觀念，就像一潭死水被市場淘汰，必須徹底清理重整。" },
+          { orig: "九二：井谷射鮒，甕敝漏。", plain: "井水只能灌注在低窪處餵養小魚，打水的水甕又破舊漏水，無法發揮大作用。", advice: "雖有不錯的實力，但缺乏良好的平台與工具支援，能量無法向上傳遞。" },
+          { orig: "九三：井渫不食，為我心惻，可用汲，王明，並受其福。", plain: "井水已經淘洗乾淨卻沒人來喝，令人感到惋惜；其實隨時可以汲取飲用，只要遇到英明的君王賞識，大家都能共享福祉。", advice: "懷才待聘！您已具備真才實學，耐心等待伯樂出現，必能大放異彩。" },
+          { orig: "六四：井甃，无咎。", plain: "用磚石把井壁修砌得堅固整潔，雖然暫時還沒供水，但打好了基礎，沒有過失。", advice: "暫停對外擴張，專心優化內部流程、修補體質與進修充電，為未來做好準備。" },
+          { orig: "九五：井冽，寒泉食。", plain: "井水清澈甘甜，清涼的泉水供眾人暢飲。", advice: "全卦最佳之爻！專業能力純熟、口碑極佳，成為眾人信賴與仰賴的核心。" },
+          { orig: "上六：井收勿幕，有孚元吉。", plain: "井水已經源源不絕地打上來，不要蓋住井口，敞開胸懷真誠分享給所有人，大為吉祥。", advice: "功成名就後保持開放分享的胸襟，無私傳承經驗與資源，福報無窮。" }
+        ]
+      },
+      {
+        num: 49, name: "澤火革", short: "革", symbol: "䷰", lines: [1,0,1,1,1,0], book: "下經",
+        summary: "澤中有火，除舊布新，順乎天而應乎人。",
+        guaCi: "革，已日乃孚，元亨利貞，悔亡。",
+        guaCiPlain: "革象徵變革與除舊布新（水火相息，必須改變）。重大改革剛提出時眾人難免疑慮，必須等到時機成熟、展現成效後才會獲得信服；只要合乎正道，改革終將大為亨通、懊悔消失。",
+        tuan: "革，水火相息，二女同居，其志不相得，曰革。已日乃孚，革而信之。文明以說，大亨以正，革而當，其悔乃亡。天地革而四時成，湯武革命，順乎天而應乎人，革之時大矣哉！",
+        tuanPlain: "水與火互相激盪產生質變；在文明理性與人心和悅的基礎上推動正當變革，順應天時與人心，變革的意義太偉大了！",
+        xiang: "澤中有火，革；君子以治歷明時。",
+        xiangPlain: "湖澤之中燃起烈火使水氣蒸騰變化，這就是革卦；君子效法此象，修訂曆法以明確四季時令的變化。",
+        yaos: [
+          { orig: "初九：鞏用黃牛之革。", plain: "用堅韌的黃牛皮繩緊緊綁固自己，穩守原則、不可輕舉妄動。", advice: "變革初期時機與條件尚未成熟，先穩住陣腳、打好根基，切忌貿然發動改革。" },
+          { orig: "六二：已日乃革之，征吉，无咎。", plain: "等到時機完全成熟的那一天才正式啟動變革，前進吉祥且沒有過失。", advice: "前期溝通與準備已到位，現在正是推動轉型或改變的最佳時機，大膽行動吧！" },
+          { orig: "九三：征凶，貞厲。革言三就，有孚。", plain: "此時急躁冒進必有凶險，守正也需警惕；關於改革的方案必須反覆商議三次達成共識，才會獲得眾人信任。", advice: "切忌獨斷專行！重大改變前務必與團隊充分溝通、凝聚共識後再執行。" },
+          { orig: "九四：悔亡，有孚改命，吉。", plain: "懊悔消失，因深得人心與信任而果斷推動制度變革，吉祥。", advice: "改革進入關鍵突破期，天時地利人和齊聚，勇於除舊布新必獲成功。" },
+          { orig: "九五：大人虎變，未占有孚。", plain: "有德行的大人像猛虎換毛一樣煥然一新、威儀顯赫，不用占卜也知道深得人心。", advice: "改革大功告成！新氣象與新制度全面展現成效，贏得市場與眾人高度信服。" },
+          { orig: "上六：君子豹變，小人革面，征凶，居貞吉。", plain: "君子像花豹換毛一樣變得文采斐然，一般人也順應潮流改變了面貌；此時改革已經完成，再繼續折騰必有凶險，安居守正則吉祥。", advice: "改革已圓滿結束，切忌為了變而變！此時應該穩定下來享受成果、鞏固新秩序。" }
+        ]
+      },
+      {
+        num: 50, name: "火風鼎", short: "鼎", symbol: "䷱", lines: [0,1,1,1,0,1], book: "下經",
+        summary: "木上有火，鼎新立業，正位凝命養賢才。",
+        guaCi: "鼎，元吉，亨。",
+        guaCiPlain: "鼎象徵烹飪食物的三足寶鼎，代表革故鼎新、建立新秩序與養育賢才。根基穩固、烹調調和，因此大為吉祥且亨通。",
+        tuan: "鼎，象也。以木巽火，亨飪也。聖人亨以享上帝，而大亨以養聖賢。巽而耳目聰明，柔進而上行，得中而應乎剛，是以元亨。",
+        tuanPlain: "木柴在下方助長火焰烹煮食物，聖人用來祭祀天地並養育賢才；態度謙遜、耳聰目明，因此大為亨通。",
+        xiang: "木上有火，鼎；君子以正位凝命。",
+        xiangPlain: "木柴之上燃起火焰烹煮，這就是鼎卦；君子效法寶鼎端正穩重的姿態，端正自己的位置與品行，凝聚崇高的使命感。",
+        yaos: [
+          { orig: "初六：鼎顛趾，利出否，得妾以其子，无咎。", plain: "寶鼎剛開始清洗時把鼎腳倒過來，利於倒出裡面的陳年污垢；就像娶妾卻因生下賢子而尊貴，沒有過失。", advice: "建立新事業前，先徹底清理舊包袱與壞習慣；看似不尋常的起點反而帶來新轉機。" },
+          { orig: "九二：鼎有實，我仇有疾，不我能即，吉。", plain: "鼎裡面已經裝滿了豐富的食物（真才實學）；競爭對手雖然嫉妒却無法靠近傷害我，吉祥。", advice: "自己肚子裡有真功夫，底氣十足，無須理會外界的嫉妒或干擾，專注前進即大吉。" },
+          { orig: "九三：鼎耳革，其行塞，雉膏不食，方雨虧悔，終吉。", plain: "鼎耳發生變動無法穿槓抬起，行動受阻，美味的野雞肉暫時吃不到；但只要陰陽調和降下甘霖，懊悔消除，最終吉祥。", advice: "溝通管道暫時卡關、才華暫時未受重用，保持耐心與真誠，誤會化解後終獲肯定。" },
+          { orig: "九四：鼎折足，覆公餗，其形渥，凶。", plain: "寶鼎的腳折斷了，把王公美味的粥飯全打翻在地，弄得滿身污穢，凶險。", advice: "嚴重警訊！能力不足卻勉強承擔過重責任，或用人不當，將導致全盤皆輸。" },
+          { orig: "六五：鼎黃耳金鉉，利貞。", plain: "寶鼎配有中正的黃色鼎耳與堅固的金屬槓子，利於堅守正道。", advice: "領導者虛心納諫、任用賢才，制度完善、配合默契，事業長治久安。" },
+          { orig: "上九：鼎玉鉉，大吉，无不利。", plain: "寶鼎配上溫潤而堅剛的美玉槓子，大為吉祥，無往不利。", advice: "最高境界！剛柔並濟、智慧圓融，事業與人生達到最和諧豐盛的巔峰。" }
+        ]
+      },
+      {
+        num: 51, name: "震為雷", short: "震", symbol: "䷲", lines: [1,0,0,1,0,0], book: "下經",
+        summary: "洊雷震驚，恐懼修省，笑言啞啞不喪匕鬯。",
+        guaCi: "震，亨。震來虩虩，笑言啞啞。震驚百里，不喪匕鬯。",
+        guaCiPlain: "震象徵春雷接連震動、突如其來的驚懼與變動。面對突發衝擊時，剛開始雖然驚恐緊張，但只要冷靜反省、處變不驚，連祭祀時手中的酒勺都不會掉落，最終就能談笑風生、諸事亨通。",
+        tuan: "震，亨。震來虩虩，恐致福也。笑言啞啞，後有則也。震驚百里，驚遠而懼邇也。出可以守宗廟社稷，以為祭主也。",
+        tuanPlain: "因恐懼警惕而自我反省，反而招來福氣；在巨大的衝擊中依然能鎮定守住原則，才具備擔當大任的資格。",
+        xiang: "洊雷，震；君子以恐懼修省。",
+        xiangPlain: "雷聲接連不斷地響起，這就是震卦；君子遇到突發變故時，內心保持敬畏警惕，藉此反省並修正自己的言行。",
+        yaos: [
+          { orig: "初九：震來虩虩，後笑言啞啞，吉。", plain: "雷聲剛來時感到驚恐警惕，隨後冷靜應對而談笑風生，吉祥。", advice: "突發事件剛發生時保持高度警覺，及早應對就能化險為夷、轉憂為喜。" },
+          { orig: "六二：震來厲，億喪貝，躋于九陵，勿逐，七日得。", plain: "雷震來勢猛烈危險，估計會損失財物，趕緊退避到高高的山陵上；不要急著去追回損失，過一段時間自然失而復得。", advice: "遇到突發危機時保命與穩住核心最重要，暫時的財務或利益損失不必強追，大局穩定後自然會回來。" },
+          { orig: "六三：震蘇蘇，震行无眚。", plain: "在雷震中嚇得神志慌亂，若能冷靜下來採取正確行動，就沒有災禍。", advice: "切忌在驚慌失措中做出錯誤決策，先深呼吸穩定情緒，看清方向再行動。" },
+          { orig: "九四：震遂泥。", plain: "雷震的衝勁陷進了泥濘之中，失去行動力。", advice: "身處複雜環境中猶豫不決、被瑣事拖累，難以發揮應有的魄力。" },
+          { orig: "六五：震往來厲，億无喪，有事。", plain: "雷震來回激盪處境危險，但因居於中位得當，評估不會有重大損失，只是有許多事務需要處理。", advice: "雖然環境動盪不安，但只要守住核心業務、沉著處理日常事務，就能穩住局面。" },
+          { orig: "上六：震索索，視矍矍，征凶。震不于其躬，于其鄰，无咎。婚媾有言。", plain: "嚇得全身發抖、眼神驚慌失措，此時盲目出擊必有凶險；若趁著雷聲還在鄰居家響起、尚未波及自身時就提前防備，則無咎。", advice: "見微知著！看到同業或周遭出現危機時就提前做好風控，切忌等災難臨頭才驚慌失措。" }
+        ]
+      },
+      {
+        num: 52, name: "艮為山", short: "艮", symbol: "䷳", lines: [0,0,1,0,0,1], book: "下經",
+        summary: "兼山艮止，動靜不失其時，止所當止。",
+        guaCi: "艮其背，不獲其身，行其庭，不見其人，无咎。",
+        guaCiPlain: "艮象徵高山屹立、適時停止與內心定力。就像靜止在背部（看不見私欲與誘惑），忘卻了自我的執著；走在庭院中也不為外人所干擾，動靜皆宜，沒有過失。",
+        tuan: "艮，止也。時止則止，時行則行，動靜不失其時，其道光明。",
+        tuanPlain: "艮就是停止；該停止的時候就果斷停止，該行動的時候就積極行動，動靜完全契合時機，道路自然光明。",
+        xiang: "兼山，艮；君子以思不出其位。",
+        xiangPlain: "兩座高山重疊屹立，這就是艮卦；君子效法高山的沉穩，思考與行動不超越自己的本分與職責。",
+        yaos: [
+          { orig: "初六：艮其趾，无咎，利永貞。", plain: "在剛想抬腳邁步（腳趾初動）時就及時停住，沒有過失，利於長久堅守正道。", advice: "念頭剛動、還沒犯錯前就及時踩煞車，把時間精力留給真正重要的正事。" },
+          { orig: "六二：艮其腓，不拯其隨，其心不快。", plain: "停住了小腿，卻無法挽救盲目跟隨上方的大腿，內心感到不痛快。", advice: "自己知道不該盲目跟風，卻因受制於環境或上司而身不由己，保持內心清醒即可。" },
+          { orig: "九三：艮其限，列其夤，厲薰心。", plain: "強行卡死在腰部（上下氣血完全阻斷），撕裂了背脊肉，危險焦慮得像火燒心一樣。", advice: "警告！切忌用死板僵硬的方式強行壓抑問題，過度封閉只會造成內部嚴重撕裂。" },
+          { orig: "六四：艮其身，无咎。", plain: "安定自己的身心、克制私欲衝動，沒有過失。", advice: "管好自己的言行與情緒，不隨外界起舞，自然遠離是非。" },
+          { orig: "六五：艮其輔，言有序，悔亡。", plain: "管住自己的嘴巴（下顎），說話有條理、不妄言，懊悔消失。", advice: "禍從口出！謹言慎行、說話言之有物且有分寸，人際關係自然和諧。" },
+          { orig: "上九：敦艮，吉。", plain: "敦厚篤實地堅守靜止與定力，吉祥。", advice: "修養最高境界！內心如高山般沉穩厚實，不為外境所動，晚運與結局大吉。" }
+        ]
+      },
+      {
+        num: 53, name: "風山漸", short: "漸", symbol: "䷴", lines: [0,0,1,0,1,1], book: "下經",
+        summary: "山上有木，循序漸進，居賢德善俗之道。",
+        guaCi: "漸，女歸吉，利貞。",
+        guaCiPlain: "漸象徵樹木在高山上緩慢而穩健地生長，代表循序漸進、按部就班。就像女子出嫁遵循完整禮節一樣，步驟扎實則大為吉祥，利於堅守正道。",
+        tuan: "漸之進也，女歸吉也。進得位，往有功也。進以正，可以正邦也。其位剛得中也。止而巽，動不窮也。",
+        tuanPlain: "循序漸進地前進，每一步都走得端正得位，因此能建立大功；內心沉穩而外在謙遜，發展永無止境。",
+        xiang: "山上有木，漸；君子以居賢德善俗。",
+        xiangPlain: "高山之上生長著樹木，日積月累逐漸長大，這就是漸卦；君子效法此象，長期修養賢德，潛移默化改善社會風氣。",
+        yaos: [
+          { orig: "初六：鴻漸于干，小子厲，有言，无咎。", plain: "大雁剛飛到水邊沙灘，年輕人初出茅廬感到緊張危險，難免有些閒言碎語，但沒有過失。", advice: "剛進入新環境或新領域，步步小心、虛心學習，別在意初期的批評，根基正穩步建立。" },
+          { orig: "六二：鴻漸于磐，飲食衎衎，吉。", plain: "大雁飛到了水邊安穩的大石頭上，從容和樂地飲食，吉祥。", advice: "已經站穩腳跟、獲得安全感與基本資源，穩健發展，吉祥順遂。" },
+          { orig: "九三：鴻漸于陸，夫征不復，婦孕不育，凶；利禦寇。", plain: "大雁飛到了高平的陸地上；若男人一味遠征不回、女子懷孕卻無法養育，必有凶險；此時只利於防守禦敵。", advice: "警告！切忌因初步成功就貪功冒進、忽略內部家庭與團隊根基，防守穩固最要緊。" },
+          { orig: "六四：鴻漸于木，或得其桷，无咎。", plain: "大雁飛到了樹上（大雁腳蹼不善抓樹枝，處境不安），但找到了平直的樹幹棲息，沒有過失。", advice: "環境雖不完全適合自己，但只要懂得靈活調整姿勢、找到合適著力點，就能平安度過。" },
+          { orig: "九五：鴻漸于陵，婦三歲不孕，終莫之勝，吉。", plain: "大雁飛到了高高的山陵上；夫妻雖三年未懷孕（經歷長期磨合與誤解），但最終沒有任何力量能阻擋他們的結合，吉祥。", advice: "長期的堅持與真誠經得起時間考驗，誤會終將冰釋，事業與感情迎來圓滿正果。" },
+          { orig: "上九：鴻漸于陸，其羽可用為儀，吉。", plain: "大雁飛上了高遠的雲路，牠美麗的羽毛可以作為禮儀典範，吉祥。", advice: "功成名就、德高望重，您的經驗與風範成為眾人學習的標竿，圓滿大吉。" }
+        ]
+      },
+      {
+        num: 54, name: "雷澤歸妹", short: "歸妹", symbol: "䷵", lines: [1,1,0,1,0,0], book: "下經",
+        summary: "澤上有雷，永終知敝，謹慎對待感情與合作。",
+        guaCi: "歸妹，征凶，无攸利。",
+        guaCiPlain: "歸妹象徵少女因衝動而急於出嫁（情緒和悅而衝動跟隨）。由於名分與步驟不夠周全，若盲目衝動前行必有凶險，沒有任何好處；提醒凡事要深思熟慮長遠後果。",
+        tuan: "歸妹，天地之大義也。天地不交而萬物不興，歸妹，人之終始也。說以動，所歸妹也。征凶，位不當也。",
+        tuanPlain: "男女結合本是天地大義，但若只憑一時衝動歡喜而忽略原則與順序，就會導致位置不當而招致凶險。",
+        xiang: "澤上有雷，歸妹；君子以永終知敝。",
+        xiangPlain: "湖澤之上響起春雷，澤水隨之波動，這就是歸妹卦；君子效法此象，做任何決定前都要思考長遠的結局，提前預知可能產生的弊端。",
+        yaos: [
+          { orig: "初九：歸妹以娣，跛能履，征吉。", plain: "出嫁作為陪嫁的妹妹，像跛腳的人也能慢慢行走一樣，安守輔助本分而前進，吉祥。", advice: "目前處於輔助或配角位置，不搶主位、踏實做好支援工作，依然能穩健發展。" },
+          { orig: "九二：眇能視，利幽人之貞。", plain: "眼睛視力受限卻仍看清方向，利於像淡泊名利的隱士一樣堅守正道。", advice: "外在環境雖不理想，但內心保持清醒與正道，不隨波逐流最為明智。" },
+          { orig: "六三：歸妹以須，反歸以娣。", plain: "急著想當正室卻無人迎娶，反過來只能退居次要地位當陪嫁。", advice: "警告！切忌因心急或貪圖虚名而降低標準，否則反而貶低了自己的價值。" },
+          { orig: "九四：歸妹愆期，遲歸有時。", plain: "出嫁錯過了原本的婚期，晚一點出嫁是在等待真正合適的好時機。", advice: "寧缺勿濫！婚姻、求職或合作暫時延遲並不是壞事，耐心等待最適合的緣分。" },
+          { orig: "六五：帝乙歸妹，其君之袂，不如其娣之袂良，月幾望，吉。", plain: "帝乙嫁女時，正妻的衣袖反而不如陪嫁妹妹華麗（崇尚樸實不重奢華），就像月亮接近滿月，吉祥。", advice: "身居高位卻崇尚簡樸務實、不愛慕虛榮，以內在美德贏得敬重，大為吉祥。" },
+          { orig: "上六：女承筐无實，士刲羊无血，无攸利。", plain: "女子捧著空無一物的竹筐，男子宰羊卻不見血（雙方都只有形式而無真誠實質），沒有任何好處。", advice: "警告！名存實亡的合作或關係，雙方缺乏真誠投入，難以維持長久。" }
+        ]
+      },
+      {
+        num: 55, name: "雷火豐", short: "豐", symbol: "䷶", lines: [1,0,1,1,0,0], book: "下經",
+        summary: "雷電皆至，盛大豐盈，日中則昃宜守成。",
+        guaCi: "豐，亨，王假之，勿憂，宜日中。",
+        guaCiPlain: "豐象徵雷電交加、光明與行動並進，事業達到極度盛大豐盈的巔峰。無須憂慮，盡情展現正午太陽般的光芒；但同時隱含「太陽到了正午就會開始西斜」的警訊。",
+        tuan: "豐，大也。明以動，故豐。王假之，尚大也。勿憂宜日中，宜照天下也。日中則昃，月盈則食，天地盈虛，與時消息。",
+        tuanPlain: "內在光明而行動果斷，所以成就盛大；但太陽正午就會西斜、月亮圓滿就會虧缺，天地盛衰循環，盛極時必須懂得居安思危。",
+        xiang: "雷電皆至，豐；君子以折獄致刑。",
+        xiangPlain: "春雷與閃電同時交加，威嚴光明，這就是豐卦；君子效法此象，明察是非、果斷公正地執行法紀。",
+        yaos: [
+          { orig: "初九：遇其配主，雖旬无咎，往有尚。", plain: "遇到志同道合的賢明夥伴，即使共事十天（長期合作）也沒有過失，前往必受尊崇。", advice: "強強聯手！在事業起飛期遇到優秀夥伴，互相支持必能創造佳績。" },
+          { orig: "六二：豐其蔀，日中見斗，往得疑疾，有孚發若，吉。", plain: "遮蔽物太厚，大白天正午卻像黑夜一樣看見北斗星；此時盲目硬衝只會招來猜疑，唯有以真誠感發對方才能轉吉。", advice: "溝通受到小人或誤解蒙蔽時，切忌強辯硬碰，用長期真誠的行動來打動人心。" },
+          { orig: "九三：豐其沛，日中見沫，折其右肱，无咎。", plain: "遮蔽更深，大白天竟看見微弱的小星，連右臂都折斷了無法作為；認清局勢暫停行動，沒有災禍。", advice: "環境已嚴重受阻、失去得力助手，此時必須接受現實、休養生息，不可硬拼。" },
+          { orig: "九四：豐其蔀，日中見斗，遇其夷主，吉。", plain: "雖然視線暫時受阻，但遇到了地位相當、志同道合的賢明夥伴，互相扶持轉為吉祥。", advice: "困境中遇到同級別的優秀夥伴結盟，彼此照應就能衝破迷霧。" },
+          { orig: "六五：來章，有慶譽，吉。", plain: "廣納有才華的賢才前來輔佐，帶來喜慶與美譽，吉祥。", advice: "領導者虛心納才、善用專業人才，事業繁榮、名利雙收。" },
+          { orig: "上六：豐其屋，蔀其家，窺其戶，闃其无人，三歲不覿，凶。", plain: "把房屋蓋得極為高大華麗，卻把家門遮得嚴嚴實實；從門縫偷看裡面，寂靜無人，三年都見不到人影，凶險。", advice: "嚴重警訊！功成名就後變得驕傲孤僻、脫離群眾，最終必將眾叛親離、孤獨收場。" }
+        ]
+      },
+      {
+        num: 56, name: "火山旅", short: "旅", symbol: "䷷", lines: [0,0,1,1,0,1], book: "下經",
+        summary: "山上有火，羈旅在外，明慎用刑而不留獄。",
+        guaCi: "旅，小亨，旅貞吉。",
+        guaCiPlain: "旅象徵客居他鄉、出外旅行或處於不穩定的變動環境（山上燃火，火勢移動不停）。身在異鄉力量有限，只能求取小規模的順暢，謹慎守正則吉祥。",
+        tuan: "旅，小亨，柔得中乎外而順乎剛，止而麗乎明，是以小亨，旅貞吉也。旅之時義大矣哉！",
+        tuanPlain: "在外部環境中保持柔順中庸、順應大局，內心沉穩而外在明理，因此在外行旅也能平安吉祥。",
+        xiang: "山上有火，旅；君子以明慎用刑，而不留獄。",
+        xiangPlain: "高山之上燃起野火迅速移動，這就是旅卦；君子效法火勢不留戀的明快，明察謹慎地審理案件，絕不積壓拖延。",
+        yaos: [
+          { orig: "初六：旅瑣瑣，斯其所取災。", plain: "出門在外卻斤斤計較瑣碎小事、貪小便宜，這正是自己招來災禍的原因。", advice: "身處新環境或出差在外，切忌心胸狹隘、計較小利，大度隨和才能廣結善緣。" },
+          { orig: "六二：旅即次，懷其資，得童僕貞。", plain: "旅行住進安穩的旅舍，隨身帶著充足的盤纏，又得到忠誠可靠的童僕照顧。", advice: "出外發展準備充分、資金到位且有得力助手相伴，一切安穩順遂。" },
+          { orig: "九三：旅焚其次，喪其童僕，貞厲。", plain: "住處失火被燒毀，連忠誠的童僕也離他而去，就算守正也處境危險。", advice: "警告！在異鄉或新團隊中切忌剛愎自用、苛待下屬，否則將失去立足之地與人脈。" },
+          { orig: "九四：旅于處，得其資斧，我心不快。", plain: "暫時找到了落腳之處，也獲得了防身的錢財與工具，但因未能施展抱負而心中不快。", advice: "過渡時期雖有基本物質保障，但還不是久留之地，先安頓下來再圖發展。" },
+          { orig: "六五：射雉一矢亡，終以譽命。", plain: "射野雞只損失了一支箭就大功告成，最終獲得美譽與重用。", advice: "付出小小代價就贏得關鍵信任與機會，謙遜有禮讓您在外部環境中脫穎而出。" },
+          { orig: "上九：鳥焚其巢，旅人先笑後號咷。喪牛于易，凶。", plain: "高處的鳥巢被火燒毀，旅人先是得意大笑，隨後痛苦號哭；在輕率大意中失去了溫順的牛，凶險。", advice: "嚴重警訊！身處客場卻驕傲張揚、失去謙遜柔順的美德，必將樂極生悲、無家可歸。" }
+        ]
+      },
+      {
+        num: 57, name: "巽為風", short: "巽", symbol: "䷸", lines: [0,1,1,0,1,1], book: "下經",
+        summary: "隨風巽順，申命行事，謙遜滲透化人心。",
+        guaCi: "巽，小亨，利有攸往，利見大人。",
+        guaCiPlain: "巽象徵微風接連吹拂、謙遜柔順而無孔不入地滲透。不適合強硬霸道，以柔和漸進的方式溝通，能獲得小規模順暢，利於往前發展與拜見貴人。",
+        tuan: "重巽以申命，剛巽乎中正而志行。柔皆順乎剛，是以小亨，利有攸往，利見大人。",
+        tuanPlain: "上下皆為風，反覆丁寧地宣達命令；陽剛謙遜地秉持中正之道，柔順者皆配合順從，因此事情順利推展。",
+        xiang: "隨風，巽；君子以申命行事。",
+        xiangPlain: "風隨風勢接連吹拂，這就是巽卦；君子效法風深入萬物的精神，反覆清晰地傳達政令與理念，然後付諸行動。",
+        yaos: [
+          { orig: "初六：進退，利武人之貞。", plain: "猶豫不決、進退失據，此時利於學習軍人果斷堅毅的原則。", advice: "過度軟弱猶豫會錯失良機，拿定主意後就應果斷執行。" },
+          { orig: "九二：巽在床下，用史巫紛若，吉无咎。", plain: "謙遜地伏在床下，像史官與巫祝一樣反覆誠懇地溝通祈福，吉祥無咎。", advice: "放下身段、耐心反覆溝通，用真誠化解疑慮，必能贏得信任。" },
+          { orig: "九三：頻巽，吝。", plain: "反覆勉強自己去順從，缺乏真誠主見，將會陷入困窘。", advice: "切忌表面敷衍、內心不服，沒有原則的盲從只會讓人看輕。" },
+          { orig: "六四：悔亡，田獲三品。", plain: "懊悔消失，打獵獲得上中下三等豐富的獵物（象徵各方皆大歡喜）。", advice: "上下協調得宜、利益分配公正，團隊與客戶皆滿意，收穫豐碩。" },
+          { orig: "九五：貞吉悔亡，无不利。无初有終，先庚三日，後庚三日，吉。", plain: "堅守正道則吉祥、懊悔消失，無往不利；起初雖不順但最終圓滿，變革前三天周密籌劃、變革後三天謹慎檢視，大吉。", advice: "制度調整或專案執行時，事前充分溝通、事後持續追蹤，必能圓滿成功。" },
+          { orig: "上九：巽在床下，喪其資斧，貞凶。", plain: "過度謙卑伏在床下，連防身的錢財與決斷力都喪失了，就算自以為正也有凶險。", advice: "警告！過度懦弱退讓、失去底線與主見，最終將一無所有。" }
+        ]
+      },
+      {
+        num: 58, name: "兌為澤", short: "兌", symbol: "䷹", lines: [1,1,0,1,1,0], book: "下經",
+        summary: "麗澤兌悅，朋友講習，和悅待人守正道。",
+        guaCi: "兌，亨，利貞。",
+        guaCiPlain: "兌象徵喜悅、溝通與口才（兩個湖澤相連互相滋潤）。以真誠和悅的態度待人接物，自然無往不亨，但喜悅必須建立在正道之上，切忌流於討好或放縱。",
+        tuan: "兌，說也。剛中而柔外，說以利貞，是以順乎天而應乎人。說以先民，民忘其勞；說以犯難，民忘其死。說之大，民勸矣哉！",
+        tuanPlain: "內心剛正有原則，外在柔和令人喜悅；以喜悅帶動眾人，大家連辛勞與危險都能忘卻，這就是喜悅的巨大力量。",
+        xiang: "麗澤，兌；君子以朋友講習。",
+        xiangPlain: "兩個湖澤相連、水流互相滋潤，這就是兌卦；君子效法此象，與志同道合的朋友互相切磋學問、交流心得。",
+        yaos: [
+          { orig: "初九：和兌，吉。", plain: "以平和真誠的態度與人交際、不帶私心，吉祥。", advice: "保持純粹友善的初心與人互動，自然建立良好人緣。" },
+          { orig: "九二：孚兌，吉，悔亡。", plain: "以誠信為基礎的喜悅與溝通，吉祥，懊悔消失。", advice: "不靠花言巧語，憑藉真誠信用贏得夥伴與客戶的喜愛，事業順遂。" },
+          { orig: "六三：來兌，凶。", plain: "為了討好別人而主動湊上去迎合媚悅，必有凶險。", advice: "警告！失去自我原則、一味巴結討好，只會招來輕視與損失。" },
+          { orig: "九四：商兌未寧，介疾有喜。", plain: "在是非與利益之間商量權衡尚未安寧，只要果斷隔絕小人與私欲就能迎來喜悅。", advice: "面對誘惑時保持清醒界線，遠離不良圈子，內心立刻恢復平靜喜悅。" },
+          { orig: "九五：孚于剝，有厲。", plain: "輕信了正在暗中侵蝕自己的人，處境非常危險。", advice: "警告！身居高位時切忌被甜言蜜語蒙蔽，對過度阿諛奉承之人要提高警覺。" },
+          { orig: "上六：引兌。", plain: "一味引誘別人沉迷於感官享樂之中，缺乏原則。", advice: "警惕！過度追求表面熱鬧與享樂，容易讓人迷失方向。" }
+        ]
+      },
+      {
+        num: 59, name: "風水渙", short: "渙", symbol: "䷺", lines: [0,1,0,0,1,1], book: "下經",
+        summary: "風行水上，渙散冰釋，凝聚人心破隔閡。",
+        guaCi: "渙，亨。王假有廟，利涉大川，利貞。",
+        guaCiPlain: "渙象徵風吹水面、波紋四散，代表冰凍的隔閡與危機開始消融散開，同時也提醒要防止人心渙散。透過共同的精神信仰凝聚人心，利於克服艱難險阻與堅守正道。",
+        tuan: "渙，亨。剛來而不窮，柔得位乎外而上同。王假有廟，王乃在中也。",
+        tuanPlain: "陽剛在內不致窮困，陰柔在外得正並與高層同心；建立精神核心就能把渙散的人心重新凝聚起來。",
+        xiang: "風行水上，渙；先王以享于帝立廟。",
+        xiangPlain: "微風吹拂在水面上使波光擴散，這就是渙卦；古代聖王效法此象，祭祀天地並建立宗廟，藉此凝聚天下人心。",
+        yaos: [
+          { orig: "初六：用拯馬壯，吉。", plain: "在人心剛開始渙散、危機初現時，立刻騎上健壯的好馬迅速挽救，吉祥。", advice: "團隊剛出現分歧或問題苗頭時，第一時間果斷介入協調，就能輕鬆化解。" },
+          { orig: "九二：渙奔其机，悔亡。", plain: "在動盪渙散之際迅速奔向安穩的几案依靠，懊悔消失。", advice: "局勢混亂時先穩住自己的核心根基與本業，不隨外在風波亂跑。" },
+          { orig: "六三：渙其躬，无悔。", plain: "放下個人的私心與執著，一心為大局著想，沒有懊悔。", advice: "唯有放棄小我私利、融入團隊大局，才能打破隔閡、獲得真正成就。" },
+          { orig: "六四：渙其群，元吉。渙有丘，匪夷所思。", plain: "解散自私的小派系，促成全體大團結，大為吉祥；凝聚成山丘般的強大力量，成效超乎常人想像。", advice: "打破部門本位主義與小圈子，促成跨界大整合，將創造驚人成果。" },
+          { orig: "九五：渙汗其大號，渙王居，无咎。", plain: "像出汗一樣自然地發出重大號令，並散發倉庫積蓄賑濟眾人，沒有過失。", advice: "危機時刻公開透明溝通，並大方分享資源與利益，立刻就能凝聚全體向心力。" },
+          { orig: "上九：渙其血，去逖出，无咎。", plain: "遠離血光傷害，遠走高飛脫離是非圈，沒有災禍。", advice: "徹底放下過去的恩怨與包袱，遠離紛爭之地，迎向海闊天空的新生活。" }
+        ]
+      },
+      {
+        num: 60, name: "水澤節", short: "節", symbol: "䷻", lines: [1,1,0,0,1,0], book: "下經",
+        summary: "澤上有水，制數度議德行，適度節制之道。",
+        guaCi: "節，亨。苦節不可貞。",
+        guaCiPlain: "節象徵竹節的節度與適度節制（湖澤容納水流必須有堤防限制）。懂得適度節制則諸事亨通；但若節制過頭變成令人痛苦的「苦節」，則無法長久堅持。",
+        tuan: "節，亨，剛柔分而剛得中。苦節不可貞，其道窮也。說以行險，當位以節，中正以通。",
+        tuanPlain: "剛柔分明且剛正居中；過度苛刻的節制會把路走死；內心和悅、合乎中正的節制才能長遠通達。",
+        xiang: "澤上有水，節；君子以制數度，議德行。",
+        xiangPlain: "湖澤之上蓄滿水流，這就是節卦；君子效法湖澤容水有度的精神，制定合理的法度規章，商議合宜的道德規範。",
+        yaos: [
+          { orig: "初九：不出戶庭，无咎。", plain: "時機未到時謹慎守在門戶之內、不輕舉妄動，沒有過失。", advice: "在規矩尚未明朗前，低調謹慎、不亂說話不亂動最安全。" },
+          { orig: "九二：不出門庭，凶。", plain: "時機已經成熟卻依然關在門裡不肯行動，錯失良機必有凶險。", advice: "過度保守也是一種錯誤！該出手推進時卻猶豫退縮，將喪失大好機會。" },
+          { orig: "六三：不節若，則嗟若，无咎。", plain: "不知自我節制而揮霍放縱，隨後必然悲傷嘆息，這完全是咎由自取。", advice: "缺乏自律導致財務或健康亮紅燈，必須立刻建立預算與作息規範。" },
+          { orig: "六四：安節，亨。", plain: "自然而然地安於合理的節度，毫無勉強，諸事亨通。", advice: "把自律與原則內化成生活習慣，順應規矩行事，輕鬆自在又順遂。" },
+          { orig: "九五：甘節，吉；往有尚。", plain: "制定令人心甘情願、感到甘甜的合理制度，吉祥；往前推行必受尊崇。", advice: "全卦最佳之爻！管理制度既合理又人性化，團隊執行起來充滿動力。" },
+          { orig: "上六：苦節，貞凶，悔亡。", plain: "節制過頭到了嚴苛痛苦的地步，即使動機純正也無法長久而有凶險；唯有及時反省修正才能消除懊悔。", advice: "過猶不及！對自己或團隊要求太過苛刻只會引發反彈，適度放鬆才能長久。" }
+        ]
+      },
+      {
+        num: 61, name: "風澤中孚", short: "中孚", symbol: "䷼", lines: [1,1,0,0,1,1], book: "下經",
+        summary: "澤上有風，誠信感通，豚魚吉而利涉大川。",
+        guaCi: "中孚，豚魚吉，利涉大川，利貞。",
+        guaCiPlain: "中孚象徵內心深處的真誠信用（上下皆剛實、中間虛心，如船隻虛中能載物）。只要心懷至誠，連最難教化的小豬與魚兒都能被感化而吉祥，利於克服大困難與堅守正道。",
+        tuan: "中孚，柔在內而剛得中。說而巽，孚，乃化邦也。豚魚吉，信及豚魚也。",
+        tuanPlain: "內心虛懷謙遜而剛正居中，和悅而順暢，真誠信用足以感化整個國家與萬物。",
+        xiang: "澤上有風，中孚；君子以議獄緩死。",
+        xiangPlain: "微風吹拂在湖澤之上使水波感應，這就是中孚卦；君子效法風感化水的精神，審慎商議刑獄案件，盡量寬緩死刑，給予改過自新的機會。",
+        yaos: [
+          { orig: "初九：虞吉，有它不燕。", plain: "專心致志、誠信守一則吉祥；若三心二意另有所圖，內心就無法安寧。", advice: "合作與感情貴在專一真誠，切忌騎驢找馬，專注才能帶來好結果。" },
+          { orig: "九二：鳴鶴在陰，其子和之，我有好爵，吾與爾靡之。", plain: "母鶴在樹蔭下鳴叫，小鶴在遠處自然應和；我有美酒佳餚，願與志同道合的你共同分享。", advice: "真誠的情感與理念能跨越距離產生共鳴，大方分享成果將凝聚最深厚的夥伴關係。" },
+          { orig: "六三：得敵，或鼓或罷，或泣或歌。", plain: "遇到勢均力敵的對手，內心情緒起伏不定，一會兒擊鼓進攻、一會兒停止，一會兒哭泣、一會兒唱歌。", advice: "情緒受外在環境牽動太深、缺乏定力，必須先穩定內心才能做出正確判斷。" },
+          { orig: "六四：月幾望，馬匹亡，无咎。", plain: "就像月亮接近十五滿月，主動捨棄並駕齊驅的私黨（馬匹），一心忠於正道，沒有過失。", advice: "放下小團體的私利，全心全意配合大局與核心目標，贏得最高信任。" },
+          { orig: "九五：有孚攣如，无咎。", plain: "以深厚的誠信緊密團結眾人，沒有過失。", advice: "領導者誠信如一，團隊向心力堅不可摧。" },
+          { orig: "上九：翰音登于天，貞凶。", plain: "像公雞拍翅高鳴想飛上天空一樣虛有其表，言過其實，就算自以為正也有凶險。", advice: "警告！光說大話卻無實際能力支撐，虛榮浮誇最終必將摔落。" }
+        ]
+      },
+      {
+        num: 62, name: "雷山小過", short: "小過", symbol: "䷽", lines: [0,0,1,1,0,0], book: "下經",
+        summary: "山上有雷，小有過度，行過乎恭喪過乎哀。",
+        guaCi: "小過，亨，利貞。可小事，不可大事。飛鳥遺之音，不宜上宜下，大吉。",
+        guaCiPlain: "小過象徵小有過度（陰多於陽，如飛鳥展翅之象）。此時謹慎守正可獲亨通，但只適合處理日常小事，不可推動重大冒險；就像飛鳥留下鳴叫聲一樣，適合低調向下紮根、不宜高飛冒進，謙卑向下則大吉。",
+        tuan: "小過，小者過而亨也。過以利貞，與時行也。柔得中，是以小事吉也。剛失位而不中，是以不可大事也。",
+        tuanPlain: "小處略微超過常規反而合乎時宜；柔順得中適合處理小事，陽剛未得位且不中，因此不宜做大事。",
+        xiang: "山上有雷，小過；君子以行過乎恭，喪過乎哀，用過乎儉。",
+        xiangPlain: "高山之上響起雷聲，聲勢略顯過度，這就是小過卦；君子效法此象，行為比平常更謙恭一點，喪禮比平常更哀戚一點，用度比平常更節儉一點。",
+        yaos: [
+          { orig: "初六：飛鳥以凶。", plain: "小鳥羽毛未豐就急著高飛冒進，必有凶險。", advice: "根基未穩切忌好高騖遠、急著表現，低調務實最安全。" },
+          { orig: "六二：過其祖，遇其妣；不及其君，遇其臣；无咎。", plain: "越過了剛強的祖父，遇到柔順的祖母；沒有達到君位，而安於臣子的本分，沒有過失。", advice: "不強求超越自己能力的位置，安分守己、順勢尋求柔性支持即可平安。" },
+          { orig: "九三：弗過防之，從或戕之，凶。", plain: "若不提高警覺嚴加防範，放任小人跟隨在後，就可能遭到暗算傷害，凶險。", advice: "處於複雜環境中必須保持高度防備心，切忌對潛在風險掉以輕心。" },
+          { orig: "九四：无咎，弗過遇之。往厲必戒，勿用永貞。", plain: "沒有過失，不過度強求而順勢應對；若盲目往前衝會有危險必須警惕，不可死板固執不變。", advice: "保持靈活彈性，遇事隨機應變，切忌硬衝或墨守成規。" },
+          { orig: "六五：密雲不雨，自我西郊，公弋取彼在穴。", plain: "西郊聚集了濃密雲層卻還下不了雨，王公用帶繩的箭射取躲在洞穴裡的獵物。", advice: "大局尚未完全成熟，先集中精力解決局部具體的小目標、發掘隱蔽人才。" },
+          { orig: "上六：弗遇過之，飛鳥離之，凶，是謂災眚。", plain: "不順應時勢而一味高飛過度，就像飛鳥自投羅網一樣凶險，這就叫做天災人禍。", advice: "嚴重警訊！不知適可而止、執意高飛冒進，必將陷入網羅遭受重創。" }
+        ]
+      },
+      {
+        num: 63, name: "水火既濟", short: "既濟", symbol: "䷾", lines: [1,0,1,0,1,0], book: "下經",
+        summary: "水在火上，大功告成，思患而豫防之。",
+        guaCi: "既濟，亨小，利貞。初吉終亂。",
+        guaCiPlain: "既濟象徵水在火上烹煮食物，陰陽六爻全部當位（一三五陽、二四六陰），事情已經大功告成。小事皆亨通，利於堅守正道；但同時發出深刻警告：開頭雖然吉祥圓滿，若居功鬆懈，最終必將走向混亂。",
+        tuan: "既濟，亨，小者亨也。利貞，剛柔正而位當也。初吉，柔得中也。終止則亂，其道窮也。",
+        tuanPlain: "六爻陰陽完全當位，因此大功告成；但事情到了頂點若停止不前、失去警覺，就會開始走向衰敗混亂。",
+        xiang: "水在火上，既濟；君子以思患而豫防之。",
+        xiangPlain: "水在上方、火在下方互相交融烹煮，這就是既濟卦；君子在成功圓滿之時，更應該思考未來可能發生的禍患，提前做好預防。",
+        yaos: [
+          { orig: "初九：曳其輪，濡其尾，无咎。", plain: "拉住車輪減慢速度，小狐狸過河沾濕了尾巴，謹慎小心沒有過失。", advice: "剛達成初步成果時保持冷靜克制，踩好煞車不躁進，最為穩妥。" },
+          { orig: "六二：婦喪其茀，勿逐，七日得。", plain: "婦人出門遺失了遮蔽車子的帷幕，不必急著去追尋，過一段時間自然失而復得。", advice: "工作上遇到一點小阻礙或誤會，不必急躁爭辯，秉持中正態度很快就能恢復正常。" },
+          { orig: "九三：高宗伐鬼方，三年克之，小人勿用。", plain: "商高宗征討鬼方國，花了三年時間才艱苦戰勝；大功告成後，品行不正的小人絕對不可重用。", advice: "歷經長期艱辛終於攻克難關，守成階段用人必須嚴謹，切忌任用投機小人。" },
+          { orig: "六四：繻有衣袽，終日戒。", plain: "華麗的絲綢衣服旁邊隨時準備著破布絮（用來隨時修補船隻漏水），整天保持高度戒備。", advice: "居安思危的典範！在最順遂的時候提前準備好備案與修補工具，方能萬無一失。" },
+          { orig: "九五：東鄰殺牛，不如西鄰之禴祭，實受其福。", plain: "東邊富有的鄰居殺牛盛大祭祀，卻不如西邊簡樸的鄰居用真誠的心意祭祀，真正獲得了上天的福報。", advice: "盛極之時切忌鋪張浪費與形式主義，真誠樸實的初心才是長久福氣的來源。" },
+          { orig: "上六：濡其首，厲。", plain: "渡河快到對岸時卻因為大意而淹沒了頭頂，非常危險。", advice: "嚴重警訊！越是接近終點越容易大意失荊州，切忌在最後關頭鬆懈傲慢。" }
+        ]
+      },
+      {
+        num: 64, name: "火水未濟", short: "未濟", symbol: "䷿", lines: [0,1,0,1,0,1], book: "下經",
+        summary: "火在水上，事猶未完，慎辨物居方啟新局。",
+        guaCi: "未濟，亨。小狐汔濟，濡其尾，无攸利。",
+        guaCiPlain: "未濟象徵火在上方燃燒、水在下方流動，兩者尚未交匯，代表事情尚未完成、充滿無限發展空間（生生不息的希望）。最終必能亨通，但若像缺乏經驗的小狐狸快過河時大意沾濕尾巴，就會功虧一簣。",
+        tuan: "未濟，亨，柔得中也。小狐汔濟，未出中也。濡其尾，无攸利，不續終也。雖不當位，剛柔應也。",
+        tuanPlain: "六五陰柔居於尊位得中，且六爻剛柔全部互相呼應，代表充滿合作與轉化的希望；只要謹慎堅持到底就能大功告成。",
+        xiang: "火在水上，未濟；君子以慎辨物居方。",
+        xiangPlain: "火在上方、水在下方各居其位，這就是未濟卦；君子效法此象，謹慎分辨事物的性質，讓每個人與每件事都安放在最合適的位置上。",
+        yaos: [
+          { orig: "初六：濡其尾，吝。", plain: "小狐狸剛下水就沾濕了尾巴，實力不足又急躁，陷入困窘。", advice: "準備尚未成熟就急著出手，起步受阻，必須先退回來充實能力。" },
+          { orig: "九二：曳其輪，貞吉。", plain: "拉住車輪控制前進速度，審慎守正則吉祥。", advice: "具備實力卻懂得自我節制、不搶風頭，穩健積蓄力量，發展大吉。" },
+          { orig: "六三：未濟，征凶，利涉大川。", plain: "在尚未準備好的情況下盲目出征有凶險；但若能借力使力、合作跨越難關則有利。", advice: "單打獨鬥硬衝必敗，整合外部資源與團隊力量共同突破才是正途。" },
+          { orig: "九四：貞吉，悔亡，震用伐鬼方，三年有賞于大國。", plain: "堅守正道則吉祥、懊悔消失；振作精神長期奮戰攻克難關，三年後獲得大國的重賞。", advice: "進入關鍵突破期，拿出毅力與決心持續努力，終將贏得豐厚回報與地位。" },
+          { orig: "六五：貞吉，无悔，君子之光，有孚，吉。", plain: "堅守正道大吉無悔，君子的光明美德自然散發，深得人心與信任，大吉。", advice: "全卦最美之爻！虛心納諫、光明磊落，新局全面打開，前途一片光明。" },
+          { orig: "上九：有孚于飲酒，无咎，濡其首，有孚失是。", plain: "在等待大功告成時懷著誠信從容飲酒慶祝，沒有過失；但若喝醉了沾濕頭頂、失去理智與原則，就會樂極生悲。", advice: "曙光已現！保持樂觀從容的心態迎接新開始，但切忌放縱失態，守住原則即圓滿。" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 應用程式狀態與本機進度管理
+    // =========================================================================
+    let currentHexNum = 1; // 1 ~ 64
+    let currentUnit = 1;   // 1 ~ 5
+    let currentYaoIdx = 0; // 0 ~ 5 (或 6 代表用九/用六)
+    let simMovingMask = [true, false, false, false, false, false]; // 預設初爻動
+    let completedSet = new Set();
+    let notesMap = {};
+
+    const STORAGE_KEY_COMPLETED = "iching_64_completed_v1";
+    const STORAGE_KEY_NOTES = "iching_64_notes_v1";
+
+    // 初始化載入本機進度
+    function loadProgressFromStorage() {
+      try {
+        const savedCompleted = JSON.parse(localStorage.getItem(STORAGE_KEY_COMPLETED) || "[]");
+        completedSet = new Set(savedCompleted);
+        notesMap = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES) || "{}");
+      } catch (e) {
+        completedSet = new Set();
+        notesMap = {};
+      }
+      updateProgressUI();
+    }
+
+    function saveProgressToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify(Array.from(completedSet)));
+        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notesMap));
+      } catch (e) {
+        // 忽略無痕模式寫入限制
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = completedSet.size;
+      const pct = Math.round((count / 64) * 100);
+      document.getElementById("progressText").textContent = `已完成 ${count} / 64 卦（${pct}%）`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const isDone = completedSet.has(currentHexNum);
+      const topBtn = document.getElementById("markCompleteTopBtn");
+      const bottomBtn = document.getElementById("markCompleteBottomBtn");
+
+      if (isDone) {
+        topBtn.className = "px-3 py-1 rounded-full border text-xs font-bold transition flex items-center gap-1 bg-jade text-white border-jade";
+        topBtn.innerHTML = "<span>✔ 本課已學完</span>";
+        bottomBtn.className = "px-5 py-2.5 rounded-xl bg-paperDark text-jade border border-jade/40 text-sm font-bold hover:bg-borderLine transition";
+        bottomBtn.innerHTML = "<span>✔ 已標記完成（點擊取消）</span>";
+      } else {
+        topBtn.className = "px-3 py-1 rounded-full border text-xs font-bold transition flex items-center gap-1 bg-paperCard border-borderLine text-inkLight hover:border-jade hover:text-jade";
+        topBtn.innerHTML = "<span>○ 標記為已學完</span>";
+        bottomBtn.className = "px-5 py-2.5 rounded-xl bg-jade text-white text-sm font-bold hover:opacity-90 transition shadow-sm";
+        bottomBtn.innerHTML = "<span>✔ 標記本課已完成</span>";
+      }
+    }
+
+    function toggleCompleteCurrent() {
+      if (completedSet.has(currentHexNum)) {
+        completedSet.delete(currentHexNum);
+      } else {
+        completedSet.add(currentHexNum);
+      }
+      saveProgressToStorage();
+      renderSidebarMap(document.getElementById("desktopSearchInput").value);
+    }
+
+    function saveCurrentNote(val) {
+      notesMap[currentHexNum] = val;
+      saveProgressToStorage();
+      const hint = document.getElementById("noteSavedHint");
+      hint.classList.remove("hidden");
+      clearTimeout(window.noteTimer);
+      window.noteTimer = setTimeout(() => hint.classList.add("hidden"), 1500);
+    }
+
+    // =========================================================================
+    // 4. 輔助查詢工具
+    // =========================================================================
+    function getHexagramByNum(num) {
+      return HEXAGRAMS.find(h => h.num === num) || HEXAGRAMS[0];
+    }
+
+    function findHexagramByLines(linesArr) {
+      const key = linesArr.join("");
+      return HEXAGRAMS.find(h => h.lines.join("") === key) || HEXAGRAMS[0];
+    }
+
+    function getStageForNum(num) {
+      return STAGES.find(s => num >= s.range[0] && num <= s.range[1]) || STAGES[0];
+    }
+
+    function getYaoLabel(idx, lineVal) {
+      const posNames = ["初", "二", "三", "四", "五", "上"];
+      const yinYangWord = lineVal === 1 ? "九" : "六";
+      if (idx === 0 || idx === 5) {
+        return `${posNames[idx]}${yinYangWord}`;
+      }
+      return `${yinYangWord}${posNames[idx]}`;
+    }
+
+    // =========================================================================
+    // 5. 左側六十四卦目錄渲染與搜尋
+    // =========================================================================
+    function renderSidebarMap(filterText = "") {
+      const keyword = filterText.trim();
+      const desktopContainer = document.getElementById("desktopStagesContainer");
+      const mobileContainer = document.getElementById("mobileStagesContainer");
+      let html = "";
+
+      STAGES.forEach((stage, sIdx) => {
+        const stageHexes = HEXAGRAMS.filter(h => h.num >= stage.range[0] && h.num <= stage.range[1]);
+        const filteredHexes = keyword
+          ? stageHexes.filter(h =>
+              h.name.includes(keyword) ||
+              h.short.includes(keyword) ||
+              String(h.num) === keyword ||
+              h.summary.includes(keyword)
+            )
+          : stageHexes;
+
+        if (filteredHexes.length === 0) return;
+
+        const isCurrentStage = currentHexNum >= stage.range[0] && currentHexNum <= stage.range[1];
+        const shouldOpen = keyword.length > 0 || isCurrentStage;
+        const doneInStage = stageHexes.filter(h => completedSet.has(h.num)).length;
+
+        html += `
+          <div class="border border-borderLine rounded-xl overflow-hidden bg-paper">
+            <button onclick="toggleStageBox(${sIdx})" class="w-full px-3 py-2.5 text-left flex items-center justify-between bg-paperDark/65 hover:bg-paperDark transition">
+              <div>
+                <div class="font-serif-title text-xs font-bold text-ink">${stage.title}</div>
+                <div class="text-[10px] text-inkLight mt-0.5">進度：${doneInStage} / ${stageHexes.length} 卦</div>
+              </div>
+              <span id="stage-caret-${sIdx}" class="text-xs text-inkLight transition-transform ${shouldOpen ? 'rotate-180' : ''}">▼</span>
+            </button>
+            <div id="stage-list-${sIdx}" class="${shouldOpen ? 'block' : 'hidden'} p-1.5 space-y-1">
+              ${filteredHexes.map(h => {
+                const isActive = h.num === currentHexNum;
+                const isDone = completedSet.has(h.num);
+                return `
+                  <button onclick="selectHexagram(${h.num})" class="w-full px-2.5 py-2 rounded-lg text-left flex items-center justify-between transition ${isActive ? 'bg-cinnabar text-white shadow-xs' : 'bg-paperCard hover:bg-goldLight/60 text-ink border border-borderLine/60'}">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-lg leading-none shrink-0 ${isActive ? 'text-white' : 'text-ink'}">${h.symbol}</span>
+                      <div class="truncate">
+                        <div class="text-xs font-bold truncate">第${h.num}卦・${h.name}</div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] shrink-0 ml-1 ${isActive ? 'text-white font-bold' : (isDone ? 'text-jade font-bold' : 'text-inkLight/50')}">
+                      ${isActive ? '研讀中' : (isDone ? '✔' : '○')}
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!html) {
+        html = `<div class="text-center py-8 text-xs text-inkLight">找不到符合「${keyword}」的卦象，請嘗試其他關鍵字。</div>`;
+      }
+
+      desktopContainer.innerHTML = html;
+      mobileContainer.innerHTML = html;
+    }
+
+    function toggleStageBox(idx) {
+      document.querySelectorAll(`[id^="stage-list-${idx}"]`).forEach(el => el.classList.toggle("hidden"));
+      document.querySelectorAll(`[id^="stage-caret-${idx}"]`).forEach(el => el.classList.toggle("rotate-180"));
+    }
+
+    function filterHexagrams(val) {
+      document.getElementById("desktopSearchInput").value = val;
+      document.getElementById("mobileSearchInput").value = val;
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (val.trim()) clearBtn.classList.remove("hidden");
+      else clearBtn.classList.add("hidden");
+      renderSidebarMap(val);
+    }
+
+    function clearSearch() {
+      filterHexagrams("");
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.toggle("hidden");
+    }
+
+    // =========================================================================
+    // 6. 切換卦象並重新渲染全部五大單元
+    // =========================================================================
+    function selectHexagram(num) {
+      currentHexNum = num;
+      currentYaoIdx = 0;
+      simMovingMask = [true, false, false, false, false, false];
+
+      // 關閉手機端抽屜
+      const drawer = document.getElementById("mobileDrawer");
+      if (!drawer.classList.contains("hidden")) drawer.classList.add("hidden");
+
+      const hex = getHexagramByNum(num);
+      const stage = getStageForNum(num);
+      const lowerKey = hex.lines.slice(0, 3).join("");
+      const upperKey = hex.lines.slice(3, 6).join("");
+      const lowerTri = TRIGRAMS[lowerKey];
+      const upperTri = TRIGRAMS[upperKey];
+
+      // 更新頂部橫幅
+      document.getElementById("bgWatermarkSymbol").textContent = hex.symbol;
+      document.getElementById("headerStageBadge").textContent = stage.title;
+      document.getElementById("headerOrderBadge").textContent = `第 ${hex.num} 課／共 64 課`;
+      document.getElementById("headerHexTitle").textContent = `第${hex.num}卦：${hex.name}`;
+      document.getElementById("headerHexSymbol").textContent = hex.symbol;
+      document.getElementById("headerHexSummary").textContent = hex.summary;
+
+      document.getElementById("metaUpperTrigram").textContent = `${upperTri.name} ${upperTri.symbol}（${upperTri.nature}）`;
+      document.getElementById("metaLowerTrigram").textContent = `${lowerTri.name} ${lowerTri.symbol}（${lowerTri.nature}）`;
+      document.getElementById("metaVirtue").textContent = upperTri.name === lowerTri.name ? `${upperTri.virtue}` : `${upperTri.virtue}・${lowerTri.virtue}`;
+      document.getElementById("metaElement").textContent = upperTri.element === lowerTri.element ? `${upperTri.element}` : `上${upperTri.element}下${lowerTri.element}`;
+
+      // 上一卦 / 下一卦按鈕狀態
+      document.getElementById("prevHexBtn").disabled = num <= 1;
+      document.getElementById("nextHexBtn").disabled = num >= 64;
+
+      // 渲染五大單元
+      renderUnit1(hex, upperTri, lowerTri);
+      renderUnit2(hex);
+      renderUnit3(hex);
+      renderUnit4(hex);
+      renderUnit5(hex);
+
+      updateProgressUI();
+      renderSidebarMap(document.getElementById("desktopSearchInput").value);
+    }
+
+    function navigateHexagram(delta) {
+      const target = currentHexNum + delta;
+      if (target >= 1 && target <= 64) {
+        selectHexagram(target);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function switchUnit(unitNum) {
+      currentUnit = unitNum;
+      for (let i = 1; i <= 5; i++) {
+        const panel = document.getElementById(`unit-panel-${i}`);
+        const tab = document.getElementById(`unit-tab-${i}`);
+        if (i === unitNum) {
+          panel.classList.remove("hidden");
+          tab.className = "px-4 py-2.5 rounded-xl text-sm font-bold transition bg-cinnabar text-white shadow-sm";
+        } else {
+          panel.classList.add("hidden");
+          tab.className = "px-4 py-2.5 rounded-xl text-sm font-medium transition bg-paperDark text-ink hover:bg-borderLine";
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ---------------- 渲染單元一：卦象與經文 ----------------
+    function renderUnit1(hex, upperTri, lowerTri) {
+      document.getElementById("jingBookPart").textContent = `出自《周易》${hex.book}`;
+      document.getElementById("unit1GuaCiOriginal").textContent = `「${hex.guaCi}」`;
+      document.getElementById("unit1GuaCiPlain").textContent = hex.guaCiPlain;
+      document.getElementById("unit1TuanOriginal").textContent = `「${hex.tuan}」`;
+      document.getElementById("unit1TuanPlain").textContent = `白話解析：${hex.tuanPlain}`;
+      document.getElementById("unit1XiangOriginal").textContent = `「${hex.xiang}」`;
+      document.getElementById("unit1XiangPlain").textContent = `白話解析：${hex.xiangPlain}`;
+      document.getElementById("unit1TrigramSplit").textContent = `上${upperTri.name}（${upperTri.nature}）下${lowerTri.name}（${lowerTri.nature}）`;
+
+      let linesHtml = "";
+      for (let i = 5; i >= 0; i--) {
+        const val = hex.lines[i];
+        const label = getYaoLabel(i, val);
+        if (val === 1) {
+          linesHtml += `
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold text-ink w-9 text-right">${label}</span>
+              <div class="flex-1 yang-bar"></div>
+            </div>
+          `;
+        } else {
+          linesHtml += `
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold text-inkLight w-9 text-right">${label}</span>
+              <div class="flex-1 flex justify-between">
+                <div class="yin-bar-seg"></div>
+                <div class="yin-bar-seg"></div>
+              </div>
+            </div>
+          `;
+        }
+      }
+      document.getElementById("unit1VisualLines").innerHTML = linesHtml;
+    }
+
+    // ---------------- 渲染單元二：六爻白話解析 ----------------
+    function renderUnit2(hex) {
+      const specialBox = document.getElementById("specialYaoContainer");
+      if (hex.specialYao) {
+        specialBox.innerHTML = `
+          <button onclick="selectYaoInUnit2(6)" id="u2-yao-btn-6" class="w-full p-3 rounded-xl border border-dashed border-goldAccent/70 bg-goldLight/60 hover:bg-goldLight text-left transition flex items-center justify-between mb-2">
+            <div>
+              <span class="text-[11px] font-bold text-goldAccent">本卦專屬附加爻辭</span>
+              <div class="font-serif-title font-bold text-ink text-sm mt-0.5">${hex.specialYao.title}</div>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-paperCard border border-borderLine text-inkLight">查看</span>
+          </button>
+        `;
+      } else {
+        specialBox.innerHTML = "";
+      }
+
+      let ladderHtml = "";
+      for (let i = 5; i >= 0; i--) {
+        const val = hex.lines[i];
+        const label = getYaoLabel(i, val);
+        const barHtml = val === 1
+          ? `<div class="flex-1 max-w-[130px] yang-bar"></div>`
+          : `<div class="flex-1 max-w-[130px] flex justify-between"><div class="yin-bar-seg"></div><div class="yin-bar-seg"></div></div>`;
+
+        ladderHtml += `
+          <button onclick="selectYaoInUnit2(${i})" id="u2-yao-btn-${i}" class="u2-yao-btn w-full p-3 rounded-xl border border-borderLine bg-paperCard hover:border-cinnabar/60 transition flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="w-6 h-6 rounded-full bg-paperDark text-ink text-xs font-bold flex items-center justify-center">${i + 1}</span>
+              <span class="font-serif-title text-sm font-bold text-ink">${label}</span>
+            </div>
+            ${barHtml}
+          </button>
+        `;
+      }
+      document.getElementById("yaoLadderContainer").innerHTML = ladderHtml;
+      selectYaoInUnit2(currentYaoIdx);
+    }
+
+    function selectYaoInUnit2(idx) {
+      currentYaoIdx = idx;
+      const hex = getHexagramByNum(currentHexNum);
+
+      document.querySelectorAll(".u2-yao-btn").forEach(btn => {
+        btn.classList.remove("yao-selected", "border-cinnabar", "bg-cinnabarLight/40", "ring-1", "ring-cinnabar");
+      });
+      const activeBtn = document.getElementById(`u2-yao-btn-${idx}`);
+      if (activeBtn) {
+        activeBtn.classList.add("yao-selected", "border-cinnabar", "bg-cinnabarLight/40", "ring-1", "ring-cinnabar");
+      }
+
+      const panel = document.getElementById("yaoDetailPanel");
+      if (idx === 6 && hex.specialYao) {
+        panel.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-borderLine">
+              <span class="px-3 py-1 rounded-full bg-goldAccent text-white text-xs font-bold">本卦專屬附加爻辭</span>
+              <span class="text-xs text-inkLight">六爻皆動時啟用</span>
+            </div>
+            <div class="mt-4 p-4 rounded-xl bg-paperCard border border-borderLine">
+              <div class="text-xs text-inkLight mb-1">【周易原文】</div>
+              <div class="font-serif-title text-xl sm:text-2xl font-black text-ink">${hex.specialYao.title}</div>
+            </div>
+            <div class="mt-4 space-y-4">
+              <div>
+                <h4 class="text-xs font-bold text-cinnabar mb-1">● 白話簡單說明</h4>
+                <p class="text-sm text-ink leading-relaxed bg-paperCard p-3.5 rounded-lg border border-borderLine/70">${hex.specialYao.plain}</p>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-ink mb-1">● 占卜算命指向</h4>
+                <p class="text-sm text-ink leading-relaxed bg-goldLight/50 p-3.5 rounded-lg border border-goldAccent/30">${hex.specialYao.advice}</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 pt-3 border-t border-borderLine flex justify-between text-xs">
+            <button onclick="selectYaoInUnit2(5)" class="px-3 py-1.5 rounded-lg bg-paperCard border border-borderLine hover:bg-paperDark text-ink font-medium">← 返回上爻</button>
+            <button onclick="selectYaoInUnit2(0)" class="px-3 py-1.5 rounded-lg bg-paperCard border border-borderLine hover:bg-paperDark text-ink font-medium">回到初爻 →</button>
+          </div>
+        `;
+        return;
+      }
+
+      const yaoObj = hex.yaos[idx];
+      const val = hex.lines[idx];
+      const label = getYaoLabel(idx, val);
+      const isPosYang = (idx % 2 === 0);
+      const isDangWei = (val === 1 && isPosYang) || (val === 0 && !isPosYang);
+      const isDeZhong = (idx === 1 || idx === 4);
+
+      panel.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-borderLine">
+            <span class="px-3 py-1 rounded-full bg-cinnabar text-white text-xs font-bold">第 ${idx + 1} 爻・${label}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded text-xs font-medium ${isDangWei ? 'bg-cinnabarLight text-cinnabar' : 'bg-paperDark text-inkLight'}">
+                ${isDangWei ? '當位（得正）' : '不當位'}
+              </span>
+              ${isDeZhong ? `<span class="px-2 py-0.5 rounded bg-goldLight text-goldAccent text-xs font-bold">得中</span>` : ''}
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-xl bg-paperCard border border-borderLine">
+            <div class="text-xs text-inkLight mb-1">【周易原文爻辭】</div>
+            <div class="font-serif-title text-lg sm:text-xl font-black text-ink leading-relaxed">${yaoObj.orig}</div>
+          </div>
+
+          <div class="mt-4 space-y-4">
+            <div>
+              <h4 class="text-xs font-bold text-cinnabar mb-1">● 白話簡單說明</h4>
+              <p class="text-sm text-ink leading-relaxed bg-paperCard p-3.5 rounded-lg border border-borderLine/70">${yaoObj.plain}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-ink mb-1">● 生活與占卜應用指向</h4>
+              <p class="text-sm text-ink leading-relaxed bg-goldLight/50 p-3.5 rounded-lg border border-goldAccent/30">${yaoObj.advice}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-borderLine flex items-center justify-between text-xs">
+          <button onclick="selectYaoInUnit2(${idx > 0 ? idx - 1 : 5})" class="px-3 py-1.5 rounded-lg bg-paperCard border border-borderLine hover:bg-paperDark text-ink font-medium transition">
+            ← 上一爻
+          </button>
+          <span class="text-inkLight">由下往上讀：第 ${idx + 1} / 6 爻</span>
+          <button onclick="selectYaoInUnit2(${idx < 5 ? idx + 1 : 0})" class="px-3 py-1.5 rounded-lg bg-paperCard border border-borderLine hover:bg-paperDark text-ink font-medium transition">
+            下一爻 →
+          </button>
+        </div>
+      `;
+    }
+
+    // ---------------- 渲染單元三：卦理結構透視 ----------------
+    function renderUnit3(hex) {
+      const rankLabels = ["地道・基層萌芽", "地道・基層成長", "人道・內卦頂端", "人道・外卦起點", "天道・尊貴君位", "天道・極點終局"];
+      let zhengCount = 0;
+      let rowsHtml = "";
+
+      for (let i = 5; i >= 0; i--) {
+        const val = hex.lines[i];
+        const label = getYaoLabel(i, val);
+        const isPosYang = (i % 2 === 0);
+        const isDangWei = (val === 1 && isPosYang) || (val === 0 && !isPosYang);
+        const isDeZhong = (i === 1 || i === 4);
+        if (isDangWei) zhengCount++;
+
+        rowsHtml += `
+          <div class="p-3 rounded-xl bg-paperCard border border-borderLine flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="font-serif-title font-bold text-ink text-sm w-11">${label}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-paperDark text-inkLight">${rankLabels[i]}</span>
+              <span class="text-xs text-inkLight hidden md:inline">（${isPosYang ? '奇數陽位' : '偶數陰位'}／${val === 1 ? '陽爻' : '陰爻'}）</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs px-2.5 py-0.5 rounded-full ${isDangWei ? 'bg-cinnabarLight text-cinnabar font-bold' : 'bg-paperDark text-inkLight'}">
+                ${isDangWei ? '✔ 當位（得正）' : '○ 不當位'}
+              </span>
+              ${isDeZhong ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-goldLight text-goldAccent font-bold border border-goldAccent/30">★ 得中${isDangWei ? '（既中且正）' : ''}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById("structureRowsContainer").innerHTML = rowsHtml;
+
+      // 計算三組相應（0與3、1與4、2與5）
+      const pairs = [
+        { low: 0, high: 3, title: "初爻 ↔ 四爻（基層與近君）" },
+        { low: 1, high: 4, title: "二爻 ↔ 五爻（臣位與君位）" },
+        { low: 2, high: 5, title: "三爻 ↔ 上爻（過渡與極點）" }
+      ];
+      let yingCount = 0;
+      let resHtml = "";
+
+      pairs.forEach(p => {
+        const lowVal = hex.lines[p.low];
+        const highVal = hex.lines[p.high];
+        const isYing = lowVal !== highVal;
+        if (isYing) yingCount++;
+        const lowName = getYaoLabel(p.low, lowVal);
+        const highName = getYaoLabel(p.high, highVal);
+
+        resHtml += `
+          <div class="p-3.5 rounded-xl bg-paperCard border ${isYing ? 'border-jade/50' : 'border-borderLine'}">
+            <div class="text-xs font-bold text-ink">${p.title}</div>
+            <div class="mt-1.5 flex items-center justify-between">
+              <span class="text-xs text-inkLight">${lowName}（${lowVal ? '陽' : '陰'}）與 ${highName}（${highVal ? '陽' : '陰'}）</span>
+              <span class="text-xs px-2 py-0.5 rounded-full font-bold ${isYing ? 'bg-jadeLight text-jade' : 'bg-paperDark text-inkLight'}">
+                ${isYing ? '✔ 陰陽正應' : '○ 同性無應'}
+              </span>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById("resonanceGrid").innerHTML = resHtml;
+
+      // 摘要統計卡
+      const erDeZheng = (hex.lines[1] === 0);
+      const wuDeZheng = (hex.lines[4] === 1);
+      document.getElementById("structureSummaryCards").innerHTML = `
+        <div class="bg-paper p-4 rounded-xl border border-borderLine">
+          <div class="text-xs text-inkLight">六爻當位（得正）統計</div>
+          <div class="font-serif-title text-xl font-black text-cinnabar mt-1">${zhengCount} / 6 爻得正</div>
+          <p class="text-xs text-inkLight mt-1">${zhengCount === 6 ? '六爻全部當位（僅水火既濟具備此象），結構極為工整。' : (zhengCount === 0 ? '六爻皆不當位（僅火水未濟具備此象），象徵充滿轉化動力。' : '陽居陽位、陰居陰位者代表名正言順、位置得當。')}</p>
+        </div>
+        <div class="bg-paper p-4 rounded-xl border border-borderLine">
+          <div class="text-xs text-inkLight">中正核心（二爻與五爻）</div>
+          <div class="font-serif-title text-xl font-black text-goldAccent mt-1">${erDeZheng && wuDeZheng ? '二五皆既中且正' : (wuDeZheng ? '九五既中且正' : (erDeZheng ? '六二既中且正' : '二五皆得中'))}</div>
+          <p class="text-xs text-inkLight mt-1">第二爻與第五爻分別居上下卦正中央，代表不偏激的中庸智慧。</p>
+        </div>
+        <div class="bg-paper p-4 rounded-xl border border-borderLine">
+          <div class="text-xs text-inkLight">內外呼應（三組相應）</div>
+          <div class="font-serif-title text-xl font-black text-jade mt-1">${yingCount} / 3 組有正應</div>
+          <p class="text-xs text-inkLight mt-1">${yingCount === 3 ? '內外三組全數陰陽相應，溝通順暢、外援充足。' : (yingCount === 0 ? '三組皆無正應，代表凡事需靠自己獨立主導或內部凝聚。' : '一陰一陽相應之爻位，代表容易獲得對應階層的支持。')}</p>
+        </div>
+      `;
+    }
+
+    // ---------------- 渲染單元四：占卜變卦模擬 ----------------
+    function resetSimulatorToSingleMoving(idx) {
+      simMovingMask = [false, false, false, false, false, false];
+      simMovingMask[idx] = true;
+      renderUnit4(getHexagramByNum(currentHexNum));
+    }
+
+    function toggleSimMoving(idx) {
+      simMovingMask[idx] = !simMovingMask[idx];
+      renderUnit4(getHexagramByNum(currentHexNum));
+    }
+
+    function renderUnit4(hex) {
+      document.getElementById("simBenTitle").textContent = `本卦：${hex.name} ${hex.symbol}`;
+
+      // 渲染本卦六爻可點擊切換動靜
+      let benHtml = "";
+      for (let i = 5; i >= 0; i--) {
+        const val = hex.lines[i];
+        const isMoving = simMovingMask[i];
+        const label = getYaoLabel(i, val);
+
+        const barHtml = val === 1
+          ? `<div class="flex-1 h-3 rounded-xs ${isMoving ? 'bg-cinnabar' : 'bg-ink'}"></div>`
+          : `<div class="flex-1 flex justify-between"><div class="w-[44%] h-3 rounded-xs ${isMoving ? 'bg-cinnabar' : 'bg-ink'}"></div><div class="w-[44%] h-3 rounded-xs ${isMoving ? 'bg-cinnabar' : 'bg-ink'}"></div></div>`;
+
+        benHtml += `
+          <button onclick="toggleSimMoving(${i})" class="w-full p-2.5 rounded-lg border transition flex items-center justify-between gap-3 ${isMoving ? 'bg-cinnabarLight/70 border-cinnabar ring-1 ring-cinnabar' : 'bg-paperCard border-borderLine hover:border-cinnabar/50'}">
+            <span class="text-xs font-bold w-10 text-left ${isMoving ? 'text-cinnabar' : 'text-ink'}">${label}</span>
+            ${barHtml}
+            <span class="text-[11px] font-bold w-12 text-right ${isMoving ? 'text-cinnabar' : 'text-inkLight'}">
+              ${isMoving ? '● 動爻' : '靜爻'}
+            </span>
+          </button>
+        `;
+      }
+      document.getElementById("simBenLinesContainer").innerHTML = benHtml;
+
+      // 計算變卦（之卦）
+      const zhiLines = hex.lines.map((val, idx) => simMovingMask[idx] ? (val === 1 ? 0 : 1) : val);
+      const zhiHex = findHexagramByLines(zhiLines);
+      window.currentSimZhiHexNum = zhiHex.num;
+
+      document.getElementById("simZhiTitle").textContent = `之卦：${zhiHex.name} ${zhiHex.symbol}`;
+      document.getElementById("jumpZhiGuaBtn").textContent = `前往學習《${zhiHex.name}》（第${zhiHex.num}卦）→`;
+
+      let zhiHtml = "";
+      for (let i = 5; i >= 0; i--) {
+        const val = zhiLines[i];
+        const changed = simMovingMask[i];
+        const label = getYaoLabel(i, val);
+
+        const barHtml = val === 1
+          ? `<div class="flex-1 h-3 rounded-xs ${changed ? 'bg-cinnabar' : 'bg-ink'}"></div>`
+          : `<div class="flex-1 flex justify-between"><div class="w-[44%] h-3 rounded-xs ${changed ? 'bg-cinnabar' : 'bg-ink'}"></div><div class="w-[44%] h-3 rounded-xs ${changed ? 'bg-cinnabar' : 'bg-ink'}"></div></div>`;
+
+        zhiHtml += `
+          <div class="w-full p-2.5 rounded-lg border ${changed ? 'border-goldAccent/60 bg-goldLight/60' : 'border-borderLine bg-paperCard'} flex items-center justify-between gap-3">
+            <span class="text-xs font-bold w-10 ${changed ? 'text-cinnabar' : 'text-inkLight'}">${label}</span>
+            ${barHtml}
+            <span class="text-[11px] w-14 text-right ${changed ? 'font-bold text-cinnabar' : 'text-inkLight'}">
+              ${changed ? (val === 0 ? '陽變陰' : '陰變陽') : '不變'}
+            </span>
+          </div>
+        `;
+      }
+      document.getElementById("simZhiLinesContainer").innerHTML = zhiHtml;
+
+      // 統計動爻數量與傳統朱熹解卦規則提示
+      const movingIndices = [];
+      simMovingMask.forEach((m, idx) => { if (m) movingIndices.push(idx); });
+      const mCount = movingIndices.length;
+
+      let statusTitle = "";
+      let ruleDesc = "";
+      let readingDetailHtml = "";
+
+      if (mCount === 0) {
+        statusTitle = "六爻皆靜（無動爻）";
+        ruleDesc = "傳統占法規則：六爻皆不變時，直接以本卦的「卦辭」作為整體吉凶與行動指引。";
+        readingDetailHtml = `
+          <div class="text-xs font-bold text-cinnabar">【占卜綜合解讀・六爻皆靜】</div>
+          <p class="text-sm text-ink leading-relaxed">當前局勢穩定，沒有劇烈轉折。請直接參照本卦<strong>《${hex.name}》卦辭</strong>：「${hex.guaCi}」——${hex.guaCiPlain}</p>
+        `;
+      } else if (mCount === 1) {
+        const mIdx = movingIndices[0];
+        const mLabel = getYaoLabel(mIdx, hex.lines[mIdx]);
+        const mYaoObj = hex.yaos[mIdx];
+        statusTitle = `${mLabel}發動（單一動爻）`;
+        ruleDesc = "傳統占法規則：一爻動時，以本卦該動爻的「爻辭」為核心斷語，並參看之卦作為未來趨勢。";
+        readingDetailHtml = `
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-lg bg-cinnabar text-white text-xs font-bold">占卜推演：${hex.short}之${zhiHex.short}（${mLabel}動）</span>
+            <span class="text-xs text-inkLight">現況：${hex.name} → 未來趨勢：${zhiHex.name}</span>
+          </div>
+          <div class="p-3.5 rounded-lg bg-paperCard border border-borderLine">
+            <div class="text-xs font-bold text-cinnabar mb-1">● 核心行動指引（${mYaoObj.orig}）</div>
+            <p class="text-sm text-ink leading-relaxed">${mYaoObj.plain} ${mYaoObj.advice}</p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-goldLight/50 border border-goldAccent/30">
+            <div class="text-xs font-bold text-goldAccent mb-1">● 未來演變趨勢（之卦：《${zhiHex.name}》）</div>
+            <p class="text-sm text-inkLight leading-relaxed">事情經過「${mLabel}」的轉折後，將朝向<strong>《${zhiHex.name}》</strong>（${zhiHex.summary}）的方向發展。其卦辭提示：「${zhiHex.guaCi}」。</p>
+          </div>
+        `;
+      } else if (mCount === 2) {
+        const lowIdx = movingIndices[0];
+        const highIdx = movingIndices[1];
+        const highLabel = getYaoLabel(highIdx, hex.lines[highIdx]);
+        statusTitle = `兩爻發動（共 ${mCount} 爻動）`;
+        ruleDesc = "傳統占法規則：二爻動時，以本卦兩個動爻的爻辭綜合判斷，並以位置較高的「上方動爻」為主。";
+        readingDetailHtml = `
+          <div class="text-xs font-bold text-cinnabar">【占卜綜合解讀・兩爻並動】</div>
+          <p class="text-sm text-ink leading-relaxed">本卦有兩處變化，以位置較高的<strong>${highLabel}</strong>為主要關鍵：「${hex.yaos[highIdx].orig}」——${hex.yaos[highIdx].advice}</p>
+          <p class="text-xs text-inkLight">同時兼看下方動爻（${hex.yaos[lowIdx].orig}），未來整體局勢將轉向<strong>《${zhiHex.name}》</strong>（${zhiHex.summary}）。</p>
+        `;
+      } else if (mCount === 3) {
+        statusTitle = `三爻發動（本卦與之卦各半）`;
+        ruleDesc = "傳統占法規則：三爻動時，變動幅度達一半，須同時參照「本卦卦辭（現況）」與「之卦卦辭（未來）」綜合推演。";
+        readingDetailHtml = `
+          <div class="text-xs font-bold text-cinnabar">【占卜綜合解讀・三爻皆動】</div>
+          <p class="text-sm text-ink leading-relaxed">局勢正處於新舊交替的中點！<strong>現況（本卦《${hex.name}》）</strong>：${hex.guaCiPlain}</p>
+          <p class="text-sm text-ink leading-relaxed"><strong>未來趨勢（之卦《${zhiHex.name}》）</strong>：${zhiHex.guaCiPlain}</p>
+        `;
+      } else if (mCount === 4 || mCount === 5) {
+        statusTitle = `${mCount} 爻發動（大局已變）`;
+        ruleDesc = "傳統占法規則：四或五爻動時，局勢已大幅轉向之卦，改以「之卦」中少數未動之靜爻（或之卦卦辭）作為主要判斷依據。";
+        readingDetailHtml = `
+          <div class="text-xs font-bold text-cinnabar">【占卜綜合解讀・大勢已轉向之卦】</div>
+          <p class="text-sm text-ink leading-relaxed">原卦結構已大部分翻轉，未來結果<strong>之卦《${zhiHex.name}》</strong>成為主導力量：「${zhiHex.guaCi}」——${zhiHex.guaCiPlain}</p>
+        `;
+      } else {
+        statusTitle = "六爻全動（乾坤大翻轉）";
+        ruleDesc = hex.specialYao
+          ? `本卦為《${hex.name}》，六爻全動時直接啟用專屬附加爻辭「${hex.specialYao.title}」判斷！`
+          : `傳統占法規則：六爻皆動時，事態將徹底翻轉為對立面，直接以「之卦《${zhiHex.name}》的卦辭」斷吉凶。`;
+        readingDetailHtml = hex.specialYao
+          ? `<div class="text-xs font-bold text-cinnabar">【專屬附加爻辭啟用】</div><p class="text-sm text-ink leading-relaxed"><strong>${hex.specialYao.title}</strong>：${hex.specialYao.plain} ${hex.specialYao.advice}</p>`
+          : `<div class="text-xs font-bold text-cinnabar">【六爻全變・直斷之卦】</div><p class="text-sm text-ink leading-relaxed">局勢全面翻轉為<strong>《${zhiHex.name}》</strong>（${zhiHex.summary}）：「${zhiHex.guaCi}」——${zhiHex.guaCiPlain}</p>`;
+      }
+
+      document.getElementById("simStatusTitle").textContent = statusTitle;
+      document.getElementById("simStatusRule").textContent = ruleDesc;
+      document.getElementById("simReadingBox").innerHTML = readingDetailHtml;
+    }
+
+    function jumpToZhiGua() {
+      if (window.currentSimZhiHexNum) {
+        selectHexagram(window.currentSimZhiHexNum);
+        switchUnit(1);
+      }
+    }
+
+    // ---------------- 渲染單元五：課後實戰練習 ----------------
+    function renderUnit5(hex) {
+      document.getElementById("quizTitle").textContent = `第 ${hex.num} 課隨堂驗收：《${hex.name}》`;
+      document.getElementById("quizStatusBadge").textContent = "尚未作答";
+      document.getElementById("quizStatusBadge").className = "px-3.5 py-1.5 rounded-xl bg-paperDark text-ink text-xs font-bold self-start sm:self-center";
+      document.getElementById("hexagramNoteInput").value = notesMap[hex.num] || "";
+
+      // 動態產生針對當前卦象的兩道測驗題（第一題考卦義與大象傳修養，第二題考關鍵爻辭應用）
+      const otherHex1 = getHexagramByNum(hex.num === 64 ? 1 : hex.num + 1);
+      const otherHex2 = getHexagramByNum(hex.num === 1 ? 2 : hex.num - 1);
+
+      const q1Options = [
+        { key: "A", text: `${hex.xiangPlain}`, correct: true },
+        { key: "B", text: `${otherHex1.xiangPlain}`, correct: false },
+        { key: "C", text: `${otherHex2.xiangPlain}`, correct: false }
+      ];
+
+      // 隨機選取第 2 爻或第 5 爻出題
+      const targetYaoIdx = (hex.num % 2 === 1) ? 4 : 1;
+      const targetYao = hex.yaos[targetYaoIdx];
+      const otherYao = hex.yaos[targetYaoIdx === 4 ? 0 : 5];
+
+      const q2Options = [
+        { key: "A", text: `${otherYao.advice}`, correct: false },
+        { key: "B", text: `${targetYao.advice}`, correct: true },
+        { key: "C", text: "代表無論發生什麼事都應該放棄原則、隨波逐流。", correct: false }
+      ];
+
+      window.currentQuizAnswers = {
+        q1: { correctKey: "A", explanation: `本卦《${hex.name}》的《大象傳》為「${hex.xiang}」，教導我們：${hex.xiangPlain}` },
+        q2: { correctKey: "B", explanation: `「${targetYao.orig}」的白話意思是：${targetYao.plain} 在占卜與生活上提醒我們：${targetYao.advice}` }
+      };
+
+      document.getElementById("quizQuestionsContainer").innerHTML = `
+        <div class="bg-paper p-5 rounded-xl border border-borderLine">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded bg-cinnabar text-white text-xs font-bold">測驗題一（大象傳與處世心法）</span>
+          </div>
+          <p class="font-bold text-ink text-sm sm:text-base leading-relaxed">
+            根據第 ${hex.num} 卦《${hex.name}》的卦象與《大象傳》「${hex.xiang}」，君子應該從中學習什麼樣的處世智慧？
+          </p>
+          <div class="mt-3.5 space-y-2">
+            ${q1Options.map(opt => `
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-paperCard border border-borderLine hover:border-cinnabar/50 cursor-pointer transition">
+                <input type="radio" name="hex_q1" value="${opt.key}" class="mt-1 accent-[#A63A2B]">
+                <span class="text-sm text-ink">${opt.text}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div id="hex-q1-fb" class="hidden mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <div class="bg-paper p-5 rounded-xl border border-borderLine">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded bg-goldAccent text-white text-xs font-bold">測驗題二（爻辭占卜實戰判斷）</span>
+          </div>
+          <p class="font-bold text-ink text-sm sm:text-base leading-relaxed">
+            如果在占卜問事時得到《${hex.name}》，且動爻正好是「${targetYao.orig}」，這對問事者有什麼具體提醒？
+          </p>
+          <div class="mt-3.5 space-y-2">
+            ${q2Options.map(opt => `
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-paperCard border border-borderLine hover:border-cinnabar/50 cursor-pointer transition">
+                <input type="radio" name="hex_q2" value="${opt.key}" class="mt-1 accent-[#A63A2B]">
+                <span class="text-sm text-ink">${opt.text}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div id="hex-q2-fb" class="hidden mt-3.5 p-3.5 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      `;
+    }
+
+    function checkCurrentQuiz() {
+      const a1 = document.querySelector('input[name="hex_q1"]:checked')?.value;
+      const a2 = document.querySelector('input[name="hex_q2"]:checked')?.value;
+      const badge = document.getElementById("quizStatusBadge");
+
+      if (!a1 || !a2) {
+        badge.textContent = "請先完成兩道選擇題再提交";
+        badge.className = "px-3.5 py-1.5 rounded-xl bg-cinnabarLight text-cinnabar text-xs font-bold self-start sm:self-center";
+        return;
+      }
+
+      let score = 0;
+      const fb1 = document.getElementById("hex-q1-fb");
+      const fb2 = document.getElementById("hex-q2-fb");
+      fb1.classList.remove("hidden");
+      fb2.classList.remove("hidden");
+
+      if (a1 === window.currentQuizAnswers.q1.correctKey) {
+        score += 50;
+        fb1.className = "mt-3.5 p-3.5 rounded-xl bg-jadeLight/70 border border-jade text-sm leading-relaxed text-ink";
+        fb1.innerHTML = `<strong class="text-jade">✔ 回答正確！</strong> ${window.currentQuizAnswers.q1.explanation}`;
+      } else {
+        fb1.className = "mt-3.5 p-3.5 rounded-xl bg-cinnabarLight/70 border border-cinnabar text-sm leading-relaxed text-ink";
+        fb1.innerHTML = `<strong class="text-cinnabar">✘ 再思考一下：</strong> ${window.currentQuizAnswers.q1.explanation}`;
+      }
+
+      if (a2 === window.currentQuizAnswers.q2.correctKey) {
+        score += 50;
+        fb2.className = "mt-3.5 p-3.5 rounded-xl bg-jadeLight/70 border border-jade text-sm leading-relaxed text-ink";
+        fb2.innerHTML = `<strong class="text-jade">✔ 回答正確！</strong> ${window.currentQuizAnswers.q2.explanation}`;
+      } else {
+        fb2.className = "mt-3.5 p-3.5 rounded-xl bg-cinnabarLight/70 border border-cinnabar text-sm leading-relaxed text-ink";
+        fb2.innerHTML = `<strong class="text-cinnabar">✘ 再思考一下：</strong> ${window.currentQuizAnswers.q2.explanation}`;
+      }
+
+      badge.textContent = `測驗得分：${score} 分${score === 100 ? '（完全掌握！）' : ''}`;
+      badge.className = "px-3.5 py-1.5 rounded-xl bg-cinnabar text-white text-xs font-bold self-start sm:self-center";
+    }
+
+    // =========================================================================
+    // 7. 啟動應用程式
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProgressFromStorage();
+      selectHexagram(1);
+    });
+  </script>
+</body>
+</html>
